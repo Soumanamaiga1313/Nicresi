@@ -95,6 +95,77 @@
       </div>
     </section>
 
+    <!-- 1 bis. Vitrine animée : les vrais écrans de NICRESI Control sur une scène sombre,
+         reliés à l'antenne par un faisceau lumineux. Les onglets font tourner les écrans.
+         Sans JavaScript (ou avec « réduire les animations »), tout reste lisible et immobile. -->
+    <section id="ecrans" class="vitrine" aria-labelledby="vitrine-titre">
+      <div class="conteneur vitrine__tete">
+        <p class="surtitre">NICRESI Control, en vrai</p>
+        <h2 id="vitrine-titre">De l'antenne à votre téléphone, tout se voit</h2>
+        <p class="vitrine__intro">L'antenne apporte Internet, le routeur le partage, et vous gérez votre Wi-Fi zone depuis votre téléphone. Voici les vrais écrans de NICRESI Control.</p>
+      </div>
+
+      <div class="vitrine__scene" aria-hidden="true">
+        <div class="vitrine__sol"></div>
+        <div class="vitrine__socle"></div>
+        <svg class="vitrine__faisceau" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="vf-degrade" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd27a"/>
+              <stop offset=".5" stop-color="#f26a1b"/>
+              <stop offset="1" stop-color="#ff8a3d"/>
+            </linearGradient>
+          </defs>
+          <path class="vitrine__rayon vitrine__rayon--halo" pathLength="1" d="M100 0 C 62 2, 18 34, 0 100" />
+          <path class="vitrine__rayon" pathLength="1" d="M100 0 C 62 2, 18 34, 0 100" />
+          <path class="vitrine__rayon vitrine__rayon--pulsation" pathLength="1" d="M100 0 C 62 2, 18 34, 0 100" />
+        </svg>
+        <svg class="vitrine__antenne" viewBox="0 0 120 150" width="120" height="150" focusable="false">
+          <defs>
+            <radialGradient id="va-plat" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e7e9ee"/><stop offset="1" stop-color="#aeb3bd"/></radialGradient>
+            <linearGradient id="va-mat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2c31"/><stop offset=".5" stop-color="#5c6068"/><stop offset="1" stop-color="#1b1c20"/></linearGradient>
+            <radialGradient id="va-led"><stop offset="0" stop-color="#ffe0b0"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#f26a1b" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="72" y="40" width="9" height="110" rx="2" fill="url(#va-mat)"/>
+          <rect x="62" y="70" width="26" height="7" rx="2" fill="#3a3d44"/>
+          <ellipse cx="50" cy="62" rx="40" ry="46" fill="url(#va-plat)" transform="rotate(-16 50 62)"/>
+          <ellipse cx="50" cy="62" rx="40" ry="46" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2" transform="rotate(-16 50 62)"/>
+          <ellipse cx="46" cy="60" rx="12" ry="14" fill="none" stroke="#c9ced6" stroke-width="1.4" transform="rotate(-16 46 60)"/>
+          <circle cx="46" cy="60" r="4.2" fill="#d4d8df"/>
+          <circle class="vitrine__led" cx="62" cy="96" r="7" fill="url(#va-led)"/>
+          <circle cx="62" cy="96" r="1.8" fill="#fff4e6"/>
+        </svg>
+        <div class="vitrine__ecrans">
+          <div class="tel vitrine__tel" data-ecran="0" data-pos="gauche"><div class="tel__ecran tel__ecran--sombre"><div class="tel__barre tel__barre--clair"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-ajouter-routeur.jpg" alt="" width="390" height="844" loading="lazy"></div></div>
+          <div class="tel vitrine__tel" data-ecran="1" data-pos="centre"><div class="tel__ecran"><div class="tel__barre"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-creer-cartes.jpg" alt="" width="390" height="844" loading="lazy"></div></div>
+          <div class="tel vitrine__tel" data-ecran="2" data-pos="droite"><div class="tel__ecran"><div class="tel__barre"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-cartes-pretes.jpg" alt="" width="390" height="844" loading="lazy"></div></div>
+        </div>
+      </div>
+
+      <div class="conteneur vitrine__bas">
+        <div class="vitrine__onglets" role="tablist" aria-label="Écrans de NICRESI Control" hidden>
+          <button type="button" role="tab" id="vo-0" aria-controls="vp-0" aria-selected="true"><span class="vitrine__num">1</span>Ajouter mon routeur<i class="vitrine__minuteur"></i></button>
+          <button type="button" role="tab" id="vo-1" aria-controls="vp-1" aria-selected="false" tabindex="-1"><span class="vitrine__num">2</span>Créer des cartes<i class="vitrine__minuteur"></i></button>
+          <button type="button" role="tab" id="vo-2" aria-controls="vp-2" aria-selected="false" tabindex="-1"><span class="vitrine__num">3</span>Imprimer et vendre<i class="vitrine__minuteur"></i></button>
+        </div>
+        <div class="vitrine__textes">
+          <div class="vitrine__texte" id="vp-0" role="tabpanel" aria-labelledby="vo-0">
+            <h3>1. Ajouter mon routeur</h3>
+            <p>Donnez un nom commercial à votre Wi-Fi zone et reliez votre routeur MikroTik. Pour la première installation, un technicien NICRESI vous accompagne.</p>
+          </div>
+          <div class="vitrine__texte" id="vp-1" role="tabpanel" aria-labelledby="vo-1">
+            <h3>2. Créer des cartes</h3>
+            <p>Choisissez le forfait, de 30 minutes à 30 jours, puis le nombre de pages. La valeur des cartes s'affiche avant de valider.</p>
+          </div>
+          <div class="vitrine__texte" id="vp-2" role="tabpanel" aria-labelledby="vo-2">
+            <h3>3. Imprimer et vendre</h3>
+            <p>Téléchargez vos cartes, imprimez, découpez, vendez. Vos lots, vos ventes et les connectés restent dans le même espace.</p>
+          </div>
+        </div>
+        <p class="vitrine__suite"><a class="lien-fleche" href="/nicresi-control/">Découvrir NICRESI Control</a></p>
+      </div>
+    </section>
+
     <!-- 2. Que voulez-vous faire ? Quatre portes, le Wi-Fi en premier.
          Les data-service correspondent aux options du champ « Service demandé » du formulaire. -->
     <section id="solutions" class="section">
