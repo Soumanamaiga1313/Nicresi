@@ -1,7 +1,7 @@
 # Vidéo de la vitrine NICRESI Control
 
 `scene-ncc.html` est une scène 3D (CSS) avec les vraies captures de NICRESI Control.
-`rendre.mjs` la photographie image par image (30 images/s, 12 s, boucle parfaite), puis ffmpeg l'encode.
+`rendre.mjs` la photographie image par image (30 images/s, 15 s, boucle parfaite). Le téléphone du milieu joue enregistrement-ncc.mp4, un vrai enregistrement d'écran de NICRESI Control (montage de la création d'un lot), puis ffmpeg l'encode.
 
 ```sh
 cd <racine du dépôt>
