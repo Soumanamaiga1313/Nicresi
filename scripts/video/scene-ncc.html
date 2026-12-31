@@ -40,6 +40,19 @@
     font: 800 15px/1 system-ui, sans-serif; color: #111; display: grid; place-items: center; text-align: center; opacity: 0;
     box-shadow: 0 14px 24px rgba(0,0,0,.45); }
   .carte small { display: block; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: #444; margin-top: 3px; }
+  /* Épaisseur des appareils : tranches métal et dos, visibles quand la caméra tourne */
+  .tranche { position: absolute; background: linear-gradient(90deg, #1d1e21, #8a8d93 45%, #c9ccd1 52%, #50535a 70%, #1d1e21); }
+  .tranche--h { background: linear-gradient(180deg, #1d1e21, #8a8d93 45%, #c9ccd1 52%, #50535a 70%, #1d1e21); }
+  .dos { position: absolute; inset: 0; border-radius: 13% / 6%; background: linear-gradient(135deg, #3a3c42, #17181b 60%, #2a2b30); }
+  .ombre-contact { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,.35) 55%, transparent); }
+  /* Ordinateur portable */
+  .portable { position: absolute; }
+  .portable__clavier, .portable__avant, .portable__couvercle, .portable__dos { position: absolute; }
+  .portable__avant { background: linear-gradient(180deg, #c7c9ce, #8d9096); border-radius: 0 0 8px 8px; }
+  .portable__couvercle { transform-origin: 50% 100%; }
+  .portable__couvercle .pc__ecran { border-radius: 14px 14px 3px 3px; }
+  .portable__couvercle .pc__vue img { position: absolute; left: 0; top: 0; }
+  .portable__dos { inset: 0; border-radius: 14px 14px 3px 3px; background: linear-gradient(160deg, #d4d6da, #9ea1a7); transform: translateZ(-5px); }
   svg { overflow: visible; }
 </style></head>
 <body>
@@ -72,13 +85,27 @@ function telephone(x, z, h, l, images, sombre) {
   var H = l * 19.5 / 9;
   o.innerHTML = '<div class="tel" style="width:' + l + 'px"><div class="tel__ecran' + (sombre ? ' tel__ecran--sombre' : '') + '">' + barre.replace('BARRE', sombre ? 'tel__barre--clair' : '') +
     '<div class="pile">' + images.map(function (s) { return '<img src="../../public/img/photos/' + s + '">'; }).join('') + '<div class="doigt"></div></div><div class="reflet-verre"></div></div></div>';
+  // Coque : dos et quatre tranches (épaisseur e), en retrait des coins arrondis.
+  var e = Math.round(l * .036), r = l * .13, coque = '';
+  coque += '<div class="dos" style="width:' + l + 'px;height:' + H + 'px;transform:translateZ(' + (-e) + 'px)"></div>';
+  coque += '<i class="tranche" style="left:' + l + 'px;top:' + r + 'px;width:' + e + 'px;height:' + (H - 2*r) + 'px;transform-origin:0 0;transform:rotateY(90deg)"></i>';
+  coque += '<i class="tranche" style="left:0;top:' + r + 'px;width:' + e + 'px;height:' + (H - 2*r) + 'px;transform-origin:0 0;transform:rotateY(90deg)"></i>';
+  coque += '<i class="tranche tranche--h" style="left:' + r + 'px;top:0;width:' + (l - 2*r) + 'px;height:' + e + 'px;transform-origin:0 0;transform:rotateX(-90deg)"></i>';
+  coque += '<i class="tranche tranche--h" style="left:' + r + 'px;top:' + H + 'px;width:' + (l - 2*r) + 'px;height:' + e + 'px;transform-origin:0 0;transform:rotateX(-90deg)"></i>';
+  // Boutons volume et marche/arrêt sur la tranche droite
+  coque += '<i class="tranche" style="left:' + (l + 1.5) + 'px;top:' + (H*.2) + 'px;width:' + (e*.6) + 'px;height:' + (H*.1) + 'px;transform-origin:0 0;transform:rotateY(90deg) translateZ(1.5px) translateX(' + (e*.2) + 'px)"></i>';
+  o.insertAdjacentHTML('afterbegin', coque);
+  // Ombre de contact sur le dessus du socle
+  var om = document.createElement('div'); om.className = 'ombre-contact';
+  om.style.cssText = 'width:' + (l * 1.25) + 'px;height:' + (l * .32) + 'px;transform:translate3d(' + (x - l*.625) + 'px,' + (-h - 1) + 'px,' + (z - l*.16) + 'px) rotateX(90deg)';
+  monde.appendChild(om);
   o.dataset.base = 'translate3d(' + (x - l/2) + 'px,' + (-h - H - 2) + 'px,' + z + 'px)';
   o.style.transform = o.dataset.base;
   monde.appendChild(o); return o;
 }
 // Socles en escalier, comme un plateau de présentation.
 socle(0, 60, 330, 240, 90);
-socle(-360, -150, 270, 200, 150);
+socle(-560, -200, 540, 360, 120);
 socle(400, -170, 250, 200, 210);
 var centre = telephone(0, 60, 90, 250, [], false);
 var ecranVideo = document.createElement('video'); ecranVideo.src = 'enregistrement-ncc.mp4'; ecranVideo.muted = true; ecranVideo.preload = 'auto';
@@ -86,7 +113,27 @@ ecranVideo.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;obj
 centre.querySelector('.pile').prepend(ecranVideo);
 var voile = document.createElement('div'); voile.style.cssText = 'position:absolute;inset:0;z-index:5;background:#000;opacity:0';
 centre.querySelector('.pile').appendChild(voile);
-var gauche = telephone(-360, -150, 150, 205, ['ncc-cartes-pretes.jpg'], false);
+// Ordinateur portable sur le socle de gauche : clavier à plat, couvercle incliné, le site nicresi.com à l'écran.
+var portable = (function (x, z, h, W, D) {
+  var g = document.createElement('div'); g.className = 'portable';
+  var touches = '';
+  for (var rg = 0; rg < 5; rg++) for (var c = 0; c < 14; c++) touches += '<rect x="' + (34 + c * 21.6) + '" y="' + (26 + rg * 21) + '" width="18" height="17" rx="3" fill="#18191c"/>';
+  touches += '<rect x="120" y="131" width="120" height="17" rx="3" fill="#18191c"/>';
+  var clavier = '<svg viewBox="0 0 370 250" width="' + W + '" height="' + D + '" preserveAspectRatio="none"><defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9bcc1"/><stop offset=".5" stop-color="#d7d9dd"/><stop offset="1" stop-color="#c3c6cb"/></linearGradient></defs>' +
+    '<rect width="370" height="250" rx="12" fill="url(#alu)"/><rect x="26" y="18" width="318" height="138" rx="6" fill="#a9acb2"/>' + touches +
+    '<rect x="125" y="166" width="120" height="74" rx="8" fill="#c9ccd1" stroke="#a3a6ac" stroke-width="1.2"/></svg>';
+  g.innerHTML =
+    '<div class="portable__clavier" style="left:' + (-W/2) + 'px;top:' + (-D/2) + 'px;width:' + W + 'px;height:' + D + 'px;transform:translateY(-10px) rotateX(90deg)">' + clavier + '</div>' +
+    '<div class="portable__avant" style="left:' + (-W/2) + 'px;top:-10px;width:' + W + 'px;height:10px;transform:translateZ(' + (D/2) + 'px)"></div>' +
+    '<div class="portable__couvercle" style="left:' + (-W/2) + 'px;bottom:10px;width:' + W + 'px;transform:translateZ(' + (-D/2 + 4) + 'px) rotateX(10deg)">' +
+      '<div class="portable__dos"></div><div class="pc__ecran"><div class="pc__vue"><img src="../../public/img/photos/site-ordinateur.jpg" width="' + (W * .952) + '"><div class="reflet-verre"></div></div></div></div>';
+  g.style.transform = 'translate3d(' + x + 'px,' + (-h) + 'px,' + z + 'px)';
+  monde.appendChild(g);
+  var om = document.createElement('div'); om.className = 'ombre-contact';
+  om.style.cssText = 'width:' + (W * 1.15) + 'px;height:' + (D * 1.1) + 'px;transform:translate3d(' + (x - W*.575) + 'px,' + (-h - 1) + 'px,' + (z - D*.55) + 'px) rotateX(90deg)';
+  monde.appendChild(om);
+  return g;
+})(-560, -200, 120, 470, 310);
 // Antenne (dessin NICRESI) sur le socle haut, faisceau vers le téléphone central.
 var ant = document.createElement('div'); ant.className = 'objet';
 ant.innerHTML = '<svg width="200" height="250" viewBox="0 0 120 150"><defs><radialGradient id="p" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e7e9ee"/><stop offset="1" stop-color="#9da3ad"/></radialGradient><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset=".5" stop-color="#5c6068"/><stop offset="1" stop-color="#1b1c20"/></linearGradient><radialGradient id="l"><stop offset="0" stop-color="#ffe0b0"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#f26a1b" stop-opacity="0"/></radialGradient></defs><rect x="72" y="40" width="9" height="110" rx="2" fill="url(#m)"/><rect x="62" y="70" width="26" height="7" rx="2" fill="#3a3d44"/><ellipse cx="50" cy="62" rx="40" ry="46" fill="url(#p)" transform="rotate(-16 50 62)"/><ellipse cx="50" cy="62" rx="40" ry="46" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" transform="rotate(-16 50 62)"/><ellipse cx="46" cy="60" rx="12" ry="14" fill="none" stroke="#c9ced6" stroke-width="1.4" transform="rotate(-16 46 60)"/><circle cx="46" cy="60" r="4.2" fill="#d4d8df"/><circle id="led" cx="62" cy="96" r="7" fill="url(#l)"/><circle cx="62" cy="96" r="1.8" fill="#fff4e6"/></svg>';
@@ -116,8 +163,8 @@ window.poser = function (t) {
   // Caméra : lent travelling circulaire, rapprochement doux, tout revient au départ à t = DUREE.
   var ry = Math.sin(w) * 14, rx = -9 + Math.cos(w) * 2.5, zoom = 1 + .05 * (1 - Math.cos(w)) / 2;
   var portrait = innerHeight > innerWidth;
-  var echelle = (portrait ? innerWidth / 1060 : Math.min(innerWidth / 1750, innerHeight / 1080)) * zoom;
-  monde.style.top = portrait ? '80%' : '80%';
+  var echelle = (portrait ? innerWidth / 1420 : Math.min(innerWidth / 1900, innerHeight / 1080)) * zoom;
+  monde.style.top = portrait ? '70%' : '80%';
   monde.style.transform = 'scale(' + echelle + ') rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
   document.getElementById('halo').style.setProperty('--hx', (30 + 40 * (Math.sin(w) + 1) / 2) + '%');
   // Écran central : le vrai enregistrement, calé sur t. Fondu au noir très bref au raccord de la boucle.
@@ -128,9 +175,11 @@ window.poser = function (t) {
     ecranVideo.currentTime = Math.min(t, ecranVideo.duration - 0.04 || t);
   }
   // Reflet qui balaie le verre des trois téléphones.
-  [centre, gauche].forEach(function (o, i) { o.querySelector('.reflet-verre').style.setProperty('--rv', (-40 + 200 * ((u + i * .33) % 1)) + '%'); });
+  [centre, portable].forEach(function (o, i) { o.querySelector('.reflet-verre').style.setProperty('--rv', (-40 + 200 * ((u + i * .33) % 1)) + '%'); });
   // Légère respiration des téléphones (flottent au-dessus du socle).
-  [[centre, 0], [gauche, 1]].forEach(function (p) { p[0].style.transform = p[0].dataset.base + ' translateY(' + (Math.sin(w * 2 + p[1] * 2.1) * 4) + 'px)'; });
+  [[centre, 0]].forEach(function (p) { p[0].style.transform = p[0].dataset.base + ' translateY(' + (Math.sin(w * 2 + p[1] * 2.1) * 4) + 'px)'; });
+  // Le site défile doucement sur l'ordinateur, puis remonte.
+  var ds = (1 - Math.cos(w)) / 2; portable.querySelector('.pc__vue img').style.transform = 'translateY(' + (-ds * 72) + '%)';
   // Faisceau : la pulsation va de l'antenne au téléphone, 4 fois par boucle.
   document.getElementById('r2').style.strokeDashoffset = (1 - ((u * 4) % 1) * 1.1).toFixed(4);
   document.getElementById('led').style.opacity = (.55 + .45 * Math.cos(w * 6)).toFixed(3);
