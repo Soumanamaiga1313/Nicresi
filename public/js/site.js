@@ -517,108 +517,41 @@
     });
   }
 
-  // Vitrine animée (#ecrans) : onglets qui font tourner les trois écrans, lecture automatique
-  // tant que la section est visible et que personne n'y touche, glisser au doigt, entrée en scène
-  // et léger mouvement de caméra au défilement. Avec « réduire les animations » : onglets seulement.
+  // Vitrine vidéo (#ecrans) : choisit la vidéo large ou haute selon l'écran, ne la charge qu'à l'approche,
+  // la joue seulement quand elle est visible, et propose pause / lecture. Avec « réduire les animations »
+  // ou l'économiseur de données, elle reste sur l'image fixe jusqu'à ce que le visiteur appuie sur lecture.
   (function () {
-  var vitrine = document.getElementById('ecrans');
-  if (!vitrine) return;
-  {
-    var onglets = Array.prototype.slice.call(vitrine.querySelectorAll('[role="tab"]'));
-    var panneaux = onglets.map(function (o) { return document.getElementById(o.getAttribute('aria-controls')); });
-    var telephones = Array.prototype.slice.call(vitrine.querySelectorAll('.vitrine__tel'));
-    var DUREE = 6000;
-    var actif = 0, minuterie = null, enVue = false, arreteParVisiteur = false;
-    vitrine.querySelector('.vitrine__onglets').hidden = false;
-    vitrine.classList.add('vitrine--js');
-    vitrine.style.setProperty('--duree', DUREE + 'ms');
-
-    var montrer = function (i, focus) {
-      actif = (i + onglets.length) % onglets.length;
-      onglets.forEach(function (o, n) {
-        var oui = n === actif;
-        o.setAttribute('aria-selected', oui ? 'true' : 'false');
-        o.tabIndex = oui ? 0 : -1;
-        panneaux[n].hidden = !oui;
-      });
-      telephones.forEach(function (t, n) {
-        var ecart = (n - actif + telephones.length) % telephones.length;
-        t.setAttribute('data-pos', ecart === 0 ? 'centre' : (ecart === 1 ? 'droite' : 'gauche'));
-      });
-      if (focus) onglets[actif].focus();
-      relancer();
+    var video = document.querySelector('.vitrine__video video');
+    if (!video) return;
+    var bouton = document.querySelector('.vitrine__lecture');
+    var libelle = bouton.querySelector('.visuellement-cache');
+    var haut = window.matchMedia('(max-width: 700px)');
+    var economie = navigator.connection && navigator.connection.saveData;
+    var voulu = !(reduireMouvements || economie), visible = false, chargee = false;
+    var choisir = function () {
+      var src = haut.matches ? video.dataset.haut : video.dataset.large;
+      video.poster = haut.matches ? video.dataset.afficheHaut : 'img/video-ncc-large.jpg';
+      if (video.querySelector('source').getAttribute('src') !== src) {
+        video.querySelector('source').setAttribute('src', src);
+        if (chargee) { video.load(); appliquer(); }
+      }
     };
-    var arreter = function () { clearTimeout(minuterie); minuterie = null; vitrine.classList.remove('vitrine--auto'); };
-    var relancer = function () {
-      arreter();
-      if (reduireMouvements || arreteParVisiteur || !enVue) return;
-      // Redémarre l'animation du minuteur de l'onglet actif.
-      void vitrine.offsetWidth;
-      vitrine.classList.add('vitrine--auto');
-      minuterie = setTimeout(function () { montrer(actif + 1); }, DUREE);
+    var appliquer = function () {
+      bouton.setAttribute('aria-pressed', voulu ? 'false' : 'true');
+      libelle.textContent = voulu ? "Mettre l'animation en pause" : "Lancer l'animation";
+      if (voulu && visible) {
+        if (!chargee) { chargee = true; video.preload = 'auto'; video.load(); }
+        var essai = video.play(); if (essai && essai.catch) essai.catch(function () {});
+      } else { video.pause(); }
     };
-
-    onglets.forEach(function (o, n) {
-      o.addEventListener('click', function () { arreteParVisiteur = true; montrer(n); });
-      o.addEventListener('keydown', function (e) {
-        var pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (e.key === 'Home') { e.preventDefault(); arreteParVisiteur = true; montrer(0, true); }
-        else if (e.key === 'End') { e.preventDefault(); arreteParVisiteur = true; montrer(onglets.length - 1, true); }
-        else if (pas) { e.preventDefault(); arreteParVisiteur = true; montrer(actif + pas, true); }
-      });
-    });
-    // Toucher un écran sur le côté l'amène au centre.
-    telephones.forEach(function (t, n) {
-      t.addEventListener('click', function () { if (n !== actif) { arreteParVisiteur = true; montrer(n); } });
-    });
-    // Glisser au doigt sur la scène.
-    var scene = vitrine.querySelector('.vitrine__scene');
-    var departX = null, departY = null;
-    scene.addEventListener('touchstart', function (e) { departX = e.touches[0].clientX; departY = e.touches[0].clientY; }, { passive: true });
-    scene.addEventListener('touchend', function (e) {
-      if (departX === null) return;
-      var dx = e.changedTouches[0].clientX - departX, dy = e.changedTouches[0].clientY - departY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { arreteParVisiteur = true; montrer(actif + (dx < 0 ? 1 : -1)); }
-      departX = null;
-    }, { passive: true });
-    // Pause tant que la souris ou le clavier est dans la section.
-    vitrine.addEventListener('mouseenter', arreter);
-    vitrine.addEventListener('mouseleave', relancer);
-    vitrine.addEventListener('focusin', arreter);
-    vitrine.addEventListener('focusout', function (e) { if (!vitrine.contains(e.relatedTarget)) relancer(); });
-
-    if (!reduireMouvements && 'IntersectionObserver' in window) {
-      vitrine.classList.add('vitrine--anim');
+    choisir();
+    if (haut.addEventListener) haut.addEventListener('change', choisir);
+    bouton.hidden = false;
+    bouton.addEventListener('click', function () { voulu = !voulu; appliquer(); });
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entrees) {
-        entrees.forEach(function (e) {
-          enVue = e.isIntersecting;
-          if (enVue) { vitrine.classList.add('vitrine--en-scene'); relancer(); } else { arreter(); }
-        });
-      }, { threshold: 0.25 }).observe(vitrine);
-      // Mouvement de caméra : --vp va de 1 (section en bas de l'écran) à -1 (section en haut).
-      var attente = false;
-      var camera = function () {
-        attente = false;
-        var r = vitrine.getBoundingClientRect(), h = window.innerHeight;
-        if (r.bottom < 0 || r.top > h) return;
-        var p = ((r.top + r.height / 2) - h / 2) / (h / 2 + r.height / 2);
-        vitrine.style.setProperty('--vp', Math.max(-1, Math.min(1, p)).toFixed(3));
-      };
-      window.addEventListener('scroll', function () { if (!attente) { attente = true; requestAnimationFrame(camera); } }, { passive: true });
-      camera();
-    }
-    // Faisceau : tracé en vrais pixels pour que le dessin progressif et la pulsation suivent toute la courbe.
-    var faisceau = vitrine.querySelector('.vitrine__faisceau');
-    var tracer = function () {
-      var w = faisceau.clientWidth || faisceau.getBoundingClientRect().width, h = faisceau.clientHeight || faisceau.getBoundingClientRect().height;
-      if (!w || !h) return;
-      faisceau.setAttribute('viewBox', '0 0 ' + w.toFixed(1) + ' ' + h.toFixed(1));
-      var d = 'M' + w + ' 0 C ' + (w * .62) + ' ' + (h * .02) + ', ' + (w * .18) + ' ' + (h * .34) + ', 0 ' + h;
-      faisceau.querySelectorAll('path').forEach(function (c) { c.setAttribute('d', d); });
-    };
-    tracer();
-    window.addEventListener('resize', tracer);
-    montrer(0);
-  }
+        entrees.forEach(function (e) { visible = e.isIntersecting; appliquer(); });
+      }, { rootMargin: '200px 0px', threshold: 0.01 }).observe(video);
+    } else { visible = true; appliquer(); }
   })();
 })();

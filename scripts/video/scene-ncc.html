@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Scène 3D de NICRESI Control, rendue image par image en vidéo par rendre.mjs.
+     Tout dépend d'un seul temps t (secondes, boucle de DUREE) : window.poser(t). Rien n'est animé tout seul. -->
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../public/css/style.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #050405; }
+  .fond { position: fixed; inset: 0;
+    background: radial-gradient(55% 50% at 50% 62%, rgba(242,106,27,.30), rgba(242,106,27,0) 70%),
+                radial-gradient(35% 30% at 78% 18%, rgba(255,194,26,.14), rgba(255,194,26,0) 70%),
+                linear-gradient(180deg, #060506, #110d0e 60%, #070606); }
+  .halo { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(30% 22% at var(--hx, 30%) 20%, rgba(255,170,90,.10), transparent 70%); }
+  .camera { position: fixed; inset: 0; perspective: 1500px; perspective-origin: 50% 30%; }
+  .monde { position: absolute; left: 50%; top: 80%; width: 0; height: 0; transform-style: preserve-3d; }
+  .monde * { transform-style: preserve-3d; }
+  .sol { position: absolute; left: -1400px; top: -1400px; width: 2800px; height: 2800px; transform: rotateX(90deg);
+    background: repeating-linear-gradient(90deg, rgba(242,106,27,.22) 0 1.5px, transparent 1.5px 90px),
+                repeating-linear-gradient(0deg, rgba(242,106,27,.22) 0 1.5px, transparent 1.5px 90px);
+    -webkit-mask: radial-gradient(closest-side, #000 25%, transparent 92%); mask: radial-gradient(closest-side, #000 25%, transparent 92%); }
+  .reflet-sol { position: absolute; left: -500px; top: -500px; width: 1000px; height: 1000px; transform: rotateX(90deg);
+    background: radial-gradient(closest-side, rgba(255,140,60,.35), transparent 75%); }
+  /* Socle : boîte de verre sombre aux arêtes lumineuses */
+  .socle { position: absolute; }
+  .socle > i { position: absolute; display: block; box-sizing: border-box; backface-visibility: hidden;
+    background: linear-gradient(180deg, rgba(40,28,24,.92), rgba(14,10,10,.96)); border: 1.5px solid rgba(255,150,70,.55);
+    box-shadow: inset 0 0 40px rgba(242,106,27,.12); }
+  .socle > i.dessus { background: linear-gradient(135deg, rgba(255,170,90,.30), rgba(60,34,22,.85) 60%); border-color: rgba(255,200,130,.95);
+    box-shadow: 0 0 22px rgba(255,140,60,.55), inset 0 0 30px rgba(255,170,90,.25); }
+  .objet { position: absolute; }
+  .objet .tel { max-width: none; }
+  .objet .tel .tel__ecran { clip-path: inset(0 round 12.4cqw); }
+  .pile { position: relative; width: 100%; height: calc(100% - 8.4cqw); overflow: hidden; }
+  .pile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .reflet-verre { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+    background: linear-gradient(105deg, transparent calc(var(--rv, -40%) - 18%), rgba(255,255,255,.22) var(--rv, -40%), transparent calc(var(--rv, -40%) + 10%)); }
+  .doigt { position: absolute; z-index: 7; width: 15cqw; height: 15cqw; margin: -7.5cqw 0 0 -7.5cqw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,.25) 55%, transparent 70%); opacity: 0; }
+  .carte { position: absolute; width: 92px; height: 58px; border-radius: 8px; background: #fff; border: 2px dashed #f26a1b;
+    font: 800 15px/1 system-ui, sans-serif; color: #111; display: grid; place-items: center; text-align: center; opacity: 0;
+    box-shadow: 0 14px 24px rgba(0,0,0,.45); }
+  .carte small { display: block; font-weight: 700; font-size: 11px; letter-spacing: 1px; color: #444; margin-top: 3px; }
+  svg { overflow: visible; }
+</style></head>
+<body>
+<div class="fond"></div>
+<div class="camera"><div class="monde" id="monde">
+  <div class="reflet-sol"></div>
+  <div class="sol"></div>
+</div></div>
+<div class="halo" id="halo"></div>
+<script>
+var DUREE = 12;
+var monde = document.getElementById('monde');
+var barre = '<div class="tel__barre BARRE"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div>';
+function socle(x, z, l, p, h) {
+  var s = document.createElement('div'); s.className = 'socle';
+  var faces = [
+    ['dessus', l, p, 'translate3d(' + (-l/2) + 'px,' + (-p/2) + 'px,0) rotateX(90deg) translateZ(' + h + 'px)'],
+    ['', l, h, 'translate3d(' + (-l/2) + 'px,' + (-h) + 'px,' + (p/2) + 'px)'],
+    ['', p, h, 'translate3d(' + (l/2 - p/2) + 'px,' + (-h) + 'px,0) rotateY(90deg)'],
+    ['', p, h, 'translate3d(' + (-l/2 - p/2) + 'px,' + (-h) + 'px,0) rotateY(-90deg)']
+  ];
+  // dessus : le plan rotateX(90) part de y=0 ; on le monte à -h.
+  faces[0][3] = 'translate3d(' + (-l/2) + 'px,' + (-h - p/2) + 'px,0) rotateX(90deg)';
+  faces.forEach(function (f) { var i = document.createElement('i'); if (f[0]) i.className = f[0]; i.style.width = f[1] + 'px'; i.style.height = f[2] + 'px'; i.style.transform = f[3]; s.appendChild(i); });
+  s.style.transform = 'translate3d(' + x + 'px,0,' + z + 'px)';
+  monde.appendChild(s); return s;
+}
+function telephone(x, z, h, l, images, sombre) {
+  var o = document.createElement('div'); o.className = 'objet';
+  var H = l * 19.5 / 9;
+  o.innerHTML = '<div class="tel" style="width:' + l + 'px"><div class="tel__ecran' + (sombre ? ' tel__ecran--sombre' : '') + '">' + barre.replace('BARRE', sombre ? 'tel__barre--clair' : '') +
+    '<div class="pile">' + images.map(function (s) { return '<img src="../../public/img/photos/' + s + '">'; }).join('') + '<div class="doigt"></div></div><div class="reflet-verre"></div></div></div>';
+  o.dataset.base = 'translate3d(' + (x - l/2) + 'px,' + (-h - H - 2) + 'px,' + z + 'px)';
+  o.style.transform = o.dataset.base;
+  monde.appendChild(o); return o;
+}
+// Socles en escalier, comme un plateau de présentation.
+socle(0, 60, 330, 240, 90);
+socle(-360, -150, 270, 200, 150);
+socle(400, -170, 250, 200, 210);
+var centre = telephone(0, 60, 90, 250, ['ncc-ajouter-routeur.jpg', 'ncc-creer-cartes.jpg', 'ncc-cartes-pretes.jpg'], true);
+var gauche = telephone(-360, -150, 150, 205, ['ncc-cartes-pretes.jpg'], false);
+// Antenne (dessin NICRESI) sur le socle haut, faisceau vers le téléphone central.
+var ant = document.createElement('div'); ant.className = 'objet';
+ant.innerHTML = '<svg width="200" height="250" viewBox="0 0 120 150"><defs><radialGradient id="p" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e7e9ee"/><stop offset="1" stop-color="#9da3ad"/></radialGradient><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset=".5" stop-color="#5c6068"/><stop offset="1" stop-color="#1b1c20"/></linearGradient><radialGradient id="l"><stop offset="0" stop-color="#ffe0b0"/><stop offset=".5" stop-color="#f26a1b"/><stop offset="1" stop-color="#f26a1b" stop-opacity="0"/></radialGradient></defs><rect x="72" y="40" width="9" height="110" rx="2" fill="url(#m)"/><rect x="62" y="70" width="26" height="7" rx="2" fill="#3a3d44"/><ellipse cx="50" cy="62" rx="40" ry="46" fill="url(#p)" transform="rotate(-16 50 62)"/><ellipse cx="50" cy="62" rx="40" ry="46" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" transform="rotate(-16 50 62)"/><ellipse cx="46" cy="60" rx="12" ry="14" fill="none" stroke="#c9ced6" stroke-width="1.4" transform="rotate(-16 46 60)"/><circle cx="46" cy="60" r="4.2" fill="#d4d8df"/><circle id="led" cx="62" cy="96" r="7" fill="url(#l)"/><circle cx="62" cy="96" r="1.8" fill="#fff4e6"/></svg>';
+ant.style.transform = 'translate3d(' + (400 - 120) + 'px,' + (-210 - 250) + 'px,-170px)';
+monde.appendChild(ant);
+// Faisceau : plan vertical entre l'antenne et le haut du téléphone central.
+var fx = document.createElement('div'); fx.className = 'objet';
+var A = { x: 400 - 120 + 76, y: -210 - 250 + 100, z: -170 }, B = { x: 118, y: -470, z: 60 };
+var dx = A.x - B.x, dz = A.z - B.z, L = Math.hypot(dx, dz), ang = Math.atan2(dz, dx) * 180 / Math.PI, haut = Math.min(A.y, B.y), hy = Math.max(Math.abs(B.y - A.y), 1), yB = B.y - haut, yA = A.y - haut;
+var chemin = 'M0 ' + yB + ' C ' + L*.35 + ' ' + (yB - 60) + ', ' + L*.7 + ' ' + (yA - 50) + ', ' + L + ' ' + yA;
+fx.innerHTML = '<svg width="' + L + '" height="' + hy + '" viewBox="0 0 ' + L + ' ' + hy + '"><defs><linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><filter id="flou"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
+  '<path id="r0" d="' + chemin + '" fill="none" stroke="url(#fd)" stroke-width="12" opacity=".35" filter="url(#flou)"/>' +
+  '<path id="r1" d="' + chemin + '" fill="none" stroke="url(#fd)" stroke-width="3" stroke-linecap="round"/>' +
+  '<path id="r2" d="' + chemin + '" fill="none" stroke="#fff7e8" stroke-width="4.5" stroke-linecap="round" pathLength="1" stroke-dasharray=".1 .9"/></svg>';
+fx.style.transformOrigin = '0 0';
+fx.style.transform = 'translate3d(' + B.x + 'px,' + haut + 'px,' + B.z + 'px) rotateY(' + (-ang) + 'deg)';
+monde.appendChild(fx);
+// Cartes qui sortent du téléphone à la fin.
+var cartes = [['200 F', '5530 182'], ['200 F', '7712 004'], ['200 F', '4108 937']].map(function (c) {
+  var d = document.createElement('div'); d.className = 'objet carte'; d.innerHTML = c[0] + '<small>' + c[1] + '</small>'; monde.appendChild(d); return d;
+});
+
+var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+var fenetre = function (t, a, b) { return ease((t - a) / (b - a)); };
+window.poser = function (t) {
+  var u = t / DUREE, w = 2 * Math.PI * u;
+  // Caméra : lent travelling circulaire, rapprochement doux, tout revient au départ à t = DUREE.
+  var ry = Math.sin(w) * 14, rx = -9 + Math.cos(w) * 2.5, zoom = 1 + .05 * (1 - Math.cos(w)) / 2;
+  var portrait = innerHeight > innerWidth;
+  var echelle = (portrait ? innerWidth / 1060 : Math.min(innerWidth / 1750, innerHeight / 1080)) * zoom;
+  monde.style.top = portrait ? '80%' : '80%';
+  monde.style.transform = 'scale(' + echelle + ') rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+  document.getElementById('halo').style.setProperty('--hx', (30 + 40 * (Math.sin(w) + 1) / 2) + '%');
+  // Écran central : 0 → routeur, 1 → créer, 2 → prêtes, puis retour au routeur juste avant la boucle.
+  var imgs = centre.querySelectorAll('.pile img');
+  var s1 = fenetre(t, 3.4, 4.1), s2 = fenetre(t, 7.0, 7.7), s3 = fenetre(t, 11.2, 11.9);
+  imgs[0].style.transform = 'translateX(' + (-100 * s1 + 100 * (1 - s3) * (s3 > 0 ? 1 : 0) * 0) + '%)';
+  imgs[0].style.transform = 'translateX(' + (s3 > 0 ? (100 - 100 * s3) : -100 * s1) + '%)';
+  imgs[1].style.transform = 'translateX(' + (100 - 100 * s1 - 100 * s2) + '%)';
+  imgs[2].style.transform = 'translateX(' + (100 - 100 * s2 - 100 * s3) + '%)';
+  imgs[0].style.zIndex = s3 > 0 ? 3 : 1; imgs[2].style.zIndex = 2;
+  // Doigt : touche « Ajouter mon routeur », puis « Créer les cartes », puis « Télécharger ».
+  var doigt = centre.querySelector('.doigt');
+  var touches = [[2.4, 50, 25], [6.0, 50, 57], [9.6, 50, 43]], op = 0, pos = touches[0];
+  touches.forEach(function (k) { var d = t - k[0]; if (d > -0.4 && d < 0.6) { op = d < 0 ? (d + .4) / .4 : 1 - d / .6; pos = k; } });
+  doigt.style.opacity = op.toFixed(3); doigt.style.left = pos[1] + '%'; doigt.style.top = pos[2] + '%';
+  doigt.style.transform = 'scale(' + (1 - .25 * op) + ')';
+  // Reflet qui balaie le verre des trois téléphones.
+  [centre, gauche].forEach(function (o, i) { o.querySelector('.reflet-verre').style.setProperty('--rv', (-40 + 200 * ((u + i * .33) % 1)) + '%'); });
+  // Légère respiration des téléphones (flottent au-dessus du socle).
+  [[centre, 0], [gauche, 1]].forEach(function (p) { p[0].style.transform = p[0].dataset.base + ' translateY(' + (Math.sin(w * 2 + p[1] * 2.1) * 4) + 'px)'; });
+  // Faisceau : la pulsation va de l'antenne au téléphone, 4 fois par boucle.
+  document.getElementById('r2').style.strokeDashoffset = (1 - ((u * 4) % 1) * 1.1).toFixed(4);
+  document.getElementById('led').style.opacity = (.55 + .45 * Math.cos(w * 6)).toFixed(3);
+  // Cartes : jaillissent après « Télécharger » (9.8 s) puis s'effacent avant la boucle.
+  cartes.forEach(function (c, i) {
+    var k = fenetre(t, 9.8 + i * .18, 10.9 + i * .18), f = 1 - fenetre(t, 11.3, 11.9);
+    var x = 80 + i * 70 + k * 40, y = -560 + i * 60 - k * 90, z = 120 + k * 160;
+    c.style.opacity = (Math.min(k * 3, 1) * f).toFixed(3);
+    c.style.transform = 'translate3d(' + (x - 80 * (1 - k)) + 'px,' + (y + 180 * (1 - k)) + 'px,' + z + 'px) rotateZ(' + (-14 + i * 12) * k + 'deg) rotateY(' + (-20 * k) + 'deg) scale(' + (.4 + .6 * k) + ')';
+  });
+};
+window.poser(0);
+</script>
+</body></html>

@@ -752,122 +752,41 @@ p { margin: 0 0 1em; }
   .accueil__photo img, .realisation img { filter: brightness(.92); }
 }
 
-/* Vitrine animée (section #ecrans) : scène sombre façon présentation produit.
-   Les vrais écrans de NICRESI Control tournent sur un socle lumineux ; un faisceau part de l'antenne
-   et rejoint l'écran au centre. --l = largeur du téléphone central, tout le reste en dépend. */
+/* Vitrine vidéo (section #ecrans) : grande carte arrondie avec la vidéo en boucle, bouton pause en bas à droite,
+   puis une rangée d'icônes. La vidéo est rendue par scripts/video/ à partir des vrais écrans de NICRESI Control. */
 .vitrine {
-  --l: clamp(150px, 40vw, 250px);
-  position: relative; overflow: hidden; isolation: isolate; padding: 76px 0 64px; color: #d8d4cf;
-  background:
-    radial-gradient(60% 45% at 50% 58%, rgba(242, 106, 27, .28), rgba(242, 106, 27, 0) 70%),
-    radial-gradient(40% 30% at 80% 10%, rgba(255, 194, 26, .12), rgba(255, 194, 26, 0) 70%),
-    linear-gradient(180deg, #08080a 0%, #121014 55%, #0a0909 100%);
+  padding: 80px 0 64px; color: #d8d4cf;
+  background: radial-gradient(60% 40% at 50% 45%, rgba(242, 106, 27, .16), rgba(242, 106, 27, 0) 70%), linear-gradient(180deg, #08080a, #0f0c0d 60%, #0a0909);
 }
-.vitrine h2, .vitrine h3 { color: #fff; }
+.vitrine h2 { color: #fff; }
 .vitrine .surtitre { color: var(--orange); }
-.vitrine__tete { text-align: center; max-width: 760px; }
-.vitrine__intro { color: #bdb7b0; font-size: 1.08rem; margin-inline: auto; max-width: 620px; }
-
-.vitrine__scene {
-  position: relative; margin: 26px auto 0; width: min(1000px, 100%);
-  height: calc(var(--l) * 2.17 + 150px);
-  transform: rotateX(calc(var(--vp, 0) * 6deg)); transform-origin: 50% 100%;
+.vitrine__tete { text-align: center; max-width: 780px; }
+.vitrine__intro { color: #bdb7b0; font-size: 1.08rem; max-width: 640px; margin-inline: auto; }
+.vitrine__video {
+  position: relative; margin: 34px auto 0; max-width: 1100px; border-radius: 22px; overflow: hidden; background: #050405;
+  box-shadow: 0 0 0 1px rgba(255, 170, 90, .22), 0 40px 80px -30px rgba(242, 106, 27, .45), 0 30px 60px -20px rgba(0, 0, 0, .8);
 }
-/* Sol quadrillé qui fuit vers l'horizon, comme un plateau de studio */
-.vitrine__sol {
-  position: absolute; left: -20%; right: -20%; bottom: -10px; height: 46%; z-index: 0;
-  background:
-    repeating-linear-gradient(90deg, rgba(242, 106, 27, .32) 0 1px, transparent 1px 64px),
-    repeating-linear-gradient(0deg, rgba(242, 106, 27, .32) 0 1px, transparent 1px 64px);
-  transform: perspective(420px) rotateX(62deg); transform-origin: 50% 100%;
-  -webkit-mask: linear-gradient(transparent, #000 45%, #000 70%, transparent);
-  mask: linear-gradient(transparent, #000 45%, #000 70%, transparent);
-  opacity: .55;
+.vitrine__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.vitrine__lecture {
+  position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
 }
-/* Socle rond lumineux sous l'écran central */
-.vitrine__socle {
-  position: absolute; z-index: 1; left: 50%; bottom: 8px; width: calc(var(--l) * 1.9); height: calc(var(--l) * .34);
-  transform: translateX(-50%); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 210, 122, .55), rgba(242, 106, 27, .35) 45%, rgba(242, 106, 27, 0) 100%);
-  box-shadow: 0 0 0 1px rgba(255, 194, 26, .25) inset;
+/* Icône pause (deux barres) ou lecture (triangle) selon l'état */
+.vitrine__lecture::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 16px;
+  background: linear-gradient(90deg, var(--noir) 0 35%, transparent 35% 65%, var(--noir) 65%); }
+.vitrine__lecture[aria-pressed="true"]::before { width: 0; height: 0; background: none; margin: auto auto auto 17px;
+  border-left: 14px solid var(--noir); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.vitrine__fonctions {
+  list-style: none; margin: 34px auto 0; padding: 0; max-width: 980px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; text-align: center; color: #e9e4de; font-weight: 600; font-size: .98rem;
 }
-.vitrine__antenne {
-  position: absolute; z-index: 2; top: 0; left: calc(50% + var(--l) * .55); width: calc(var(--l) * .55); height: auto;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .6));
-  transform: translateY(calc(var(--vp, 0) * -18px));
-}
-.vitrine__led { animation: vitrine-led 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes vitrine-led { 50% { opacity: .35; transform: scale(.7); } }
-/* Faisceau : de la parabole (en haut à droite) au haut de l'écran central */
-.vitrine__faisceau {
-  position: absolute; z-index: 5; top: calc(var(--l) * .28); left: 50%; width: calc(var(--l) * .76); height: calc(122px - var(--l) * .28);
-  overflow: visible; pointer-events: none;
-}
-.vitrine__rayon { fill: none; stroke: url(#vf-degrade); stroke-width: 2.5; stroke-linecap: round; }
-.vitrine:not(.vitrine--js) .vitrine__rayon { vector-effect: non-scaling-stroke; }
-.vitrine__rayon--halo { stroke-width: 10; opacity: .35; filter: blur(4px); }
-.vitrine__rayon--pulsation { stroke: #fff7e8; stroke-width: 3; stroke-dasharray: .14 .86; stroke-dashoffset: .14; opacity: 0; }
-.vitrine--anim .vitrine__rayon--pulsation { opacity: 1; animation: vitrine-pulsation 2.2s linear infinite; }
-@keyframes vitrine-pulsation { to { stroke-dashoffset: -1; } }
-
-.vitrine__ecrans { position: absolute; z-index: 4; left: 0; right: 0; top: 120px; display: grid; justify-items: center; perspective: 1100px; }
-/* Coins arrondis garantis même pendant les rotations 3D (Chrome perd parfois overflow + border-radius). */
-.vitrine__tel .tel__ecran { clip-path: inset(0 round 12.4cqw); }
-.vitrine__tel {
-  grid-area: 1 / 1; width: var(--l); max-width: none;
-  transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .9s, filter .9s;
-  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .25), 1px 1px 0 #2c2d30, 2px 2px 0 #222326,
-    0 40px 60px -20px rgba(0, 0, 0, .8), 0 0 60px -10px rgba(242, 106, 27, .45);
-}
-.vitrine__tel[data-pos="centre"] { z-index: 3; transform: none; }
-.vitrine__tel[data-pos="gauche"] { z-index: 1; transform: translateX(-68%) translateY(9%) scale(.78) rotateY(24deg); filter: brightness(.55) saturate(.8); }
-.vitrine__tel[data-pos="droite"] { z-index: 1; transform: translateX(68%) translateY(9%) scale(.78) rotateY(-24deg); filter: brightness(.55) saturate(.8); }
-/* Entrée en scène (seulement avec JavaScript) : les écrans montent sur le socle, le faisceau se dessine. */
-.vitrine--anim .vitrine__tel { opacity: 0; translate: 0 22%; transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .9s, filter .9s, translate 1s cubic-bezier(.2, .8, .2, 1); }
-.vitrine--anim.vitrine--en-scene .vitrine__tel { opacity: 1; translate: 0 0; }
-.vitrine--anim.vitrine--en-scene .vitrine__tel[data-pos="gauche"] { transition-delay: 0s, .15s, 0s, .15s; }
-.vitrine--anim.vitrine--en-scene .vitrine__tel[data-pos="droite"] { transition-delay: 0s, .3s, 0s, .3s; }
-.vitrine--anim .vitrine__rayon:not(.vitrine__rayon--pulsation) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s .5s ease-out; }
-.vitrine--anim.vitrine--en-scene .vitrine__rayon:not(.vitrine__rayon--pulsation) { stroke-dashoffset: 0; }
-.vitrine--anim .vitrine__antenne { opacity: 0; transition: opacity .8s .2s; }
-.vitrine--anim.vitrine--en-scene .vitrine__antenne { opacity: 1; }
-
-.vitrine__bas { margin-top: 30px; text-align: center; }
-.vitrine__onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
-.vitrine__onglets button {
-  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 48px;
-  padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06);
-  color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background .25s, color .25s, border-color .25s;
-}
-.vitrine__onglets button:hover { border-color: var(--orange); }
-.vitrine__onglets button[aria-selected="true"] { background: var(--orange); border-color: var(--orange); color: var(--noir); }
-.vitrine__num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, .14); font-size: .9rem; }
-.vitrine__onglets button[aria-selected="true"] .vitrine__num { background: var(--noir); color: var(--orange); }
-/* Minuteur de lecture automatique : se remplit sous l'onglet actif */
-.vitrine__minuteur { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--noir); transform: scaleX(0); transform-origin: left; opacity: .45; }
-.vitrine--auto .vitrine__onglets button[aria-selected="true"] .vitrine__minuteur { animation: vitrine-minuteur var(--duree, 6s) linear forwards; }
-@keyframes vitrine-minuteur { to { transform: scaleX(1); } }
-.vitrine__textes { max-width: 640px; margin-inline: auto; }
-.vitrine__texte { text-align: left; margin-bottom: 14px; }
-.vitrine__texte p { color: #cfc9c2; margin: 0; }
-.vitrine--js .vitrine__texte { text-align: center; margin: 0; animation: vitrine-texte .5s ease-out; }
-@keyframes vitrine-texte { from { opacity: 0; transform: translateY(8px); } }
-.vitrine--js .vitrine__texte h3 { display: none; }
-.vitrine__suite { margin: 22px 0 0; }
+.vitrine__fonctions li { display: grid; justify-items: center; gap: 10px; }
+.vitrine__fonctions svg { width: 40px; height: 40px; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vitrine__suite { margin: 30px 0 0; text-align: center; }
 .vitrine .lien-fleche { color: var(--or); }
-
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .vitrine { padding: 56px 0 48px; }
-  .vitrine__scene { height: calc(var(--l) * 2.17 + 120px); }
-  .vitrine__ecrans { top: 96px; }
-  .vitrine__faisceau { height: calc(98px - var(--l) * .28); }
-  .vitrine__tel[data-pos="gauche"] { transform: translateX(-58%) translateY(8%) scale(.72) rotateY(24deg); }
-  .vitrine__tel[data-pos="droite"] { transform: translateX(58%) translateY(8%) scale(.72) rotateY(-24deg); }
-  .vitrine__onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .vitrine__onglets button { flex-direction: column; gap: 6px; padding: 10px 6px 12px; border-radius: 18px; font-size: .86rem; line-height: 1.2; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vitrine__scene, .vitrine__antenne { transform: none; }
-  .vitrine__tel, .vitrine__rayon, .vitrine__antenne { transition: none !important; }
-  .vitrine__led, .vitrine__rayon--pulsation, .vitrine__texte { animation: none !important; }
+  .vitrine__video { border-radius: 18px; margin-top: 24px; }
+  .vitrine__video video { aspect-ratio: 4 / 5; }
+  .vitrine__fonctions { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; font-size: .9rem; }
 }
