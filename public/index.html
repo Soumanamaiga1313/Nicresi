@@ -70,29 +70,36 @@
 
   <main id="contenu">
 
-    <!-- 1. Accueil : le Wi-Fi en tête, deux moyens de contact visibles sans défiler. -->
+    <!-- 1. Accueil : qui (NICRESI, au Niger), quoi (Wi-Fi d'abord), comment nous joindre (une action principale).
+         Une vraie photo de chantier, à fond perdu à droite sur ordinateur, au-dessus du titre sur téléphone. -->
     <section id="accueil" class="accueil">
-      <div class="conteneur accueil__grille accueil__grille--photo">
+      <div class="conteneur accueil__grille">
         <div class="accueil__texte">
-          <p class="surtitre">La Nigérienne des Créations et des Solutions Informatiques</p>
-          <h1><mark class="surligneur">Wi-Fi</mark>, réseaux et outils numériques pour votre activité, au Niger.</h1>
-          <p class="accueil__sous-titre">
-            NICRESI installe et gère des Wi-Fi zones, crée des sites, applications et logiciels sur mesure,
-            équipe vos locaux en informatique et en solaire, et forme vos équipes.
-          </p>
+          <p class="accueil__lieu">La Nigérienne des Créations et des Solutions Informatiques · Téra, Niger</p>
+          <h1>Nous installons votre <span class="accent">Wi-Fi</span> et les outils numériques de votre activité.</h1>
+          <p class="accueil__sous-titre">Wi-Fi zones et Starlink, sites et logiciels, matériel informatique et solaire, formation. Nos techniciens viennent sur place, installent, expliquent et restent joignables.</p>
           <div class="actions actions--accueil">
-            <a class="bouton" href="https://wa.me/22793191920?text=Bonjour%20NICRESI%2C%20j%27ai%20un%20projet%20et%20je%20souhaite%20en%20parler.">Écrire sur WhatsApp</a>
-            <a class="bouton bouton--contour" href="tel:+22793191920">Appeler le +227 93 19 19 20</a>
+            <a class="bouton bouton--grand" href="https://wa.me/22793191920?text=Bonjour%20NICRESI%2C%20j%27ai%20un%20projet%20et%20je%20souhaite%20en%20parler.">Parler de mon projet sur WhatsApp</a>
+            <a class="accueil__tel" href="tel:+22793191920">ou appelez le <strong>+227 93 19 19 20</strong></a>
           </div>
-          <p class="accueil__suite"><a class="lien-fleche" href="#solutions">Voir ce que nous pouvons faire pour vous</a></p>
           <p class="signature">Créer. Connecter. Construire.</p>
         </div>
-        <figure class="accueil__photo relief">
+        <figure class="accueil__photo">
           <img src="img/photos/technicien-terrain.jpg" alt="Un technicien NICRESI en tenue orange, assis sur un banc, prépare un point d'accès Wi-Fi sur un chantier" width="560" height="700" fetchpriority="high">
           <div class="tel tel--petit tel--accueil" aria-hidden="true"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-cartes-pretes.jpg" alt="" width="390" height="844"></div></div>
-          <figcaption>Préparation d'un point d'accès Wi-Fi, directement sur le chantier.</figcaption>
+          <figcaption>Sur un chantier : préparation d'un point d'accès Wi-Fi. Sur le téléphone, l'écran NICRESI Control.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <!-- 1 ter. Repères : uniquement des faits vérifiables (pas de chiffres inventés). -->
+    <section class="reperes" aria-label="NICRESI en bref">
+      <ul class="conteneur reperes__liste">
+        <li><strong>Téra, région de Tillabéri</strong><span>Notre base, d'où partent nos techniciens</span></li>
+        <li><strong>Wi-Fi zones et Starlink</strong><span>Notre activité principale</span></li>
+        <li><strong>NICRESI Control</strong><span>Notre propre logiciel, en service sur nicresi.com</span></li>
+        <li><strong><a href="tel:+22793191920">+227 93 19 19 20</a></strong><span>Téléphone et WhatsApp</span></li>
+      </ul>
     </section>
 
     <!-- 1 bis. Vitrine vidéo (même principe que les grandes pages produit) : une vidéo en boucle,
@@ -110,7 +117,7 @@
         <figure class="vitrine__video">
           <video muted loop playsinline preload="none" poster="img/video-ncc-large.jpg" width="1280" height="720"
                  data-large="video/ncc-large.mp4" data-haut="video/ncc-haut.mp4" data-affiche-haut="img/video-ncc-haut.jpg"
-                 aria-label="Animation : un ordinateur portable avec le site NICRESI, un téléphone avec NICRESI Control et une antenne, sur des socles lumineux. Le vrai écran de création de cartes : choix du forfait, du nombre, puis le lot prêt à imprimer.">
+                 aria-label="Animation : un ordinateur portable avec le site NICRESI, un téléphone avec NICRESI Control et une antenne. Le vrai écran de création de cartes : choix du forfait, du nombre, puis le lot prêt à imprimer.">
             <source src="video/ncc-large.mp4" type="video/mp4">
           </video>
           <button type="button" class="vitrine__lecture" aria-pressed="false" hidden>
@@ -134,11 +141,10 @@
       <div class="conteneur">
         <p class="surtitre">Nos services</p>
         <h2>Que voulez-vous faire ?</h2>
+        <p class="section__intro">Quatre métiers, une même équipe. Le Wi-Fi d'abord, parce que c'est notre activité principale.</p>
         <div class="portes-accueil">
           <article class="porte-accueil porte-accueil--vedette" id="sol-reseau">
-            <div class="mini" aria-hidden="true">
-              <svg class="mini__svg" viewBox="0 0 160 96" width="160" height="96" focusable="false"><defs><linearGradient id="rw-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#fff4e4"/></linearGradient><linearGradient id="rw-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcbc"/><stop offset="1" stop-color="#d9b48a"/></linearGradient><linearGradient id="rw-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bd8a"/><stop offset="1" stop-color="#c99459"/></linearGradient><linearGradient id="rw-ap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dee5"/></linearGradient><linearGradient id="rw-cadre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3d40"/><stop offset="1" stop-color="#0e0e10"/></linearGradient><linearGradient id="rw-vitre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0f5"/><stop offset="1" stop-color="#5d93c4"/></linearGradient></defs><rect width="160" height="96" rx="12" fill="url(#rw-ciel)"/><path d="M0 74 H160 V84 Q160 96 148 96 H12 Q0 96 0 84Z" fill="url(#rw-sol)"/><ellipse cx="44" cy="75" rx="38" ry="3" fill="#000" opacity=".12"/><rect x="10" y="34" width="66" height="40" fill="url(#rw-mur)"/><rect x="8" y="31" width="70" height="4" rx="1" fill="#b98d5f"/><rect x="20" y="50" width="12" height="24" rx="1" fill="#7a4b26"/><circle cx="30" cy="62" r=".9" fill="#e8c27a"/><rect x="44" y="44" width="22" height="14" rx="1" fill="url(#rw-vitre)" stroke="#8a6440" stroke-width="1.2"/><path d="M55 44 V58" stroke="#8a6440" stroke-width="1"/><g class="a1"><rect x="55" y="8" width="2.4" height="24" fill="#8f969e"/><rect x="50" y="10" width="12" height="17" rx="2.5" fill="url(#rw-ap)" stroke="#c4cad1" stroke-width=".6"/><circle cx="56" cy="23.5" r="1.1" fill="#22c55e"/><rect x="53.5" y="13" width="5" height=".8" rx=".4" fill="#c4cad1"/></g><path class="a2 trait" d="M66 12 a7 7 0 0 1 0 11" fill="none" stroke="#f26a1b" stroke-width="2.4" stroke-linecap="round"/><path class="a3 trait" d="M71 8 a13 13 0 0 1 0 19" fill="none" stroke="#f26a1b" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><g class="a4"><ellipse cx="108" cy="84" rx="13" ry="2.2" fill="#000" opacity=".15"/><rect x="96" y="26" width="25" height="54" rx="5.0" fill="url(#rw-cadre)"/><rect x="97.6" y="27.6" width="21.8" height="50.8" rx="3.8" fill="#fff"/><rect x="105.0" y="29" width="7.0" height="2.6" rx="1.3" fill="#111"/><rect x="98.6" y="34" width="19.8" height="10" rx="2" fill="#e8f7ee"/><path d="M103 40.5 a4 4 0 0 1 6 0 M104.4 42 a2 2 0 0 1 3.2 0" fill="none" stroke="#16a34a" stroke-width="1" stroke-linecap="round"/><circle cx="106" cy="43" r=".6" fill="#16a34a"/><text x="108.5" y="51" text-anchor="middle" class="mini__texte" style="font-size:4.2px">Connecté</text><rect x="99.5" y="55" width="18" height="2.2" rx="1.1" fill="#e5e7eb"/><rect x="99.5" y="59.5" width="13" height="2.2" rx="1.1" fill="#e5e7eb"/><rect x="99.5" y="68" width="18" height="5" rx="2.5" fill="#f26a1b"/></g><g class="a5"><rect x="129" y="15" width="27" height="19" rx="2" fill="#000" opacity=".12" transform="rotate(-6 142 25)"/><g transform="rotate(-6 142 24)"><rect x="127" y="13" width="27" height="19" rx="2" fill="#fff" stroke="#f26a1b" stroke-width=".8" stroke-dasharray="2 1.4"/><text x="140.5" y="21" text-anchor="middle" class="mini__texte" style="font-size:6px">200 F</text><text x="140.5" y="28" text-anchor="middle" class="mini__texte" style="font-size:4.4px;letter-spacing:.4px">5530 182</text></g></g></svg>
-            </div>
+            <figure class="service__photo"><img src="img/photos/antenne.jpg" alt="Deux techniciens NICRESI fixent un mât d'antenne sur un toit" width="720" height="955" loading="lazy"></figure>
             <h3>Avoir Internet et ouvrir une Wi-Fi zone</h3>
             <p>Notre activité principale. Nous installons la connexion, l'antenne et les points d'accès, puis nous vous donnons les outils pour vendre vos cartes.</p>
             <ul>
@@ -168,9 +174,7 @@
             <a class="lien-fleche" href="#contact" data-service="Sites, applications et logiciels">Parler de mon projet de site ou de logiciel</a>
           </article>
           <article class="porte-accueil" id="sol-equipements">
-            <div class="mini" aria-hidden="true">
-              <svg class="mini__svg" viewBox="0 0 160 96" width="160" height="96" focusable="false"><defs><linearGradient id="rs-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd2ff"/><stop offset="1" stop-color="#fff1d6"/></linearGradient><linearGradient id="rs-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe8cf"/><stop offset="1" stop-color="#e2c29b"/></linearGradient><linearGradient id="rs-toit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0522d"/><stop offset="1" stop-color="#7a3b1e"/></linearGradient><linearGradient id="rs-pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a96"/><stop offset="1" stop-color="#14335f"/></linearGradient><linearGradient id="rs-bat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset="1" stop-color="#b8bec6"/></linearGradient><linearGradient id="rs-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bd8a"/><stop offset="1" stop-color="#c99459"/></linearGradient><radialGradient id="rs-soleil"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffcc33"/><stop offset="1" stop-color="#ff9d1f"/></radialGradient><radialGradient id="rs-lueur"><stop offset="0" stop-color="#ffe680" stop-opacity=".9"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient></defs><rect width="160" height="96" rx="12" fill="url(#rs-ciel)"/><g class="a1"><circle cx="134" cy="20" r="17" fill="url(#rs-lueur)"/><circle cx="134" cy="20" r="8.5" fill="url(#rs-soleil)"/></g><path d="M0 76 H160 V84 Q160 96 148 96 H12 Q0 96 0 84Z" fill="url(#rs-sol)"/><ellipse cx="46" cy="77" rx="40" ry="3" fill="#000" opacity=".12"/><rect x="14" y="40" width="64" height="36" fill="url(#rs-mur)"/><polygon points="8,41 22,18 70,18 84,41" fill="url(#rs-toit)"/><g class="a2"><polygon points="28,21 66,21 63,37 24,37" fill="url(#rs-pv)" stroke="#d7dde4" stroke-width="1.2" stroke-linejoin="round"/><path d="M36.4 22 L32.4 36" stroke="#6f9bd1" stroke-width=".5"/><path d="M43.8 22 L39.8 36" stroke="#6f9bd1" stroke-width=".5"/><path d="M51.2 22 L47.2 36" stroke="#6f9bd1" stroke-width=".5"/><path d="M58.6 22 L54.6 36" stroke="#6f9bd1" stroke-width=".5"/><path d="M27 29 H64" stroke="#6f9bd1" stroke-width=".5"/><polygon points="30,22 40,22 36,30 27,30" fill="#fff" opacity=".12"/></g><rect x="24" y="54" width="11" height="22" rx="1" fill="#7a4b26"/><rect x="48" y="50" width="16" height="12" rx="1" fill="#f6efe6" stroke="#8a6440" stroke-width="1.1"/><path class="a3 trait" d="M78 30 C 96 30, 96 44, 104 52" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="117" cy="80" rx="17" ry="2.4" fill="#000" opacity=".15"/><rect x="102" y="50" width="30" height="29" rx="3" fill="url(#rs-bat)" stroke="#9aa1aa" stroke-width=".8"/><rect x="107" y="46.5" width="5" height="4" rx="1" fill="#d12f2f"/><rect x="122" y="46.5" width="5" height="4" rx="1" fill="#2f2f33"/><rect x="106" y="56" width="22" height="16" rx="1.5" fill="#1f2937"/><rect class="a4 remplit" x="107.5" y="57.5" width="19" height="13" rx="1" fill="#22c55e"/><text x="117" y="76.6" text-anchor="middle" class="mini__texte" style="font-size:3.8px;fill:#374151">12 V</text><g class="a5"><circle cx="56" cy="56" r="13" fill="url(#rs-lueur)"/><rect x="48" y="50" width="16" height="12" rx="1" fill="#ffe27a" stroke="#8a6440" stroke-width="1.1"/><path d="M56 50 V62 M48 56 H64" stroke="#8a6440" stroke-width=".8"/></g></svg>
-            </div>
+            <figure class="service__photo"><img src="img/photos/solaire.jpg" alt="Technicien NICRESI raccordant un panneau solaire" width="460" height="1020" loading="lazy"></figure>
             <h3>Équiper un local et l'alimenter au solaire</h3>
             <p>Nous fournissons, installons et entretenons le matériel, et nous dimensionnons panneaux et batteries selon ce que vous devez alimenter.</p>
             <ul>
@@ -181,9 +185,6 @@
             <a class="lien-fleche" href="#contact" data-service="Matériel informatique et solaire">Demander un devis matériel ou solaire</a>
           </article>
           <article class="porte-accueil" id="sol-formation">
-            <div class="mini" aria-hidden="true">
-              <svg class="mini__svg" viewBox="0 0 160 96" width="160" height="96" focusable="false"><defs><linearGradient id="rf-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e8"/><stop offset="1" stop-color="#efdcc3"/></linearGradient><linearGradient id="rf-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a66"/><stop offset="1" stop-color="#a8794a"/></linearGradient><linearGradient id="rf-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a46"/><stop offset="1" stop-color="#8a5a30"/></linearGradient><linearGradient id="rf-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef1"/><stop offset="1" stop-color="#a9afb7"/></linearGradient></defs><rect width="160" height="96" rx="12" fill="url(#rf-mur)"/><path d="M0 70 H160 V84 Q160 96 148 96 H12 Q0 96 0 84Z" fill="url(#rf-sol)"/><rect x="28" y="8" width="90" height="46" rx="2" fill="#9ca3af"/><rect x="30" y="10" width="86" height="42" fill="#fff"/><rect x="52" y="54" width="42" height="2.5" rx="1" fill="#9ca3af"/><path class="a1 trait" d="M38 20 H92" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/><path class="a2 trait" d="M38 29 H80" stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round"/><path class="a3 trait" d="M38 38 H100" stroke="#f26a1b" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="74" width="140" height="5" rx="1.5" fill="url(#rf-table)"/><g class="a4"><path d="M29.0 82.0 Q29.0 70.0 38 70.0 Q47.0 70.0 47.0 82.0Z" fill="#f26a1b"/><circle cx="38" cy="64" r="5.0" fill="#6b4226"/><path d="M33.0 63.0 A5.0 5.0 0 0 1 43.0 63.0 Q38 60.0 33.0 63.0Z" fill="#1b1310"/><path d="M71.0 81.0 Q71.0 69.0 80 69.0 Q89.0 69.0 89.0 81.0Z" fill="#2f6f8f"/><circle cx="80" cy="63" r="5.0" fill="#4a2f1b"/><path d="M75.0 62.0 A5.0 5.0 0 0 1 85.0 62.0 Q80 59.0 75.0 62.0Z" fill="#1b1310"/><path d="M113.0 82.0 Q113.0 70.0 122 70.0 Q131.0 70.0 131.0 82.0Z" fill="#3f3f46"/><circle cx="122" cy="64" r="5.0" fill="#5b3a22"/><path d="M117.0 63.0 A5.0 5.0 0 0 1 127.0 63.0 Q122 60.0 117.0 63.0Z" fill="#1b1310"/><path d="M44 74 l6 -9 h14 l-4 9z" fill="url(#rf-alu)"/><path d="M86 74 l6 -9 h14 l-4 9z" fill="url(#rf-alu)"/></g><g class="a5"><rect x="122" y="10" width="30" height="21" rx="1.5" fill="#000" opacity=".1" transform="translate(1.5 1.5)"/><rect x="122" y="10" width="30" height="21" rx="1.5" fill="#fffdf7" stroke="#e5d6b8" stroke-width=".6"/><text x="137" y="17" text-anchor="middle" class="mini__texte" style="font-size:4.2px">Attestation</text><rect x="126" y="20" width="16" height="1.3" rx=".6" fill="#d1d5db"/><rect x="126" y="23.5" width="12" height="1.3" rx=".6" fill="#d1d5db"/><circle cx="146" cy="25" r="3.6" fill="#f5b301"/><circle cx="146" cy="25" r="2.2" fill="none" stroke="#fff" stroke-width=".6"/></g></svg>
-            </div>
             <h3>Se former ou être conseillé</h3>
             <p>Nous formons les personnes qui utiliseront les outils, et nous vous aidons à choisir avant d'investir.</p>
             <ul>
@@ -388,7 +389,7 @@
       </div>
     </section>
 
-    <!-- 5. Comment ça se passe : la méthode en quatre temps, illustrée par la scène animée. -->
+    <!-- 5. Comment ça se passe : la méthode en quatre temps, en frise. -->
     <section id="methode" class="section section--sombre">
       <div class="conteneur">
         <p class="surtitre">Comment ça se passe</p>
@@ -417,188 +418,6 @@
               <p>Nous formons les utilisateurs et restons joignables pour l'entretien et les évolutions.</p>
             </li>
           </ol>
-          <figure class="scene" aria-labelledby="scene-legende">
-            <!-- Animation signature : un quartier nigérien qui évolue grâce aux solutions NICRESI.
-                 Sans JavaScript, la scène s'affiche complète et immobile. -->
-            <svg class="scene__svg" viewBox="0 0 800 460" role="group" aria-labelledby="scene-titre" aria-describedby="scene-desc">
-              <title id="scene-titre">Un quartier nigérien équipé par NICRESI</title>
-              <desc id="scene-desc">Une boutique, une école et un bureau expriment un besoin. NICRESI conçoit un logiciel, installe une antenne, des panneaux solaires et relie les bâtiments, puis forme et accompagne les utilisateurs.</desc>
-              <defs>
-                <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#fde7cf"/>
-                  <stop offset="1" stop-color="#fff7ee"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Décor -->
-              <rect width="800" height="460" fill="url(#ciel)"/>
-              <circle cx="690" cy="80" r="38" fill="#f6a24a" opacity=".55"/>
-              <path d="M0 360 Q200 340 400 352 T800 346 V460 H0Z" fill="#e9b97c"/>
-              <path d="M0 392 Q220 378 420 390 T800 384 V460 H0Z" fill="#dda362"/>
-              <!-- Acacia -->
-              <g class="decor-arbre">
-                <rect x="736" y="292" width="7" height="64" fill="#7a4b26"/>
-                <ellipse cx="740" cy="288" rx="46" ry="14" fill="#7d8f3c"/>
-                <ellipse cx="722" cy="280" rx="24" ry="9" fill="#8fa349"/>
-              </g>
-
-              <!-- Liaisons lumineuses (phase intégration) -->
-              <g class="el el--liaisons">
-                <path class="liaison" d="M372 128 Q260 150 158 250"/>
-                <path class="liaison" d="M372 128 Q420 170 452 238"/>
-                <path class="liaison" d="M372 128 Q520 140 640 236"/>
-              </g>
-
-              <!-- Boutique -->
-              <g class="batiment" id="bat-boutique" data-cible="#sol-numerique" tabindex="0" role="link" aria-label="La boutique : création et solutions numériques">
-                <rect x="80" y="250" width="160" height="110" rx="4" fill="#c98a52"/>
-                <rect x="74" y="242" width="172" height="14" rx="3" fill="#a96c3a"/>
-                <rect x="96" y="266" width="128" height="20" rx="3" fill="#111"/>
-                <text x="160" y="281" text-anchor="middle" class="enseigne">BOUTIQUE</text>
-                <rect x="102" y="300" width="50" height="60" fill="#7a4b26"/>
-                <rect x="166" y="300" width="56" height="34" rx="2" fill="#fff7ee" class="vitre"/>
-                <!-- Écran du logiciel de gestion (utilisation) -->
-                <g class="el el--ecran-boutique">
-                  <rect x="172" y="305" width="44" height="24" rx="2" fill="#111"/>
-                  <rect x="176" y="309" width="16" height="4" fill="#f26a1b"/>
-                  <rect x="176" y="316" width="36" height="3" fill="#fff"/>
-                  <rect x="176" y="322" width="28" height="3" fill="#fff"/>
-                </g>
-                <!-- Panneaux solaires (intégration) -->
-                <g class="el el--solaire">
-                  <polygon points="98,242 150,242 158,226 106,226" fill="#1f3550"/>
-                  <polygon points="160,242 212,242 220,226 168,226" fill="#1f3550"/>
-                  <path d="M124 226 l-4 16 M150 226 l-4 16 M186 226 l-4 16 M212 226 l-4 16" stroke="#6f8fb3" stroke-width="1.5"/>
-                </g>
-              </g>
-
-              <!-- Antenne (réseau) -->
-              <g class="batiment" id="mat-antenne" data-cible="#sol-reseau" tabindex="0" role="link" aria-label="L'antenne : connectivité et infrastructures réseau">
-                <rect x="300" y="300" width="144" height="60" rx="4" fill="#d9a46b"/>
-                <rect x="330" y="318" width="22" height="42" fill="#7a4b26"/>
-                <rect x="372" y="316" width="44" height="22" rx="2" fill="#fff7ee"/>
-                <g class="el el--antenne">
-                  <rect x="369" y="128" width="6" height="172" fill="#555"/>
-                  <path d="M372 140 L350 300 M372 140 L394 300" stroke="#777" stroke-width="2"/>
-                  <rect x="360" y="146" width="24" height="10" rx="2" fill="#f26a1b"/>
-                  <circle cx="372" cy="128" r="6" fill="#f26a1b"/>
-                  <g class="ondes">
-                    <path d="M352 110 a28 28 0 0 1 40 0" />
-                    <path d="M340 96 a46 46 0 0 1 64 0" />
-                  </g>
-                </g>
-              </g>
-
-              <!-- École (formation) -->
-              <g class="batiment" id="bat-ecole" data-cible="#formation" tabindex="0" role="link" aria-label="L'école : formation, conseil et accompagnement">
-                <rect x="470" y="238" width="140" height="122" rx="4" fill="#eed2a8"/>
-                <polygon points="462,240 540,196 618,240" fill="#b5652a"/>
-                <text x="540" y="230" text-anchor="middle" class="enseigne enseigne--sombre">ÉCOLE</text>
-                <rect x="490" y="262" width="30" height="26" rx="2" fill="#fff7ee"/>
-                <rect x="560" y="262" width="30" height="26" rx="2" fill="#fff7ee"/>
-                <rect x="526" y="306" width="28" height="54" fill="#7a4b26"/>
-                <!-- Tableau de formation (accompagnement) -->
-                <g class="el el--formation">
-                  <rect x="486" y="258" width="38" height="34" rx="2" fill="#2d3b2d"/>
-                  <path d="M492 268 h22 M492 276 h16 M492 284 h24" stroke="#fff" stroke-width="2"/>
-                </g>
-              </g>
-
-              <!-- Bureau (logiciel / organisation) -->
-              <g class="batiment" id="bat-bureau" data-cible="#sol-equipements" tabindex="0" role="link" aria-label="Le bureau : équipements informatiques et solutions énergétiques">
-                <rect x="634" y="226" width="96" height="134" rx="4" fill="#cfa173"/>
-                <g fill="#fff7ee">
-                  <rect x="648" y="242" width="24" height="20" rx="2"/><rect x="692" y="242" width="24" height="20" rx="2"/>
-                  <rect x="648" y="276" width="24" height="20" rx="2"/><rect x="692" y="276" width="24" height="20" rx="2"/>
-                </g>
-                <rect x="670" y="314" width="24" height="46" fill="#7a4b26"/>
-                <g class="el el--ordinateurs">
-                  <rect x="650" y="245" width="20" height="13" rx="1" fill="#111"/>
-                  <rect x="694" y="279" width="20" height="13" rx="1" fill="#111"/>
-                  <rect x="653" y="248" width="9" height="3" fill="#f26a1b"/>
-                  <rect x="697" y="282" width="9" height="3" fill="#f26a1b"/>
-                </g>
-              </g>
-
-              <!-- Bulles de besoin (phase 1) -->
-              <g class="el el--besoins">
-                <g class="bulle"><rect x="102" y="176" width="116" height="42" rx="12" fill="#fff" stroke="#111"/><path d="M152 218 l8 12 l6 -12" fill="#fff" stroke="#111"/><text x="160" y="203" text-anchor="middle" class="bulle__texte">Un logiciel ?</text></g>
-                <g class="bulle"><rect x="484" y="144" width="112" height="42" rx="12" fill="#fff" stroke="#111"/><path d="M532 186 l8 12 l6 -12" fill="#fff" stroke="#111"/><text x="540" y="171" text-anchor="middle" class="bulle__texte">Internet ?</text></g>
-                <g class="bulle"><rect x="614" y="170" width="136" height="42" rx="12" fill="#fff" stroke="#111"/><path d="M676 212 l8 12 l6 -12" fill="#fff" stroke="#111"/><text x="682" y="197" text-anchor="middle" class="bulle__texte">De l'énergie ?</text></g>
-              </g>
-
-              <!-- Maquette de conception (phase 2) -->
-              <g class="el el--conception">
-                <rect x="40" y="40" width="200" height="128" rx="8" fill="#111"/>
-                <rect x="40" y="40" width="200" height="18" rx="8" fill="#2a2a2a"/>
-                <circle cx="54" cy="49" r="3" fill="#f26a1b"/><circle cx="64" cy="49" r="3" fill="#888"/><circle cx="74" cy="49" r="3" fill="#888"/>
-                <rect class="maquette" x="54" y="68" width="80" height="10" rx="2" fill="#f26a1b"/>
-                <rect class="maquette" x="54" y="86" width="172" height="6" rx="2" fill="#fff"/>
-                <rect class="maquette" x="54" y="98" width="140" height="6" rx="2" fill="#fff"/>
-                <rect class="maquette" x="54" y="114" width="52" height="40" rx="4" fill="#333"/>
-                <rect class="maquette" x="114" y="114" width="52" height="40" rx="4" fill="#333"/>
-                <rect class="maquette" x="174" y="114" width="52" height="40" rx="4" fill="#333"/>
-                <text x="232" y="53" text-anchor="end" class="maquette__titre">Site web</text>
-                <!-- Application mobile -->
-                <rect x="262" y="40" width="62" height="112" rx="10" fill="#111"/>
-                <rect x="268" y="52" width="50" height="86" rx="3" fill="#2a2a2a"/>
-                <rect class="maquette" x="273" y="58" width="40" height="8" rx="2" fill="#f26a1b"/>
-                <rect class="maquette" x="273" y="72" width="40" height="18" rx="3" fill="#fff"/>
-                <rect class="maquette" x="273" y="95" width="40" height="18" rx="3" fill="#fff"/>
-                <rect class="maquette" x="273" y="118" width="40" height="14" rx="7" fill="#f26a1b"/>
-                <text x="293" y="168" text-anchor="middle" class="maquette__titre maquette__titre--sombre">Application</text>
-                <!-- Logiciel de gestion -->
-                <rect x="346" y="40" width="200" height="104" rx="8" fill="#111"/>
-                <rect x="346" y="40" width="200" height="18" rx="8" fill="#2a2a2a"/>
-                <text x="356" y="53" class="maquette__titre">Logiciel de gestion</text>
-                <rect class="maquette" x="358" y="68" width="44" height="64" rx="3" fill="#333"/>
-                <rect class="maquette" x="410" y="68" width="124" height="10" rx="2" fill="#fff"/>
-                <rect class="maquette" x="410" y="86" width="124" height="10" rx="2" fill="#555"/>
-                <rect class="maquette" x="410" y="104" width="124" height="10" rx="2" fill="#555"/>
-                <rect class="maquette" x="410" y="122" width="70" height="10" rx="2" fill="#f26a1b"/>
-              </g>
-
-              <!-- Techniciens (phase 3) -->
-              <g class="el el--techniciens">
-                <g transform="translate(278 312)">
-                  <circle cx="0" cy="-30" r="7" fill="#5b3a22"/>
-                  <rect x="-8" y="-22" width="16" height="26" rx="4" fill="#f26a1b"/>
-                  <rect x="-7" y="4" width="6" height="18" fill="#f26a1b"/><rect x="1" y="4" width="6" height="18" fill="#f26a1b"/>
-                  <path d="M8 -16 l14 -10" stroke="#f26a1b" stroke-width="5" stroke-linecap="round"/>
-                </g>
-                <g transform="translate(258 318)">
-                  <circle cx="0" cy="-30" r="7" fill="#4a2f1b"/>
-                  <rect x="-8" y="-22" width="16" height="26" rx="4" fill="#f26a1b"/>
-                  <rect x="-7" y="4" width="6" height="18" fill="#f26a1b"/><rect x="1" y="4" width="6" height="18" fill="#f26a1b"/>
-                </g>
-              </g>
-
-              <!-- Utilisateur au smartphone (phase 4) -->
-              <g class="el el--utilisateur">
-                <g transform="translate(286 346)">
-                  <circle cx="0" cy="-34" r="7" fill="#5b3a22"/>
-                  <rect x="-9" y="-26" width="18" height="30" rx="5" fill="#2f6f8f"/>
-                  <rect x="-8" y="4" width="7" height="20" fill="#333"/><rect x="1" y="4" width="7" height="20" fill="#333"/>
-                  <rect x="9" y="-24" width="10" height="16" rx="2" fill="#111"/>
-                  <rect x="11" y="-21" width="6" height="3" fill="#f26a1b"/>
-                </g>
-                <g class="bulle"><rect x="232" y="262" width="132" height="26" rx="8" fill="#111"/><text x="298" y="279" text-anchor="middle" class="bulle__texte bulle__texte--clair">Tout fonctionne ✓</text></g>
-              </g>
-
-              <!-- Logo final (phase 5) -->
-              <g class="el el--logo">
-                <rect x="250" y="400" width="300" height="46" rx="23" fill="#111"/>
-                <text x="400" y="429" text-anchor="middle" class="scene__slogan">NICRESI · Créer. Connecter. Construire.</text>
-              </g>
-            </svg>
-
-            <figcaption id="scene-legende" class="scene__legende">
-              <span class="scene__etape" aria-live="polite">Cliquez sur la boutique, l'antenne, le bureau ou l'école pour découvrir nos activités.</span>
-            </figcaption>
-            <div class="scene__controles" hidden>
-              <button type="button" class="scene__pause" aria-pressed="false">Mettre en pause</button>
-            </div>
-          </figure>
         </div>
       </div>
     </section>
@@ -612,9 +431,7 @@
           <h2>Comprendre, utiliser et faire évoluer vos outils</h2>
           <p>Nous formons les personnes qui utiliseront les outils au quotidien, en initiation comme en perfectionnement. Dites-nous qui doit être formé et sur quoi : nous vous proposons un contenu, une durée et un lieu adaptés.</p>
           <a class="bouton" href="#contact" data-service="Formation et conseil">Me renseigner sur les formations</a>
-          <div class="mini illus" aria-hidden="true">
-            <svg class="illus__svg" viewBox="0 0 200 120" width="400" height="240" focusable="false"><defs><linearGradient id="rc-mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3e8"/><stop offset="1" stop-color="#ecd5b6"/></linearGradient><linearGradient id="rc-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a66"/><stop offset="1" stop-color="#9f7043"/></linearGradient><linearGradient id="rc-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a46"/><stop offset="1" stop-color="#83552d"/></linearGradient><linearGradient id="rc-alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef1"/><stop offset="1" stop-color="#9ea5ae"/></linearGradient><linearGradient id="rc-ecran" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#111827"/></linearGradient></defs><rect width="200" height="120" rx="14" fill="url(#rc-mur)"/><rect x="150" y="12" width="36" height="44" rx="2" fill="#bfe0ff" stroke="#b98d5f" stroke-width="2"/><path d="M168 12 V56 M150 34 H186" stroke="#b98d5f" stroke-width="1.5"/><path d="M0 92 H200 V106 Q200 120 186 120 H14 Q0 120 0 106Z" fill="url(#rc-sol)"/><rect x="22" y="10" width="100" height="56" rx="2" fill="#9ca3af"/><rect x="24" y="12" width="96" height="52" fill="#fff"/><rect x="30" y="18" width="38" height="24" rx="1.5" fill="#fff1e8" stroke="#f26a1b" stroke-width=".8"/><path class="a1 trait" d="M74 22 H112 M74 30 H104 M74 38 H110" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/><path class="a1 trait" d="M34 36 l7 -8 6 5 8 -10 6 7" fill="none" stroke="#f26a1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g class="a4"><path d="M120.5 79.0 Q120.5 61.0 134 61.0 Q147.5 61.0 147.5 79.0Z" fill="#f26a1b"/><circle cx="134" cy="52" r="7.5" fill="#4a2f1b"/><path d="M126.5 50.5 A7.5 7.5 0 0 1 141.5 50.5 Q134 46.0 126.5 50.5Z" fill="#1b1310"/><path d="M125 79 h18 v16 h-4 v-10 h-10 v10 h-4z" fill="#2b2b2e"/><path d="M142 66 l-14 -12" stroke="#4a2f1b" stroke-width="2.4" stroke-linecap="round"/></g><g class="a3"><path d="M32.75 106.5 Q32.75 91.5 44 91.5 Q55.25 91.5 55.25 106.5Z" fill="#f26a1b"/><circle cx="44" cy="84" r="6.25" fill="#6b4226"/><path d="M37.75 82.75 A6.25 6.25 0 0 1 50.25 82.75 Q44 79.0 37.75 82.75Z" fill="#1b1310"/><path d="M74.75 106.5 Q74.75 91.5 86 91.5 Q97.25 91.5 97.25 106.5Z" fill="#2f6f8f"/><circle cx="86" cy="84" r="6.25" fill="#4a2f1b"/><path d="M79.75 82.75 A6.25 6.25 0 0 1 92.25 82.75 Q86 79.0 79.75 82.75Z" fill="#1b1310"/><path d="M116.75 106.5 Q116.75 91.5 128 91.5 Q139.25 91.5 139.25 106.5Z" fill="#1e7a3c"/><circle cx="128" cy="84" r="6.25" fill="#5b3a22"/><path d="M121.75 82.75 A6.25 6.25 0 0 1 134.25 82.75 Q128 79.0 121.75 82.75Z" fill="#1b1310"/><path d="M158.75 106.5 Q158.75 91.5 170 91.5 Q181.25 91.5 181.25 106.5Z" fill="#3f3f46"/><circle cx="170" cy="84" r="6.25" fill="#7a4b2a"/><path d="M163.75 82.75 A6.25 6.25 0 0 1 176.25 82.75 Q170 79.0 163.75 82.75Z" fill="#1b1310"/></g><rect x="8" y="98" width="184" height="6" rx="2" fill="url(#rc-table)"/><g class="a2"><path d="M50 100 l7 -12 h19 l-5 12z" fill="url(#rc-alu)"/><circle cx="64" cy="94" r="1.2" fill="#d1d5db"/><path d="M92 100 l7 -12 h19 l-5 12z" fill="url(#rc-alu)"/><circle cx="106" cy="94" r="1.2" fill="#d1d5db"/><path d="M134 100 l7 -12 h19 l-5 12z" fill="url(#rc-alu)"/><circle cx="148" cy="94" r="1.2" fill="#d1d5db"/><path d="M176 100 l7 -12 h19 l-5 12z" fill="url(#rc-alu)"/><circle cx="190" cy="94" r="1.2" fill="#d1d5db"/></g><g class="a5"><rect x="153" y="62" width="42" height="14" rx="7" fill="#ffd34d" stroke="#e0a800" stroke-width=".6"/><text x="174" y="71.6" text-anchor="middle" class="mini__texte" style="font-size:6.4px">Attestation</text></g></svg>
-          </div>
+          <figure class="formation__photo"><img src="img/photos/equipe.jpg" alt="Un technicien de l'équipe NICRESI en tenue de travail orange" width="665" height="1420" loading="lazy"></figure>
         </div>
         <ul class="liste-douce">
           <li>Outils informatiques et numériques, de l'initiation au perfectionnement</li>
@@ -634,11 +451,11 @@
           <p class="surtitre">À propos</p>
           <h2>Une entreprise nigérienne de technologie, proche de ses clients</h2>
           <p>NICRESI, la Nigérienne des Créations et des Solutions Informatiques, est implantée à Téra, dans la région de Tillabéri. Nous identifions des besoins, concevons des solutions adaptées, intégrons les technologies et accompagnons leur utilisation.</p>
-          <p>Le Wi-Fi et les réseaux sont notre activité principale. Nous créons aussi des sites, des applications et des logiciels, dont NICRESI Control, notre propre outil de gestion des Wi-Fi zones. Nos techniciens se déplacent pour installer, régler et dépanner.</p>
+          <p>Le Wi-Fi et les réseaux sont notre activité principale. Nous créons aussi des sites, des applications et des logiciels, dont NICRESI Control, notre propre outil de gestion des Wi-Fi zones.</p>
           <ul class="valeurs">
-            <li><strong>Créer</strong> des solutions adaptées à chaque besoin.</li>
-            <li><strong>Connecter</strong> les personnes, les lieux et les services.</li>
-            <li><strong>Construire</strong> dans la durée, avec nos clients.</li>
+            <li><strong>Sur place.</strong> Nos techniciens se déplacent pour installer, régler et dépanner.</li>
+            <li><strong>Avec vous.</strong> Nous formons les personnes qui utiliseront les outils.</li>
+            <li><strong>Dans la durée.</strong> Nous restons joignables après l'installation, par téléphone et WhatsApp.</li>
           </ul>
         </div>
       </div>

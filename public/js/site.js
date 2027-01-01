@@ -290,17 +290,16 @@
     document.querySelectorAll('.pc__vue, .tel__vue').forEach(function (v) { observateurAppareils.observe(v); });
   }
 
-  // Apparition au défilement : titres, textes, cartes et photos glissent à leur place quand ils arrivent à l'écran,
-  // en descendant comme en remontant, et repartent quand ils en sortent. Rien n'est caché sans JavaScript
+  // Apparition au défilement : titres, textes et photos glissent une fois à leur place quand ils arrivent à l'écran. Rien n'est caché sans JavaScript
   // ni avec « réduire les animations ».
   if (!reduireMouvements && 'IntersectionObserver' in window) {
     var cibles = [
       ['#solutions .surtitre, #solutions h2, #realisations .surtitre, #realisations h2, #realisations .section__intro, .filtres', 'bas'],
-      ['.porte-accueil, .quiz, .simulateur, .realisation, .methode, .liste-douce li, .faq details, #questions .surtitre, #questions h2', 'bas'],
+      ['.porte-accueil, .reperes li, .quiz, .simulateur, .realisation, .methode, .liste-douce li, .faq details, #questions .surtitre, #questions h2', 'bas'],
       ['.control__grille > div:first-child > *, .demo-ncc', 'bas'],
-      ['#methode .surtitre, #methode h2, #methode .section__intro, .scene', 'bas'],
-      ['#formation .deux-colonnes > div > *', 'gauche'],
-      ['.apropos__logo, .illus', 'gauche'],
+      ['#methode .surtitre, #methode h2, #methode .section__intro', 'bas'],
+      ['#formation .deux-colonnes > div > *', 'bas'],
+      ['.apropos__logo, .formation__photo', 'bas'],
       ['#a-propos .apropos > div > *, #contact .conteneur > * > *', 'bas']
     ];
     var vus = [];
@@ -317,12 +316,10 @@
     var observateurApparition = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {
         var el = e.target;
+        // Une seule apparition, courte : ensuite le contenu reste en place.
         if (e.isIntersecting) {
           el.classList.add('apparait--visible');
-        } else {
-          el.classList.remove('apparait--visible');
-          // Sorti par le haut : il reviendra depuis le haut quand on remonte.
-          el.classList.toggle('apparait--au-dessus', e.boundingClientRect.top < 0);
+          observateurApparition.unobserve(el);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
