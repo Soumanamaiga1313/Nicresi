@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette B · Carnet de terrain · NICRESI</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 500 800; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/plex-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --basalte: #1f2428;  /* noir minéral, un peu froid : fait ressortir l'orange et la latérite des photos */
+  --basalte-2: #2b3136;
+  --sable: #ede4d3;    /* sable du Sahel */
+  --papier: #fffcf5;
+  --laterite: #9c4a24; /* orange terre, pour le texte sur fond clair */
+  --orange: #f06a1d;   /* orange NICRESI */
+  --olive: #55665b;    /* vert minéral, états « fait » */
+  --titre: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sable); color: var(--basalte); font: 400 1.05rem/1.6 var(--sans); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titre); font-stretch: 78%; font-weight: 750; line-height: .98; margin: 0 0 .45em; letter-spacing: -.005em; }
+p { margin: 0 0 1em; }
+.lim { width: min(1280px, 100% - 40px); margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.bouton { display: inline-flex; align-items: center; gap: .5em; padding: 14px 22px; background: var(--orange); color: var(--basalte); font: 700 1rem var(--sans);
+  text-decoration: none; border: 0; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s, transform .12s; }
+.bouton:hover { background: var(--papier); color: var(--basalte); }
+.bouton:active { transform: scale(.98); }
+.bouton--clair { background: var(--basalte); color: var(--papier); }
+.bouton--clair:hover { background: var(--orange); color: var(--basalte); }
+.lien { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--orange); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.note { font-family: var(--mono); font-size: .72rem; color: #7b7466; }
+.anime .revele { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.anime .revele.vu { opacity: 1; transform: none; }
+
+/* ---------- En-tête ---------- */
+.tete { background: var(--basalte); color: var(--papier); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #394046; }
+.tete .lim { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 800 1.1rem var(--titre); letter-spacing: .06em; text-decoration: none; }
+.logo img { width: 24px; height: 32px; }
+.nav { display: flex; gap: 26px; align-items: center; }
+.nav a { text-decoration: none; font-size: .95rem; }
+.nav a:not(.bouton):hover { color: var(--orange); }
+.nav .bouton { padding: 9px 14px; }
+
+/* ---------- 1. Premier écran : photo annotée ---------- */
+.une { background: var(--basalte); color: #e7e2d8; }
+.une__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: calc(100svh - 64px); }
+.une__photo { position: relative; margin: 0; overflow: hidden; }
+.une__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.repere { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--orange); color: var(--basalte);
+  font: 600 .8rem var(--mono); display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(31,36,40,.55); }
+.anime .repere { transform: scale(0); transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+.anime .vu .repere { transform: scale(1); }
+.anime .vu .repere:nth-of-type(2) { transition-delay: .5s; }
+.anime .vu .repere:nth-of-type(3) { transition-delay: .9s; }
+.anime .vu .repere:nth-of-type(4) { transition-delay: 1.3s; }
+.une__texte { padding: clamp(40px, 6vw, 88px) max(20px, calc((100vw - 1280px) / 2)) 48px clamp(28px, 5vw, 72px); display: flex; flex-direction: column; }
+.une .mono { color: #a9b0b3; }
+.une h1 { font-size: clamp(3rem, 7.4vw, 7.2rem); color: var(--papier); margin: .25em 0 .35em; }
+.une h1 span { color: var(--orange); }
+.une__chapo { font-size: 1.15rem; max-width: 30em; color: #cfc9be; }
+.legende-photo { list-style: none; margin: 18px 0 30px; padding: 0; border-top: 1px solid #3d444a; max-width: 34em; }
+.legende-photo li { display: grid; grid-template-columns: 38px 1fr; padding: 10px 0; border-bottom: 1px solid #3d444a; font-size: .95rem; }
+.legende-photo b { font: 600 .8rem var(--mono); color: var(--orange); padding-top: 3px; }
+.une__contact { margin-top: auto; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.une__contact .lien { color: var(--papier); }
+
+/* ---------- 2. Situations : colonnes côte à côte, à faire glisser sur téléphone ---------- */
+.situations { padding: clamp(64px, 9vw, 120px) 0 clamp(48px, 7vw, 96px); }
+.situations__tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.situations h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 0; max-width: 11em; }
+.colonnes { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 0; border-top: 2px solid var(--basalte); }
+.colonne { padding: 0 22px 24px; border-right: 1px solid #cdbfa8; display: flex; flex-direction: column; }
+.colonne:first-child { padding-left: 0; }
+.colonne:last-child { border-right: 0; padding-right: 0; }
+.colonne .mono { color: var(--laterite); padding: 16px 0 10px; }
+.colonne h3 { font-size: clamp(1.45rem, 2.2vw, 2rem); min-height: 2.9em; }
+.colonne figure { margin: 0 0 16px; overflow: hidden; }
+.colonne img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.colonne:first-child img { aspect-ratio: 4 / 5; }
+.colonne:hover img { transform: scale(1.03); }
+.colonne dl { margin: 0 0 18px; font-size: .95rem; }
+.colonne dt { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #6f6758; margin-top: 10px; }
+.colonne dd { margin: 2px 0 0; }
+.colonne .lien { margin-top: auto; align-self: flex-start; }
+.glisser { display: none; }
+
+/* ---------- 3. Journal d'intervention ---------- */
+.journal { background: var(--papier); padding: clamp(64px, 9vw, 120px) 0; }
+.journal__tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
+.journal h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 0; }
+.bobine { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 36px max(20px, calc((100vw - 1280px) / 2)); scrollbar-width: thin; }
+.bobine figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+.bobine img { height: min(62vh, 560px); width: auto; }
+.bobine figcaption { padding-top: 10px; font-size: .9rem; max-width: 30ch; }
+.bobine figcaption .mono { display: block; color: var(--laterite); }
+.fiche { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--basalte); }
+.fiche div { padding: 18px 24px 0 0; }
+.fiche div + div { padding-left: 24px; border-left: 1px solid #ddd2bf; }
+.fiche h3 { font-size: 1.6rem; }
+.fiche .vide { color: var(--laterite); }
+
+/* ---------- 4. NICRESI Control : choisir une tâche, la voir se dérouler ---------- */
+.ncc { background: var(--basalte); color: #e3ded4; padding: clamp(64px, 9vw, 120px) 0; }
+.ncc__grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 48px; align-items: center; }
+.ncc h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); color: var(--papier); }
+.ncc .mono { color: #a9b0b3; }
+.taches { display: grid; gap: 8px; margin: 24px 0; }
+.taches [role="tab"] { all: unset; cursor: pointer; display: grid; grid-template-columns: 1fr auto; padding: 16px 18px; border: 1px solid #454c52; border-radius: 6px; font: 700 1.15rem var(--titre); font-stretch: 85%; transition: background .2s, border-color .2s; }
+.taches [role="tab"]::after { content: "→"; color: var(--orange); }
+.taches [aria-selected="true"] { background: var(--orange); color: var(--basalte); border-color: var(--orange); }
+.taches [aria-selected="true"]::after { color: var(--basalte); }
+.taches [role="tab"]:focus-visible { outline: 3px solid var(--papier); outline-offset: 2px; }
+.tel { width: min(310px, 100%); margin: 0 auto; aspect-ratio: 390 / 844; padding: 10px; background: #0d0f10; border-radius: 44px; box-shadow: 0 0 0 1px #3a4045, 0 40px 70px -40px rgba(0,0,0,.9); }
+.tel__ecran { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 35px; background: #fff; }
+.tel__ecran::before { content: ""; position: absolute; z-index: 3; top: 10px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #0b0b0b; }
+.vue { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.vue.on { opacity: 1; }
+.vue img, .vue video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.anime .vue.on img.defile { animation: defile 6s ease-in-out .6s both; }
+@keyframes defile { to { object-position: 50% 100%; } }
+.pas { list-style: none; margin: 0; padding: 0; counter-reset: pas; }
+.pas li { counter-increment: pas; padding: 14px 0 14px 44px; border-top: 1px solid #3d444a; position: relative; color: #8e969b; transition: color .3s; }
+.pas li::before { content: counter(pas); position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid #5a6166; display: grid; place-items: center; font: 600 .78rem var(--mono); }
+.pas li.on { color: var(--papier); }
+.pas li.on::before { background: var(--orange); border-color: var(--orange); color: var(--basalte); }
+.pas li.fait::before { background: var(--olive); border-color: var(--olive); color: var(--papier); content: "✓"; }
+.pas b { display: block; font: 700 1.05rem var(--sans); }
+.barre { height: 2px; background: #3d444a; margin-top: 16px; overflow: hidden; }
+.barre span { display: block; height: 100%; width: 0; background: var(--orange); }
+.ncc__fin { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.ncc__fin .lien { color: var(--papier); }
+
+/* ---------- 5. Qui intervient ---------- */
+.gens { padding: clamp(64px, 9vw, 120px) 0; }
+.gens h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); max-width: 12em; }
+.portraits { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin-top: 32px; }
+.portraits figure { margin: 0; }
+.portraits img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; }
+.portraits .a-faire { aspect-ratio: 4 / 5; border: 2px dashed #b3a58d; display: grid; place-items: center; text-align: center; padding: 20px; color: #7b7466; font-size: .9rem; }
+.portraits figcaption { padding-top: 8px; }
+.portraits figcaption b { font: 700 1.15rem var(--titre); font-stretch: 85%; display: block; }
+
+/* ---------- 6. Contact ---------- */
+.contact { background: var(--orange); padding: clamp(48px, 7vw, 88px) 0; }
+.contact .lim { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.contact a.num { font: 750 clamp(2.6rem, 7vw, 6rem)/1 var(--titre); font-stretch: 75%; text-decoration: none; color: var(--basalte); }
+.contact p { margin: 0 0 14px; font-weight: 600; }
+
+.annexe { padding: 64px 0 96px; }
+.nuancier { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 20px 0 36px; }
+.nuancier div { aspect-ratio: 1; padding: 10px; font: 500 .7rem var(--mono); display: flex; flex-direction: column; justify-content: flex-end; }
+.typo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 860px) {
+  .nav a:not(.bouton) { display: none; }
+  .une__grille { grid-template-columns: 1fr; min-height: 0; }
+  .une__photo { aspect-ratio: 4 / 5; max-height: 72svh; width: 100%; }
+  .une__texte { padding: 26px 20px 36px; }
+  .une h1 { font-size: 3.4rem; margin-top: .15em; }
+  .une__contact { margin-top: 8px; }
+  .une__contact .bouton { width: 100%; justify-content: center; }
+  /* Situations : une colonne par écran, on glisse de l'une à l'autre */
+  .colonnes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; gap: 16px; border-top: 0; scrollbar-width: none; }
+  .colonne, .colonne:first-child, .colonne:last-child { flex: 0 0 82%; scroll-snap-align: center; padding: 0; border: 0; border-top: 2px solid var(--basalte); }
+  .colonne h3 { min-height: 0; }
+  .colonne:first-child img, .colonne img { aspect-ratio: 4 / 3; }
+  .glisser { display: block; }
+  .journal__tete, .ncc__grille, .typo { grid-template-columns: 1fr; gap: 20px; }
+  .bobine img { height: 52vh; }
+  .fiche { grid-template-columns: 1fr; }
+  .fiche div + div { padding-left: 0; border-left: 0; border-top: 1px solid #ddd2bf; }
+  .tel { width: 64vw; }
+  .portraits { grid-template-columns: 1fr 1fr; }
+  .portraits figure:first-child { grid-column: 1 / -1; }
+  .nuancier { grid-template-columns: repeat(4, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .colonne img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="lim">
+    <a class="logo" href="#"><img src="../../img/girafe.png" alt="" width="24" height="32">NICRESI</a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#situations">Situations</a><a href="#journal">Réalisations</a><a href="#ncc">NICRESI Control</a><a href="#gens">Équipe</a>
+      <a class="bouton" href="tel:+22793191920">+227 93 19 19 20</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Premier écran : la photo de chantier est expliquée comme une page de carnet, repères numérotés. -->
+  <section class="une">
+    <div class="une__grille">
+      <figure class="une__photo revele">
+        <img src="../img/chantier.jpg" alt="Un technicien NICRESI prépare un point d'accès Wi-Fi sur un chantier ; repères numérotés sur le matériel" width="693" height="1536" fetchpriority="high">
+        <span class="repere" style="left:47%;top:30%">1</span>
+        <span class="repere" style="left:79%;top:47%">2</span>
+        <span class="repere" style="left:37%;top:62%">3</span>
+      </figure>
+      <div class="une__texte">
+        <p class="mono revele">NICRESI · Téra, Niger · étude, installation, suivi</p>
+        <h1 class="revele">Le numérique, <span>installé</span> sur le terrain.</h1>
+        <p class="une__chapo revele">Wi-Fi zones et Starlink, logiciels, matériel et solaire. Nous venons voir, nous installons, nous formons, et nous restons joignables.</p>
+        <ol class="legende-photo revele" aria-label="Sur cette photo">
+          <li><b>1</b>Un technicien NICRESI prépare l'installation sur place</li>
+          <li><b>2</b>Le point d'accès Wi-Fi, réglé avant la pose</li>
+          <li><b>3</b>Son alimentation, raccordée et vérifiée</li>
+        </ol>
+        <div class="une__contact revele">
+          <a class="bouton" href="https://wa.me/22793191920">Écrire sur WhatsApp</a>
+          <a class="lien" href="tel:+22793191920">ou appeler le +227 93 19 19 20</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Quatre situations côte à côte : chaque visiteur retrouve la sienne. -->
+  <section class="situations" id="situations">
+    <div class="lim">
+      <div class="situations__tete">
+        <h2 class="revele">Vous êtes dans l'une de ces situations&nbsp;?</h2>
+        <p class="mono glisser">Glissez pour voir les quatre →</p>
+      </div>
+      <div class="colonnes">
+        <article class="colonne revele">
+          <p class="mono">Situation 01 · Wi-Fi</p>
+          <h3>Une boutique qui veut vendre du Wi-Fi</h3>
+          <figure><img src="../img/boutique.jpg" alt="Technicien NICRESI en boutique, devant un ordinateur et du matériel réseau" style="object-position:50% 12%" loading="lazy"></figure>
+          <dl><dt>Nous faisons</dt><dd>Connexion, antenne, points d'accès, réglés sur place.</dd><dt>Vous obtenez</dt><dd>Des cartes à vendre et vos ventes sur votre téléphone.</dd></dl>
+          <a class="lien" href="https://wa.me/22793191920?text=Wi-Fi%20zone">Étudier ma Wi-Fi zone</a>
+        </article>
+        <article class="colonne revele">
+          <p class="mono">Situation 02 · Logiciel</p>
+          <h3>Une entreprise qui veut suivre ses ventes</h3>
+          <figure><img src="../img/site-ordinateur.jpg" alt="Capture d'un site conçu par NICRESI" style="object-position:top" loading="lazy"></figure>
+          <dl><dt>Nous faisons</dt><dd>Un logiciel ou un site conçu d'après votre façon de travailler.</dd><dt>Vous obtenez</dt><dd>Ventes et stock au même endroit, sans cahier.</dd></dl>
+          <a class="lien" href="https://wa.me/22793191920?text=Logiciel">Parler de mon logiciel</a>
+        </article>
+        <article class="colonne revele">
+          <p class="mono">Situation 03 · Formation</p>
+          <h3>Une école qui veut s'équiper</h3>
+          <figure><img src="../img/equipe.jpg" alt="Un technicien NICRESI en tenue de travail" style="object-position:50% 15%" loading="lazy"></figure>
+          <dl><dt>Nous faisons</dt><dd>Matériel de la salle, réseau, puis formation du personnel.</dd><dt>Vous obtenez</dt><dd>Une équipe autonome et une attestation NICRESI.</dd></dl>
+          <a class="lien" href="https://wa.me/22793191920?text=Ecole">Équiper mon école</a>
+        </article>
+        <article class="colonne revele">
+          <p class="mono">Situation 04 · Solaire</p>
+          <h3>Un propriétaire qui veut son énergie</h3>
+          <figure><img src="../img/solaire.jpg" alt="Technicien NICRESI raccordant un panneau solaire" style="object-position:50% 30%" loading="lazy"></figure>
+          <dl><dt>Nous faisons</dt><dd>Le bilan de vos appareils, puis panneaux, batteries, onduleur.</dd><dt>Vous obtenez</dt><dd>Une installation dimensionnée pour votre usage.</dd></dl>
+          <a class="lien" href="https://wa.me/22793191920?text=Solaire">Dimensionner mon solaire</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Une réalisation racontée comme un journal d'intervention, photos en bobine. -->
+  <section class="journal" id="journal">
+    <div class="lim journal__tete">
+      <h2 class="revele">Journal d'une intervention</h2>
+      <p class="revele">Chaque réalisation est racontée dans l'ordre où elle s'est passée, avec les photos de l'équipe.</p>
+    </div>
+    <div class="bobine" tabindex="0" aria-label="Photos de l'intervention, à faire défiler">
+      <figure><img src="../img/chantier.jpg" alt="Préparation du point d'accès et de son alimentation sur le chantier" loading="lazy"><figcaption><span class="mono">Étape 1 · Préparation</span>Réglage du point d'accès et de son alimentation, au sol.</figcaption></figure>
+      <figure><img src="../img/antenne.jpg" alt="Deux techniciens fixent le mât d'antenne sur le toit" loading="lazy"><figcaption><span class="mono">Étape 2 · Pose</span>Fixation du mât en hauteur pour porter la liaison.</figcaption></figure>
+      <figure><img src="../img/boutique.jpg" alt="Configuration du matériel avant remise au client" loading="lazy"><figcaption><span class="mono">Étape 3 · Réglage</span>Configuration du matériel avant la remise.</figcaption></figure>
+      <figure><div style="height:min(62vh,560px);aspect-ratio:9/16;border:2px dashed #b3a58d;display:grid;place-items:center;text-align:center;padding:16px;color:#7b7466">Photo à faire&nbsp;:<br>le client qui se connecte, ou qui vend sa première carte</div><figcaption><span class="mono">Étape 4 · Mise en service</span>[À compléter par NICRESI]</figcaption></figure>
+    </div>
+    <div class="lim fiche revele">
+      <div><p class="mono">Le besoin</p><h3>Qui, où, quel problème</h3><p class="vide">[À compléter : le client et son besoin, avec son accord.]</p></div>
+      <div><p class="mono">Le travail</p><h3>Ce que nous avons fait</h3><p>Préparation du point d'accès et de son alimentation, pose d'un mât, réglage du matériel sur place.</p></div>
+      <div><p class="mono">Le résultat</p><h3>Ce qui a changé</h3><p class="vide">[À compléter, sans chiffre non vérifié.]</p></div>
+    </div>
+  </section>
+
+  <!-- 4. NICRESI Control : le visiteur choisit une tâche et la voit se dérouler sur les vrais écrans. -->
+  <section class="ncc" id="ncc">
+    <div class="lim ncc__grille" data-onglets>
+      <div>
+        <p class="mono revele">Notre logiciel · NICRESI Control</p>
+        <h2 class="revele">Gérer sa Wi-Fi zone, tâche par tâche</h2>
+        <p class="revele">Choisissez ce que vous voulez faire : l'écran réel se déroule comme chez un propriétaire.</p>
+        <div class="taches" role="tablist" aria-label="Tâches">
+          <button role="tab" id="tc" aria-controls="pc" aria-selected="true">Créer et imprimer des cartes</button>
+          <button role="tab" id="tv" aria-controls="pv" aria-selected="false" tabindex="-1">Consulter les ventes du jour</button>
+        </div>
+        <div class="ncc__fin"><a class="bouton" href="/nicresi-control/">Découvrir NICRESI Control</a><a class="lien" href="/owner">Mon espace</a></div>
+      </div>
+      <div class="tel"><div class="tel__ecran" id="ecran-ncc">
+        <div class="vue" data-t="c" data-i="0"><img src="../img/ncc-creer-cartes.jpg" alt="Écran réel : choix du forfait"></div>
+        <div class="vue" data-t="c" data-i="1"><video src="../video/ncc-creation.mp4" muted playsinline preload="metadata" aria-label="Enregistrement réel de la création d'un lot"></video></div>
+        <div class="vue" data-t="c" data-i="2"><img src="../img/ncc-cartes-pretes.jpg" alt="Écran réel : lot prêt à télécharger"></div>
+        <div class="vue" data-t="v" data-i="0"><img class="defile" src="../img/ncc-ventes.jpg" alt="Écran réel : ventes du jour heure par heure (montants masqués)"></div>
+      </div></div>
+      <div>
+        <ol class="pas" id="pc" role="tabpanel" aria-labelledby="tc">
+          <li><b>Choisir le forfait</b>et le nombre de pages</li>
+          <li><b>Créer le lot</b>les cartes arrivent sur le routeur</li>
+          <li><b>Télécharger</b>imprimer, découper, vendre</li>
+        </ol>
+        <ol class="pas" id="pv" role="tabpanel" aria-labelledby="tv" hidden>
+          <li><b>Ouvrir « Ventes »</b>la journée, heure par heure</li>
+        </ol>
+        <div class="barre" aria-hidden="true"><span></span></div>
+        <p class="note" style="color:#8e969b;margin-top:12px">Écrans et enregistrement réels · montants masqués</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gens" id="gens">
+    <div class="lim">
+      <p class="mono revele">Qui intervient</p>
+      <h2 class="revele">Une équipe que vous revoyez après l'installation</h2>
+      <div class="portraits revele">
+        <figure><img src="../img/equipe.jpg" alt="Un technicien NICRESI, gants de travail aux mains" loading="lazy"><figcaption><b>[Prénom]</b><span class="mono">Technicien réseau</span></figcaption></figure>
+        <figure><div class="a-faire">Portrait à faire&nbsp;: au travail, matériel en main, lumière du matin</div><figcaption><b>[Prénom]</b><span class="mono">Développement</span></figcaption></figure>
+        <figure><div class="a-faire">Portrait à faire&nbsp;: pendant une formation</div><figcaption><b>[Prénom]</b><span class="mono">Formation</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="lim">
+      <div><p>Un projet, une panne, une question&nbsp;? Appelez ou écrivez.</p><a class="num" href="tel:+22793191920">+227 93 19 19 20</a></div>
+      <a class="bouton bouton--clair" href="https://wa.me/22793191920">Écrire sur WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="annexe lim" aria-label="Palette et typographie de la direction B">
+    <p class="mono">Direction B · Carnet de terrain · palette et typographie</p>
+    <div class="nuancier">
+      <div style="background:#1f2428;color:#fff">Basalte<br>#1F2428</div>
+      <div style="background:#2b3136;color:#fff">Basalte clair<br>#2B3136</div>
+      <div style="background:#ede4d3">Sable<br>#EDE4D3</div>
+      <div style="background:#fffcf5;border:1px solid #ddd">Papier<br>#FFFCF5</div>
+      <div style="background:#f06a1d">Orange NICRESI<br>#F06A1D</div>
+      <div style="background:#9c4a24;color:#fff">Latérite<br>#9C4A24</div>
+      <div style="background:#55665b;color:#fff">Vert minéral<br>#55665B</div>
+    </div>
+    <div class="typo">
+      <div><p style="font:750 2.6rem/1 var(--titre);font-stretch:78%">Archivo étroit</p><p>Pour les titres : dense, lisible de loin, comme un panneau de chantier. Libre de droits (OFL).</p></div>
+      <div><p class="mono" style="font-size:1.1rem">Plex Mono</p><p>Pour les repères, étapes et légendes : le ton d'un carnet technique.</p></div>
+      <div><p style="font-size:1.3rem;font-weight:600">Police système</p><p>Pour le texte courant : aucun fichier à charger.</p></div>
+    </div>
+  </section>
+</main>
+<script src="../commun.js"></script>
+<script>
+// Déroulé d'une tâche NICRESI Control : les écrans se succèdent, les étapes se cochent.
+(function () {
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vues = document.querySelectorAll('#ecran-ncc .vue'), barre = document.querySelector('.barre span');
+  var durees = { c: [3500, 0, 4500], v: [7000] }, minuteur, tache = 'c', i = 0;
+  function montrer() {
+    clearTimeout(minuteur);
+    var liste = document.querySelectorAll((tache === 'c' ? '#pc' : '#pv') + ' li');
+    liste.forEach(function (li, k) { li.classList.toggle('on', k === i); li.classList.toggle('fait', k < i); });
+    vues.forEach(function (v) {
+      var on = v.dataset.t === tache && +v.dataset.i === i; v.classList.toggle('on', on);
+      var vid = v.querySelector('video'); if (vid) { if (on && doux) { vid.currentTime = 0; vid.play().catch(function () {}); } else vid.pause(); }
+    });
+    if (!doux) return;
+    var vid = document.querySelector('#ecran-ncc .vue.on video');
+    var d = durees[tache][i] || ((vid && vid.duration ? vid.duration : 15) * 1000);
+    barre.style.transition = 'none'; barre.style.width = (i / liste.length * 100) + '%'; void barre.offsetWidth;
+    barre.style.transition = 'width ' + d + 'ms linear'; barre.style.width = ((i + 1) / liste.length * 100) + '%';
+    minuteur = setTimeout(function () { i = (i + 1) % liste.length; montrer(); }, d);
+  }
+  document.querySelectorAll('.taches [role="tab"]').forEach(function (t) {
+    t.addEventListener('click', function () { tache = t.id === 'tc' ? 'c' : 'v'; i = 0; montrer(); });
+    t.addEventListener('keydown', function () { setTimeout(function () { var s = document.querySelector('.taches [aria-selected="true"]'); var n = s.id === 'tc' ? 'c' : 'v'; if (n !== tache) { tache = n; i = 0; montrer(); } }, 0); });
+  });
+  document.querySelectorAll('.pas li').forEach(function (li, k) {
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', function () { i = [].indexOf.call(li.parentNode.children, li); montrer(); });
+  });
+  montrer();
+})();
+</script>
+</body>
+</html>

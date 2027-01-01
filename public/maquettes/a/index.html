@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette A · Reportage · NICRESI</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+:root {
+  --lait: #f7f3ec;     /* blanc chaud, fond principal */
+  --pierre: #e4ddd1;   /* pierre claire, fonds secondaires */
+  --gris: #7d756a;     /* gris minéral, légendes */
+  --nuit: #121110;     /* noir profond */
+  --orange: #e4601a;   /* orange NICRESI */
+  --orange-t: #a9440b; /* orange pour le texte sur fond clair */
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--lait); color: var(--nuit); font: 400 1.0625rem/1.6 var(--sans); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.05; margin: 0 0 .5em; letter-spacing: -.01em; font-variation-settings: "opsz" 144; }
+p { margin: 0 0 1em; }
+.lim { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.petit { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gris); }
+.bouton { display: inline-flex; align-items: center; gap: .6em; padding: 15px 24px; background: var(--orange); color: var(--nuit); font-weight: 700;
+  text-decoration: none; border-radius: 2px; transition: background .2s, transform .15s; }
+.bouton:hover { background: var(--nuit); color: var(--lait); }
+.bouton:active { transform: translateY(1px); }
+.bouton--nuit { background: var(--nuit); color: var(--lait); }
+.bouton--nuit:hover { background: var(--orange); color: var(--nuit); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.note { font-size: .82rem; color: var(--gris); font-style: italic; }
+
+/* Apparition unique, discrète */
+.anime .revele { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.anime .revele.vu { opacity: 1; transform: none; }
+
+/* ---------- En-tête ---------- */
+.tete { position: relative; z-index: 10; background: var(--lait); }
+.tete .lim { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; text-decoration: none; }
+.logo img { width: 26px; height: 34px; }
+.nav { display: flex; gap: 28px; align-items: center; font-size: .95rem; }
+.nav a { text-decoration: none; }
+.nav a:not(.bouton):hover { color: var(--orange-t); }
+.nav .bouton { padding: 10px 16px; }
+
+/* ---------- 1. Premier écran : reportage ---------- */
+.une { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - 76px); min-height: 600px; }
+.une__texte { padding: 40px clamp(20px, 5vw, 72px) 56px max(20px, calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: flex-end; }
+.une h1 { font-size: clamp(2.6rem, 5.2vw, 5rem); max-width: 9.5em; }
+.une h1 em { font-style: italic; color: var(--orange-t); }
+.une__chapo { font-size: 1.2rem; max-width: 27em; color: #3b3630; margin: .4em 0 1.6em; }
+.une__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.une__tel { text-decoration: none; font-weight: 600; border-bottom: 2px solid var(--orange); }
+.une__photo { position: relative; margin: 0; overflow: hidden; background: #c9b99f; }
+.une__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+.anime .une__photo img { animation: cadrage 16s cubic-bezier(.3,.1,.3,1) both; }
+@keyframes cadrage { from { transform: scale(1.08) translate(1.5%, 1%); } to { transform: none; } }
+.une__legende { position: absolute; left: 0; bottom: 0; background: var(--lait); padding: 14px 20px 0 0; max-width: 24em; font-size: .85rem; color: #4d463e; }
+.une__legende b { color: var(--nuit); }
+.une__faits { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #d8cfc1; }
+.une__faits p { margin: 0; padding: 18px 20px; border-left: 1px solid #d8cfc1; font-size: .95rem; }
+.une__faits p:first-child { border-left: 0; padding-left: max(20px, calc((100vw - 1240px) / 2)); }
+.une__faits b { display: block; font-family: var(--serif); font-size: 1.15rem; }
+
+/* ---------- 2. Situations ---------- */
+.situations { padding: clamp(72px, 10vw, 140px) 0; }
+.situations__tete { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+.situations__tete h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); margin: 0; }
+.situations__tete p { margin: 0; color: #4d463e; max-width: 32em; }
+.cas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 56px; }
+.cas__liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nuit); }
+.cas__liste li { border-bottom: 1px solid #cfc5b6; }
+.cas__liste button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 52px 1fr 24px; gap: 8px; align-items: baseline; width: 100%; padding: 22px 0; }
+.cas__liste .num { font-family: var(--serif); color: var(--gris); font-size: 1.1rem; }
+.cas__liste .qui { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.15; }
+.cas__liste .fl { color: var(--orange-t); transition: transform .25s; }
+.cas__liste [aria-selected="true"] .qui { color: var(--orange-t); }
+.cas__liste [aria-selected="true"] .fl { transform: translateX(4px); }
+.cas__liste button:hover .qui { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 6px; }
+.cas__panneau { position: relative; }
+.cas__panneau figure { margin: 0; }
+.cas__panneau img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.cas__panneau figcaption { font-size: .85rem; color: var(--gris); padding-top: 8px; }
+.cas__reponse { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+.cas__reponse h3 { font-size: 1rem; font-family: var(--sans); font-weight: 700; margin: 0 0 6px; }
+.cas__reponse p { margin: 0; font-size: .98rem; color: #3b3630; }
+.cas__panneau .bouton { margin-top: 28px; }
+.anime .entre { animation: fondu .55s ease both; }
+.anime .entre img { animation: recadre 1.2s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
+@keyframes recadre { from { transform: scale(1.04); } to { transform: none; } }
+.cas__panneau figure { overflow: hidden; }
+
+/* ---------- 3. Étude de cas ---------- */
+.etude { background: var(--nuit); color: #e9e2d7; padding: clamp(72px, 10vw, 140px) 0; }
+.etude .petit { color: #a79d90; }
+.etude__grille { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+.etude h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); color: #fff; }
+.etude__photos { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+.etude__photos img { width: 100%; height: 100%; object-fit: cover; }
+.etude__photos figure { margin: 0; }
+.etude__photos .grande { grid-row: span 2; aspect-ratio: 3 / 4; }
+.etude__photos figcaption { font-size: .8rem; color: #a79d90; padding-top: 6px; }
+.etude dl { margin: 32px 0 0; border-top: 1px solid #3a3530; }
+.etude dt { font-family: var(--serif); font-size: 1.3rem; color: #fff; padding-top: 20px; }
+.etude dd { margin: 6px 0 0; padding-bottom: 20px; border-bottom: 1px solid #3a3530; color: #cbc2b5; }
+.etude .a-remplir { color: #f0a06f; }
+
+/* ---------- 4. NICRESI Control : récit défilant ---------- */
+.ncc { padding: clamp(72px, 10vw, 140px) 0; background: var(--pierre); }
+.ncc__grille { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px; }
+.ncc h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); max-width: 10em; }
+.ncc__intro { max-width: 30em; color: #3b3630; }
+.etape { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid #c7bcac; padding: 24px 0; opacity: .45; transition: opacity .4s; }
+.etape.lue { opacity: 1; }
+.etape .num { font-family: var(--serif); font-size: 3.2rem; color: var(--orange-t); line-height: 1; }
+.etape h3 { font-size: 1.8rem; margin: 12px 0 8px; }
+.etape p { max-width: 28em; margin: 0; }
+.etape button { display: none; }
+.ncc__scene { position: sticky; top: 8vh; height: 84vh; display: grid; place-items: center; }
+/* Téléphone aux proportions réelles (écran 390 × 844) : coque sombre, sans reflet métallique */
+.tel { width: min(300px, 70vw); aspect-ratio: 390 / 844; padding: 10px; background: #15140f; border-radius: 42px; box-shadow: 0 0 0 1px #2d2b27, 0 30px 60px -30px rgba(18,17,16,.55); position: relative; }
+.tel__ecran { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 33px; background: #fff; }
+.tel__ecran::before { content: ""; position: absolute; z-index: 3; top: 10px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: #0b0b0b; }
+.ecran { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.ecran.actif { opacity: 1; }
+.ecran img, .ecran video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.anime .ecran.actif img { animation: lecture 7s ease-in-out both; }
+@keyframes lecture { 0%, 15% { object-position: top; } 100% { object-position: 50% 30%; } }
+.ncc__legende { margin-top: 14px; font-size: .82rem; color: var(--gris); text-align: center; }
+.ncc__fin { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+
+/* ---------- 5. Équipe ---------- */
+.equipe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.equipe figure { margin: 0; }
+.equipe img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; max-height: 760px; }
+.equipe__texte { padding: clamp(48px, 7vw, 110px) max(20px, calc((100vw - 1240px) / 2)) clamp(48px, 7vw, 110px) clamp(24px, 5vw, 80px); }
+.equipe h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+.membres { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #cfc5b6; }
+.membres li { padding: 16px 0; border-bottom: 1px solid #cfc5b6; }
+.membres b { font-family: var(--serif); font-size: 1.2rem; display: block; }
+
+/* ---------- 6. Contact ---------- */
+.contact { background: var(--orange); color: var(--nuit); padding: clamp(56px, 8vw, 100px) 0; }
+.contact .lim { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; }
+.contact h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); margin: 0; }
+.contact__num { font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.8rem); text-decoration: none; display: block; }
+.contact p { margin: 8px 0 18px; }
+
+/* ---------- Annexe : nuancier ---------- */
+.annexe { padding: 64px 0 96px; border-top: 8px solid var(--nuit); }
+.nuancier { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 24px 0 40px; }
+.nuancier div { aspect-ratio: 1; padding: 12px; font-size: .78rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.typo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.typo .serif { font-family: var(--serif); font-size: 2.6rem; line-height: 1.1; }
+
+/* ---------- Téléphone : une vraie composition mobile ---------- */
+@media (max-width: 820px) {
+  .nav a:not(.bouton) { display: none; }
+  .tete .lim { height: 60px; }
+  .une { grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: 0; }
+  .une__photo { order: -1; height: 50svh; }
+  .une__texte { padding: 0 20px 36px; margin-top: -72px; position: relative; z-index: 2; }
+  .une__texte > * { position: relative; }
+  .une__texte::before { content: ""; position: absolute; inset: 0 12px 0 0; background: var(--lait); }
+  .une h1 { font-size: 2.45rem; padding: 22px 0 0; }
+  .une__chapo { font-size: 1.05rem; }
+  .une__contact .bouton { width: 100%; justify-content: center; }
+  .une__legende { display: none; }
+  .une__faits { grid-template-columns: 1fr 1fr; }
+  .une__faits p { padding: 14px 20px; border-top: 1px solid #d8cfc1; }
+  .une__faits p:nth-child(odd) { border-left: 0; padding-left: 20px; }
+  .situations__tete, .cas, .etude__grille, .ncc__grille, .equipe, .contact .lim, .typo { grid-template-columns: 1fr; }
+  .cas__panneau { margin-top: 24px; }
+  .cas__reponse { grid-template-columns: 1fr; gap: 14px; }
+  .etude__photos { grid-template-columns: 1fr 1fr; margin: 0 -20px; gap: 4px; }
+  .etude__photos .grande { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .etude__photos figcaption { padding: 6px 20px 0; }
+  /* NICRESI Control : le téléphone reste en haut, les étapes défilent dessous */
+  .ncc__grille > div:first-child { display: contents; }
+  .ncc__grille .petit, .ncc__grille h2, .ncc__intro { order: 0; }
+  .etape, .ncc__fin { order: 2; }
+  .ncc__scene { order: 1; top: 0; height: auto; padding: 8px 0; z-index: 2; background: var(--pierre); }
+  .tel { width: 46vw; border-radius: 30px; padding: 7px; }
+  .tel__ecran { border-radius: 24px; }
+  .etape { min-height: 48vh; }
+  .etape .num { font-size: 2.2rem; }
+  .etape h3 { font-size: 1.4rem; }
+  .equipe img { max-height: 420px; }
+  .membres { grid-template-columns: 1fr; }
+  .nuancier { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .etape { opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="lim">
+    <a class="logo" href="#"><img src="../../img/girafe.png" alt="" width="26" height="34">NICRESI</a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#situations">Ce que nous faisons</a><a href="#etude">Réalisations</a><a href="#ncc">NICRESI Control</a><a href="#equipe">L'équipe</a>
+      <a class="bouton" href="https://wa.me/22793191920">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Premier écran : composition éditoriale, la photo de chantier occupe plus de la moitié de l'écran. -->
+  <section class="une">
+    <div class="une__texte">
+      <p class="petit revele">Téra, région de Tillabéri · Niger</p>
+      <h1 class="revele">Internet, logiciels et énergie, <em>installés chez&nbsp;vous.</em></h1>
+      <p class="une__chapo revele">NICRESI étudie votre besoin, conçoit la solution, l'installe sur place et forme ceux qui l'utiliseront. Wi-Fi zones, Starlink, sites et logiciels, matériel et solaire.</p>
+      <div class="une__contact revele">
+        <a class="bouton" href="https://wa.me/22793191920">Parler de mon projet sur WhatsApp</a>
+        <a class="une__tel" href="tel:+22793191920">+227 93 19 19 20</a>
+      </div>
+    </div>
+    <figure class="une__photo">
+      <img src="../img/chantier.jpg" alt="Un technicien NICRESI en tenue orange, assis sur un banc, prépare un point d'accès Wi-Fi sur un chantier, au milieu de son matériel" width="693" height="1536" fetchpriority="high">
+      <figcaption class="une__legende"><b>Sur le chantier.</b> Préparation d'un point d'accès Wi-Fi et de son alimentation, avant la pose.</figcaption>
+    </figure>
+    <div class="une__faits">
+      <p><b>Sur place</b>Nos techniciens se déplacent</p>
+      <p><b>Wi-Fi zones</b>Notre activité principale</p>
+      <p><b>NICRESI Control</b>Notre logiciel, en service</p>
+      <p><b>Après l'installation</b>Joignables par WhatsApp</p>
+    </div>
+  </section>
+
+  <!-- 2. Les services à partir des situations des visiteurs. -->
+  <section class="situations" id="situations">
+    <div class="lim">
+      <div class="situations__tete">
+        <h2 class="revele">Quelle est votre situation&nbsp;?</h2>
+        <p class="revele">Choisissez celle qui vous ressemble : nous vous montrons ce que nous faisons, et vous pouvez nous écrire directement.</p>
+      </div>
+      <div class="cas" data-onglets>
+        <ul class="cas__liste" role="tablist" aria-label="Situations">
+          <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span class="num">01</span><span class="qui">Je tiens une boutique et je veux vendre du Wi-Fi</span><span class="fl" aria-hidden="true">→</span></button></li>
+          <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="num">02</span><span class="qui">Mon entreprise doit mieux suivre ses ventes et son stock</span><span class="fl" aria-hidden="true">→</span></button></li>
+          <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="num">03</span><span class="qui">Mon école doit s'équiper et former son personnel</span><span class="fl" aria-hidden="true">→</span></button></li>
+          <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><span class="num">04</span><span class="qui">Je veux alimenter mon installation au solaire</span><span class="fl" aria-hidden="true">→</span></button></li>
+        </ul>
+        <div class="cas__panneau">
+          <div role="tabpanel" id="p1" aria-labelledby="t1">
+            <figure><img src="../img/boutique.jpg" alt="Technicien NICRESI dans une boutique, devant un ordinateur et du matériel réseau" style="object-position:50% 12%" loading="lazy"><figcaption>En boutique : configuration du matériel avant la mise en service.</figcaption></figure>
+            <div class="cas__reponse"><div><h3>Ce que nous faisons</h3><p>Connexion (Starlink ou autre), antenne, points d'accès et routeur, réglés sur place.</p></div><div><h3>Ce que vous obtenez</h3><p>Des cartes à vendre par forfait et le suivi des ventes sur votre téléphone, avec NICRESI Control.</p></div></div>
+            <a class="bouton" href="https://wa.me/22793191920?text=Bonjour%2C%20je%20veux%20une%20Wi-Fi%20zone%20dans%20ma%20boutique.">Étudier ma Wi-Fi zone</a>
+          </div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+            <figure><img src="../img/site-ordinateur.jpg" alt="Capture d'un site conçu par NICRESI, affiché sur ordinateur" style="object-position:top" loading="lazy"><figcaption>Capture réelle : le site nicresi.com, conçu et entretenu par NICRESI.</figcaption></figure>
+            <div class="cas__reponse"><div><h3>Ce que nous faisons</h3><p>Nous observons comment vous travaillez, puis nous concevons un logiciel ou un site à votre mesure.</p></div><div><h3>Ce que vous obtenez</h3><p>Vos ventes et votre stock au même endroit, à la place des cahiers et des tableurs.</p></div></div>
+            <a class="bouton" href="https://wa.me/22793191920?text=Bonjour%2C%20je%20veux%20un%20logiciel%20pour%20mes%20ventes%20ou%20mon%20stock.">Parler de mon logiciel</a>
+          </div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+            <figure><img src="../img/equipe.jpg" alt="Un technicien de l'équipe NICRESI en tenue de travail orange" style="object-position:50% 18%" loading="lazy"><figcaption>Photo à remplacer : une séance de formation réelle.</figcaption></figure>
+            <div class="cas__reponse"><div><h3>Ce que nous faisons</h3><p>Ordinateurs, imprimantes, réseau de la salle, puis formation de l'initiation au perfectionnement.</p></div><div><h3>Ce que vous obtenez</h3><p>Un personnel qui sait utiliser ses outils, et une attestation de formation NICRESI.</p></div></div>
+            <a class="bouton" href="https://wa.me/22793191920?text=Bonjour%2C%20je%20veux%20%C3%A9quiper%20mon%20%C3%A9cole.">Équiper mon école</a>
+          </div>
+          <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+            <figure><img src="../img/solaire.jpg" alt="Technicien NICRESI raccordant un panneau solaire" style="object-position:50% 30%" loading="lazy"><figcaption>Raccordement d'un panneau solaire par un technicien NICRESI.</figcaption></figure>
+            <div class="cas__reponse"><div><h3>Ce que nous faisons</h3><p>Nous listons ce que vous devez alimenter, puis nous dimensionnons panneaux, batteries et onduleur.</p></div><div><h3>Ce que vous obtenez</h3><p>Une installation qui tient la charge prévue, posée et expliquée par nos techniciens.</p></div></div>
+            <a class="bouton" href="https://wa.me/22793191920?text=Bonjour%2C%20je%20veux%20une%20installation%20solaire.">Dimensionner mon solaire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Une réalisation racontée comme une étude de cas. Les champs entre crochets attendent les informations réelles. -->
+  <section class="etude" id="etude">
+    <div class="lim etude__grille">
+      <div class="etude__photos revele">
+        <figure class="grande"><img src="../img/antenne.jpg" alt="Deux techniciens NICRESI fixent un mât d'antenne sur un toit" style="object-position:40% 30%" loading="lazy"><figcaption>Fixation du mât sur le toit.</figcaption></figure>
+        <figure><img src="../img/chantier.jpg" alt="Préparation du point d'accès sur le chantier" style="aspect-ratio:1;object-position:50% 70%" loading="lazy"><figcaption>Préparation du point d'accès.</figcaption></figure>
+        <figure><img src="../img/boutique.jpg" alt="Configuration du matériel en boutique" style="aspect-ratio:1;object-position:50% 15%" loading="lazy"><figcaption>Configuration avant remise.</figcaption></figure>
+      </div>
+      <div>
+        <p class="petit revele">Réalisation · Réseau</p>
+        <h2 class="revele">Une liaison Wi-Fi posée sur le toit</h2>
+        <dl class="revele">
+          <dt>Le besoin</dt><dd class="a-remplir">[À compléter par NICRESI : qui est le client, où, et quel problème il avait.]</dd>
+          <dt>Le travail</dt><dd>Pose d'un mât en hauteur, préparation et réglage du point d'accès et de son alimentation directement sur le site.</dd>
+          <dt>Le résultat</dt><dd class="a-remplir">[À compléter : ce qui a changé pour le client, sans chiffre non vérifié.]</dd>
+        </dl>
+        <p class="note">Maquette : les photos sont réelles, les champs entre crochets attendent vos informations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NICRESI Control : le vrai déroulé d'une tâche, étape par étape. -->
+  <section class="ncc" id="ncc">
+    <div class="lim ncc__grille" data-etapes>
+      <div>
+        <p class="petit revele">Notre logiciel</p>
+        <h2 class="revele">NICRESI Control, votre Wi-Fi zone dans la poche</h2>
+        <p class="ncc__intro revele">Voici ce qu'un propriétaire fait chaque semaine, avec les vrais écrans.</p>
+        <div class="etape" data-ecran="1"><span class="num">1</span><h3>Choisir le forfait</h3><p>30 minutes, 1 heure, 1 jour… puis le nombre de pages de cartes à imprimer.</p><button type="button">Voir</button></div>
+        <div class="etape" data-ecran="2"><span class="num">2</span><h3>Créer le lot</h3><p>Un appui suffit : les cartes sont créées sur votre routeur.</p><button type="button">Voir</button></div>
+        <div class="etape" data-ecran="3"><span class="num">3</span><h3>Imprimer et vendre</h3><p>Le lot se télécharge, prêt à imprimer et à découper. Il reste dans « Mes anciens lots ».</p><button type="button">Voir</button></div>
+        <div class="etape" data-ecran="4"><span class="num">4</span><h3>Consulter les ventes</h3><p>Ce que vous avez encaissé aujourd'hui, heure par heure, et les forfaits qui rapportent le plus.</p><button type="button">Voir</button></div>
+        <div class="ncc__fin"><a class="bouton bouton--nuit" href="/nicresi-control/">Découvrir NICRESI Control</a><a class="une__tel" href="/owner">Accéder à mon espace</a></div>
+      </div>
+      <div class="ncc__scene">
+        <div>
+          <div class="tel" data-telephone>
+            <div class="tel__ecran">
+              <div class="ecran" data-n="1"><img src="../img/ncc-creer-cartes.jpg" alt="Écran réel : choix du forfait et du nombre de cartes"></div>
+              <div class="ecran" data-n="2"><video src="../video/ncc-creation.mp4" muted playsinline preload="metadata" aria-label="Enregistrement réel : création d'un lot de cartes"></video></div>
+              <div class="ecran" data-n="3"><img src="../img/ncc-cartes-pretes.jpg" alt="Écran réel : le lot de cartes est prêt à télécharger"></div>
+              <div class="ecran" data-n="4"><img src="../img/ncc-ventes.jpg" alt="Écran réel : les ventes du jour, heure par heure (montants masqués)"></div>
+            </div>
+          </div>
+          <p class="ncc__legende">Écrans réels de NICRESI Control · montants masqués</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. L'équipe : prénoms et rôles à fournir, jamais inventés. -->
+  <section class="equipe" id="equipe">
+    <figure><img src="../img/equipe.jpg" alt="Un technicien de l'équipe NICRESI, gants de travail aux mains" loading="lazy"></figure>
+    <div class="equipe__texte">
+      <p class="petit revele">L'équipe</p>
+      <h2 class="revele">Les personnes qui viennent chez vous</h2>
+      <p class="revele">Ceux qui étudient votre besoin sont ceux qui installent, expliquent et répondent ensuite au téléphone.</p>
+      <ul class="membres revele">
+        <li><b>[Prénom]</b>Technicien réseau</li>
+        <li><b>[Prénom]</b>Développeur, NICRESI Control</li>
+        <li><b>[Prénom]</b>Installation solaire</li>
+        <li><b>[Prénom]</b>Formation</li>
+      </ul>
+      <p class="note">Maquette : prénoms et rôles à nous transmettre, avec l'accord de chacun.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="lim">
+      <h2 class="revele">Parlons de votre projet.</h2>
+      <div class="revele"><a class="contact__num" href="tel:+22793191920">+227 93 19 19 20</a><p>Téléphone et WhatsApp · servicenicresi@gmail.com</p><a class="bouton bouton--nuit" href="https://wa.me/22793191920">Écrire sur WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="annexe lim" aria-label="Palette et typographie de la direction A">
+    <p class="petit">Direction A · Reportage · palette et typographie</p>
+    <div class="nuancier">
+      <div style="background:#f7f3ec;border:1px solid #ddd">Blanc chaud<br>#F7F3EC</div>
+      <div style="background:#e4ddd1">Pierre<br>#E4DDD1</div>
+      <div style="background:#7d756a;color:#fff">Gris minéral<br>#7D756A</div>
+      <div style="background:#121110;color:#fff">Noir profond<br>#121110</div>
+      <div style="background:#e4601a">Orange NICRESI<br>#E4601A</div>
+      <div style="background:#a9440b;color:#fff">Orange texte<br>#A9440B</div>
+    </div>
+    <div class="typo">
+      <div><p class="serif">Fraunces, pour les titres</p><p>Une serif de presse, chaleureuse, qui donne au site le ton d'un reportage. Libre de droits (OFL).</p></div>
+      <div><p style="font-size:1.4rem;font-weight:600">Police système pour le texte</p><p>Rien à télécharger : rapide sur un téléphone modeste et une connexion limitée.</p></div>
+    </div>
+  </section>
+</main>
+<script src="../commun.js"></script>
+</body>
+</html>
