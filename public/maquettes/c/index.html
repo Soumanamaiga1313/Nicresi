@@ -156,13 +156,53 @@ p { margin: 0 0 1em; }
   .nuancier { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .porte img { transition: none; } }
+/* Activités : logiciels, solaire, informatique */
+.logiciel { background: var(--gris); padding: clamp(72px, 10vw, 140px) 0; overflow: hidden; }
+.logiciel__grille { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.logiciel__grille > * { min-width: 0; }
+.logiciel h2, .solaire h2, .ecole h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.logiciel p { color: #c9c4bc; }
+.preuves { list-style: none; padding: 0; margin: 24px 0 28px; }
+.preuves li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.2); color: #c9c4bc; }
+.preuves b { display: block; color: #fff; font: 750 1.2rem var(--titre); }
+.portable { margin: 0; }
+.portable__ecran { aspect-ratio: 16 / 10; padding: 2.2% 2.2% 3%; background: #0b0b0b; border-radius: 14px 14px 0 0; box-shadow: inset 0 0 0 1px #333; overflow: hidden; }
+.portable__ecran img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 3px; }
+.anime .portable.vu .portable__ecran img { animation: defile 14s 1s ease-in-out both; }
+@keyframes defile { to { object-position: bottom; } }
+.portable__base { height: 18px; margin: 0 -6%; background: linear-gradient(#cfd2d6, #9a9ea4); border-radius: 0 0 14px 14px; position: relative; }
+.portable__base::before { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 6px; background: #8a8e94; border-radius: 0 0 8px 8px; }
+.solaire { display: grid; grid-template-columns: 5fr 7fr; background: var(--lait); color: var(--nuit); min-height: 92svh; }
+.solaire__photo { margin: 0; position: relative; overflow: hidden; }
+.solaire__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.solaire__texte { padding: clamp(56px, 8vw, 120px) clamp(20px, 6vw, 96px); align-self: center; max-width: 44em; }
+.solaire .sur { color: var(--orange-t); }
+.solaire p { color: #4a4640; }
+.etapes3 { list-style: none; counter-reset: e; padding: 0; margin: 28px 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.etapes3 li { counter-increment: e; border-top: 2px solid var(--nuit); padding-top: 12px; color: #4a4640; font-size: .95rem; }
+.etapes3 li::before { content: "0" counter(e); display: block; font: 750 .9rem var(--titre); color: var(--orange-t); margin-bottom: 4px; }
+.etapes3 b { display: block; color: var(--nuit); font: 750 1.15rem var(--titre); margin-bottom: 4px; }
+.ecole { position: relative; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; }
+.ecole > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ecole::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(10,10,10,.88)); }
+.ecole .lim { position: relative; z-index: 2; padding-bottom: 56px; }
+.ecole h2 { max-width: 13em; }
+.ecole p { color: #e3ded6; max-width: 34em; }
+@media (max-width: 860px) {
+  .logiciel__grille { grid-template-columns: minmax(0, 1fr); }
+  .portable { order: -1; margin: 0 6%; }
+  .solaire { grid-template-columns: 1fr; min-height: 0; }
+  .solaire__photo { height: 62svh; }
+  .etapes3 { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .portable__ecran img { animation: none !important; } }
 </style>
 </head>
 <body>
 <header class="tete">
   <div class="lim">
     <a class="logo" href="#"><img src="../../img/girafe.png" alt="" width="24" height="32">NICRESI</a>
-    <nav class="nav" aria-label="Navigation"><a href="#produit">NICRESI Control</a><a href="#situations">Services</a><a href="#real">Réalisations</a><a href="#equipe">Équipe</a><a class="bouton" href="https://wa.me/22793191920">WhatsApp</a></nav>
+    <nav class="nav" aria-label="Navigation"><a href="#produit">NICRESI Control</a><a href="#situations">Services</a><a href="#logiciels">Logiciels</a><a href="#solaire">Solaire</a><a href="#real">Réalisations</a><a href="#equipe">Équipe</a><a class="bouton" href="https://wa.me/22793191920">WhatsApp</a></nav>
   </div>
 </header>
 <main>
@@ -217,6 +257,50 @@ p { margin: 0 0 1em; }
       </div>
       <p style="text-align:center;font-size:.8rem;color:#7a756d;margin-top:20px">Enregistrement et écrans réels · montants masqués</p>
       <div class="ncc__fin"><a class="bouton" href="/nicresi-control/">Découvrir NICRESI Control</a><a class="bouton bouton--ligne" href="/owner">Mon espace</a></div>
+    </div>
+  </section>
+
+  <section class="logiciel" id="logiciels">
+    <div class="lim logiciel__grille">
+      <div class="logiciel__texte">
+        <p class="sur revele">Sites, applications et logiciels</p>
+        <h2 class="revele">Des logiciels faits pour votre façon de travailler.</h2>
+        <p class="revele">Nous écoutons comment vous vendez, stockez et encaissez, puis nous construisons l'outil qui suit ces gestes : site vitrine, gestion des ventes et du stock, application pour votre équipe.</p>
+        <ul class="preuves revele">
+          <li><b>NICRESI Control</b>Notre propre logiciel, utilisé chaque jour pour les Wi-Fi zones.</li>
+          <li><b>Ce site</b>Conçu et développé par l'équipe, lisible sur tous les téléphones.</li>
+        </ul>
+        <a class="bouton revele" href="https://wa.me/22793191920?text=Logiciel">Parler de mon logiciel</a>
+      </div>
+      <figure class="portable revele" aria-label="Le site NICRESI affiché sur un ordinateur portable">
+        <div class="portable__ecran"><img src="../img/site-ordinateur.jpg" alt="Capture réelle du site NICRESI sur ordinateur" loading="lazy"></div>
+        <div class="portable__base"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="solaire" id="solaire">
+    <figure class="solaire__photo"><img src="../img/solaire.jpg" alt="Un technicien NICRESI vérifie une installation solaire" loading="lazy"></figure>
+    <div class="solaire__texte">
+      <p class="sur revele">Énergie solaire</p>
+      <h2 class="revele">Du courant, même quand le réseau coupe.</h2>
+      <p class="revele">Nous partons de vos appareils (routeur, ordinateurs, éclairage, réfrigérateur) pour choisir les panneaux, les batteries et l'onduleur, sans surdimensionner.</p>
+      <ol class="etapes3 revele">
+        <li><b>Le bilan</b>Ce que vous branchez, combien d'heures par jour.</li>
+        <li><b>La pose</b>Panneaux, batteries, onduleur et câblage protégés.</li>
+        <li><b>Le suivi</b>Contrôle et entretien après la mise en service.</li>
+      </ol>
+      <a class="bouton revele" href="https://wa.me/22793191920?text=Solaire">Dimensionner mon solaire</a>
+    </div>
+  </section>
+
+  <section class="ecole" id="formation">
+    <img src="../img/ecole-ouganda.jpg" alt="" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small>
+    <div class="lim">
+      <p class="sur revele">Matériel informatique et formation</p>
+      <h2 class="revele">Une salle équipée, et des gens qui savent s'en servir.</h2>
+      <p class="revele">Ordinateurs, imprimantes, réseau de la salle, puis formation du personnel ou des élèves, de l'initiation au perfectionnement.</p>
+      <a class="bouton revele" href="/decouvrir.html#formation">Voir les formations</a>
     </div>
   </section>
 

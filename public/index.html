@@ -20,7 +20,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icone-192.png">
-  <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,566 +40,439 @@
     "areaServed": "Niger"
   }
   </script>
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 500 800; font-stretch: 62% 125%; font-display: swap; }
+:root { --nuit: #0f0f10; --gris: #1a1a1c; --blanc: #ffffff; --lait: #f5f2ec; --orange: #f26a1b; --orange-t: #b4460a;
+  --titre: "Archivo", Arial, sans-serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--nuit); color: var(--blanc); font: 400 1.05rem/1.6 var(--sans); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 750; line-height: 1; letter-spacing: -.02em; margin: 0 0 .4em; }
+p { margin: 0 0 1em; }
+.lim { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.bouton { display: inline-flex; padding: 15px 26px; border-radius: 999px; background: var(--orange); color: var(--nuit); font-weight: 700; text-decoration: none; transition: background .2s, color .2s, transform .12s; }
+.bouton:hover { background: var(--blanc); }
+.bouton:active { transform: scale(.98); }
+.bouton--ligne { background: transparent; color: var(--blanc); box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.bouton--ligne:hover { background: var(--blanc); color: var(--nuit); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.sur { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.anime .revele { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.anime .revele.vu { opacity: 1; transform: none; }
+
+/* En-tête posé sur la photo */
+.tete { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .3s; }
+.tete.plein { background: rgba(15,15,16,.92); }
+.tete .lim { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; gap: 10px; align-items: center; font: 800 1.1rem var(--titre); letter-spacing: .06em; text-decoration: none; }
+.logo img { width: 24px; height: 32px; }
+.nav { display: flex; gap: 26px; align-items: center; font-size: .95rem; }
+.nav a { text-decoration: none; }
+.nav .bouton { padding: 9px 18px; }
+
+/* 1. Accueil : une photo de terrain sur tout l'écran */
+.une { position: relative; height: 100svh; min-height: 600px; overflow: hidden; display: flex; align-items: flex-end; }
+.une > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.anime .une > img { animation: approche 14s cubic-bezier(.3,.1,.3,1) both; }
+@keyframes approche { from { transform: scale(1.1); } to { transform: none; } }
+.une::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.82)); }
+.une__texte { position: relative; z-index: 2; padding-bottom: clamp(40px, 8vh, 88px); }
+.une h1 { font-size: clamp(2.8rem, 7vw, 6.4rem); max-width: 11em; font-stretch: 90%; }
+.une p { font-size: 1.2rem; max-width: 32em; color: #e8e4dd; }
+.une__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+/* 2. Une idée par écran : le produit en grand, puis ses fonctions */
+.produit { background: var(--nuit); padding: clamp(80px, 11vw, 150px) 0 clamp(56px, 7vw, 96px); text-align: center; }
+.produit h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 14em; margin-inline: auto; }
+.produit__intro { color: #bdb8b0; max-width: 38em; margin: 0 auto 44px; font-size: 1.1rem; }
+.produit video { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: #e6ddcf; }
+.vitrine { position: relative; margin: 0; }
+.vitrine video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6ddcf; }
+.lecture { position: absolute; right: 14px; bottom: 14px; padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(15,15,16,.75); color: #fff; font: 600 .85rem var(--sans); cursor: pointer; }
+.tel__ecran { background: #f4f1ec; }
+.scene { position: relative; aspect-ratio: 16 / 8; border-radius: 14px; overflow: hidden; }
+.scene > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.scene__tel { position: absolute; right: 7%; bottom: -18%; width: 24%; }
+.fonctions { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.fonctions li { font-weight: 600; font-size: .98rem; }
+.fonctions svg { width: 36px; height: 36px; margin: 0 auto 10px; display: block; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 3. Situations : quatre photos bord à bord, chacune une porte d'entrée */
+.portes { display: grid; grid-template-columns: 1fr 1fr; }
+.porte { position: relative; min-height: 78vh; overflow: hidden; display: flex; align-items: flex-end; text-decoration: none; }
+.porte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.porte:hover img, .porte:focus-visible img { transform: scale(1.04); }
+.porte::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.85)); }
+.porte div { position: relative; z-index: 2; padding: 36px clamp(20px, 4vw, 56px); max-width: 34em; }
+.porte h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-stretch: 90%; }
+.porte p { color: #e3ded6; margin-bottom: 14px; }
+.porte span.fl { font-weight: 700; color: var(--orange); }
+.credit { position: absolute; z-index: 3; top: 12px; right: 14px; font-size: .7rem; color: rgba(255,255,255,.8); background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 4px; }
+.portes__tete { background: var(--lait); color: var(--nuit); padding: clamp(64px, 9vw, 120px) 0 40px; }
+.portes__tete h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12em; margin: 0; }
+
+/* 4. NICRESI Control : le vrai écran en très grand */
+.ncc { background: var(--lait); color: var(--nuit); padding: clamp(64px, 9vw, 120px) 0; overflow: hidden; }
+.ncc__grille > * { min-width: 0; }
+.ncc__grille { display: grid; grid-template-columns: 1fr minmax(0, 360px) 1fr; gap: 40px; align-items: center; }
+.ncc h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); text-align: center; max-width: 13em; margin: 0 auto 48px; }
+.tel { aspect-ratio: 390 / 844; padding: 11px; background: #111; border-radius: 48px; box-shadow: 0 50px 90px -50px rgba(0,0,0,.6); }
+.tel__ecran { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; }
+.tel__ecran::before { content: ""; position: absolute; z-index: 2; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; }
+.tel video, .tel img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cote { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.cote div { border-top: 2px solid var(--nuit); padding-top: 14px; }
+.cote b { font: 750 1.5rem/1.1 var(--titre); display: block; margin-bottom: 6px; }
+.cote p { margin: 0; color: #4a4640; }
+.cote--d { text-align: left; }
+.ncc__fin { text-align: center; margin-top: 48px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.ncc .bouton--ligne { color: var(--nuit); box-shadow: inset 0 0 0 2px var(--nuit); }
+.ncc .bouton--ligne:hover { background: var(--nuit); color: var(--blanc); }
+.mini > * { min-width: 0; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mini .tel { padding: 7px; border-radius: 30px; }
+.mini .tel__ecran { border-radius: 24px; }
+
+/* 5. Réalisation : la photo plein écran, l'histoire dessous */
+.real { position: relative; height: 90svh; min-height: 520px; overflow: hidden; display: flex; align-items: flex-end; }
+.real img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.real::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.85)); }
+.real .lim { position: relative; z-index: 2; padding-bottom: 48px; }
+.real h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12em; }
+.histoire { background: var(--nuit); padding: 56px 0 clamp(64px, 9vw, 110px); }
+.histoire .lim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.histoire b { font: 750 1.6rem var(--titre); display: block; margin-bottom: 8px; }
+.histoire p { color: #c9c4bc; margin: 0; }
+.histoire .vide { color: #f3a46f; }
+
+/* 6. Équipe, par métiers */
+.equipe { position: relative; min-height: 86svh; overflow: hidden; display: flex; align-items: center; }
+.equipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
+.equipe::after { content: ""; position: absolute; inset: 0 0 0 40%; background: linear-gradient(90deg, transparent, rgba(10,10,10,.88) 40%); }
+.equipe .lim { position: relative; z-index: 2; display: flex; justify-content: flex-end; }
+.equipe__texte { max-width: 30em; }
+.equipe h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.metiers { list-style: none; padding: 0; margin: 24px 0 0; }
+.metiers li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.25); }
+.metiers b { display: block; font: 750 1.25rem var(--titre); }
+
+.contact { background: var(--orange); color: var(--nuit); padding: clamp(72px, 10vw, 140px) 0; text-align: center; }
+.contact h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.contact a.num { font: 750 clamp(2rem, 5vw, 3.6rem) var(--titre); text-decoration: none; display: block; margin: 8px 0 24px; }
+.contact .bouton { background: var(--nuit); color: var(--blanc); }
+
+.annexe { background: var(--lait); color: var(--nuit); padding: 64px 0 96px; }
+.nuancier { display: grid; grid-template-columns: repeat(5, 1fr); margin: 18px 0 30px; }
+.nuancier div { aspect-ratio: 1.4; padding: 12px; font-size: .78rem; display: flex; flex-direction: column; justify-content: flex-end; }
+
+@media (max-width: 860px) {
+  .nav a:not(.bouton) { display: none; }
+  .une h1 { font-size: 2.9rem; }
+  .une p { font-size: 1.05rem; }
+  .une__actions .bouton { flex: 1 1 100%; justify-content: center; }
+  .fonctions { grid-template-columns: repeat(2, 1fr); text-align: left; }
+  .fonctions svg { margin: 0 0 8px; }
+  .vitrine video { aspect-ratio: 4 / 5; border-radius: 10px; }
+  .scene__tel { width: 48%; right: 6%; bottom: -30%; }
+  .portes { grid-template-columns: 1fr; }
+  .porte { min-height: 72svh; }
+  .ncc__grille { grid-template-columns: minmax(0, 1fr); }
+  .mini { width: 80%; margin: 0 auto; }
+  .une::after { inset: 20% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.9) 55%); }
+  .ncc__grille > .tel { width: 68vw; margin: 0 auto; }
+  .cote--g { order: 2; } .cote--d { order: 3; }
+  .histoire .lim { grid-template-columns: 1fr; gap: 24px; }
+  .equipe { min-height: 0; flex-direction: column; align-items: stretch; }
+  .equipe img { position: static; height: 60svh; }
+  .equipe::after { display: none; }
+  .equipe .lim { padding: 32px 0 48px; }
+  .nuancier { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .porte img { transition: none; } }
+.pied { background: var(--nuit); color: #bdb8b0; padding: 40px 0; font-size: .9rem; }
+.pied a { color: #fff; }
+/* Activités : logiciels, solaire, informatique */
+.logiciel { background: var(--gris); padding: clamp(72px, 10vw, 140px) 0; overflow: hidden; }
+.logiciel__grille { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.logiciel__grille > * { min-width: 0; }
+.logiciel h2, .solaire h2, .ecole h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.logiciel p { color: #c9c4bc; }
+.preuves { list-style: none; padding: 0; margin: 24px 0 28px; }
+.preuves li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.2); color: #c9c4bc; }
+.preuves b { display: block; color: #fff; font: 750 1.2rem var(--titre); }
+.portable { margin: 0; }
+.portable__ecran { aspect-ratio: 16 / 10; padding: 2.2% 2.2% 3%; background: #0b0b0b; border-radius: 14px 14px 0 0; box-shadow: inset 0 0 0 1px #333; overflow: hidden; }
+.portable__ecran img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 3px; }
+.anime .portable.vu .portable__ecran img { animation: defile 14s 1s ease-in-out both; }
+@keyframes defile { to { object-position: bottom; } }
+.portable__base { height: 18px; margin: 0 -6%; background: linear-gradient(#cfd2d6, #9a9ea4); border-radius: 0 0 14px 14px; position: relative; }
+.portable__base::before { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 6px; background: #8a8e94; border-radius: 0 0 8px 8px; }
+.solaire { display: grid; grid-template-columns: 5fr 7fr; background: var(--lait); color: var(--nuit); min-height: 92svh; }
+.solaire__photo { margin: 0; position: relative; overflow: hidden; }
+.solaire__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.solaire__texte { padding: clamp(56px, 8vw, 120px) clamp(20px, 6vw, 96px); align-self: center; max-width: 44em; }
+.solaire .sur { color: var(--orange-t); }
+.solaire p { color: #4a4640; }
+.etapes3 { list-style: none; counter-reset: e; padding: 0; margin: 28px 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.etapes3 li { counter-increment: e; border-top: 2px solid var(--nuit); padding-top: 12px; color: #4a4640; font-size: .95rem; }
+.etapes3 li::before { content: "0" counter(e); display: block; font: 750 .9rem var(--titre); color: var(--orange-t); margin-bottom: 4px; }
+.etapes3 b { display: block; color: var(--nuit); font: 750 1.15rem var(--titre); margin-bottom: 4px; }
+.ecole { position: relative; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; }
+.ecole > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ecole::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(10,10,10,.88)); }
+.ecole .lim { position: relative; z-index: 2; padding-bottom: 56px; }
+.ecole h2 { max-width: 13em; }
+.ecole p { color: #e3ded6; max-width: 34em; }
+@media (max-width: 860px) {
+  .logiciel__grille { grid-template-columns: minmax(0, 1fr); }
+  .portable { order: -1; margin: 0 6%; }
+  .solaire { grid-template-columns: 1fr; min-height: 0; }
+  .solaire__photo { height: 62svh; }
+  .etapes3 { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .portable__ecran img { animation: none !important; } }
+</style>
 </head>
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
-
-  <header class="entete">
-    <div class="conteneur entete__ligne">
-      <a class="logo" href="#accueil" aria-label="NICRESI, accueil">
-        <img src="img/girafe.png" alt="" width="27" height="36">
-        <span>NICRESI</span>
-      </a>
-      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="menu-bouton__barre"></span>
-        <span class="visuellement-cache">Menu</span>
-      </button>
-      <nav id="menu" class="menu" aria-label="Navigation principale">
-        <a href="#solutions">Services</a>
-        <a href="#methode">Méthode</a>
-        <a href="#realisations">Réalisations</a>
-        <a href="/nicresi-control/">NICRESI Control</a>
-        <a href="#formation">Formation</a>
-        <a href="#a-propos">À propos</a>
-        <a class="bouton bouton--petit" href="#contact">Contact</a>
-      </nav>
+<header class="tete">
+  <div class="lim">
+    <a class="logo" href="#"><img src="img/girafe.png" alt="" width="24" height="32">NICRESI</a>
+    <nav class="nav" aria-label="Navigation"><a href="#produit">NICRESI Control</a><a href="#situations">Services</a><a href="#logiciels">Logiciels</a><a href="#solaire">Solaire</a><a href="decouvrir.html#realisations">Réalisations</a><a href="#equipe">Équipe</a><a href="decouvrir.html">En savoir plus</a><a class="bouton" href="https://wa.me/22793191920">WhatsApp</a></nav>
+  </div>
+</header>
+<main>
+  <section class="une">
+    <img src="img/accueil/chantier.jpg" alt="Un technicien NICRESI en tenue orange prépare un point d'accès Wi-Fi sur un chantier" width="693" height="1536" fetchpriority="high">
+    <div class="lim une__texte">
+      <p class="sur revele">NICRESI · Téra, Niger</p>
+      <h1 class="revele">Votre Internet et vos outils numériques, installés sur place.</h1>
+      <p class="revele">Wi-Fi zones, Starlink, logiciels, matériel et solaire. Une équipe qui vient chez vous.</p>
+      <div class="une__actions revele"><a class="bouton" href="https://wa.me/22793191920">Écrire sur WhatsApp</a><a class="bouton bouton--ligne" href="tel:+22793191920">+227 93 19 19 20</a></div>
     </div>
-    <div class="lecture" aria-hidden="true"><span></span></div>
-  </header>
+  </section>
 
-  <main id="contenu">
-
-    <!-- 1. Accueil : qui (NICRESI, au Niger), quoi (Wi-Fi d'abord), comment nous joindre (une action principale).
-         Une vraie photo de chantier, à fond perdu à droite sur ordinateur, au-dessus du titre sur téléphone. -->
-    <section id="accueil" class="accueil">
-      <div class="conteneur accueil__grille">
-        <div class="accueil__texte">
-          <p class="accueil__lieu">La Nigérienne des Créations et des Solutions Informatiques · Téra, Niger</p>
-          <h1>Nous installons votre <span class="accent">Wi-Fi</span> et les outils numériques de votre activité.</h1>
-          <p class="accueil__sous-titre">Wi-Fi zones et Starlink, sites et logiciels, matériel informatique et solaire, formation. Nos techniciens viennent sur place, installent, expliquent et restent joignables.</p>
-          <div class="actions actions--accueil">
-            <a class="bouton bouton--grand" href="https://wa.me/22793191920?text=Bonjour%20NICRESI%2C%20j%27ai%20un%20projet%20et%20je%20souhaite%20en%20parler.">Parler de mon projet sur WhatsApp</a>
-            <a class="accueil__tel" href="tel:+22793191920">ou appelez le <strong>+227 93 19 19 20</strong></a>
-          </div>
-          <p class="signature">Créer. Connecter. Construire.</p>
-        </div>
-        <figure class="accueil__photo">
-          <img src="img/photos/technicien-terrain.jpg" alt="Un technicien NICRESI en tenue orange, assis sur un banc, prépare un point d'accès Wi-Fi sur un chantier" width="560" height="700" fetchpriority="high">
-          <div class="tel tel--petit tel--accueil" aria-hidden="true"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-cartes-pretes.jpg" alt="" width="390" height="844"></div></div>
-          <figcaption>Sur un chantier : préparation d'un point d'accès Wi-Fi. Sur le téléphone, l'écran NICRESI Control.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 1 ter. Repères : uniquement des faits vérifiables (pas de chiffres inventés). -->
-    <section class="reperes" aria-label="NICRESI en bref">
-      <ul class="conteneur reperes__liste">
-        <li><strong>Téra, région de Tillabéri</strong><span>Notre base, d'où partent nos techniciens</span></li>
-        <li><strong>Wi-Fi zones et Starlink</strong><span>Notre activité principale</span></li>
-        <li><strong>NICRESI Control</strong><span>Notre propre logiciel, en service sur nicresi.com</span></li>
-        <li><strong><a href="tel:+22793191920">+227 93 19 19 20</a></strong><span>Téléphone et WhatsApp</span></li>
-      </ul>
-    </section>
-
-    <!-- 1 bis. Vitrine vidéo (même principe que les grandes pages produit) : une vidéo en boucle,
-         rendue image par image à partir des vrais écrans de NICRESI Control (scripts/video/),
-         puis une rangée d'icônes avec les fonctions. La vidéo ne se charge qu'à l'approche de la section,
-         ne joue que lorsqu'elle est visible, et reste à l'arrêt avec « réduire les animations »
-         ou l'économiseur de données. -->
-    <section id="ecrans" class="vitrine" aria-labelledby="vitrine-titre">
-      <div class="conteneur vitrine__tete">
-        <p class="surtitre">NICRESI Control, en vrai</p>
-        <h2 id="vitrine-titre">De l'antenne à votre téléphone, tout se voit</h2>
-        <p class="vitrine__intro">L'antenne apporte Internet, le routeur le partage, et vous gérez votre Wi-Fi zone depuis votre téléphone : vos cartes, vos ventes et vos connectés.</p>
-      </div>
-      <div class="conteneur">
-        <figure class="vitrine__video">
-          <video muted loop playsinline preload="none" poster="img/video-ncc-large.jpg" width="1280" height="720"
-                 data-large="video/ncc-large.mp4" data-haut="video/ncc-haut.mp4" data-affiche-haut="img/video-ncc-haut.jpg"
-                 aria-label="Animation : un ordinateur portable avec le site NICRESI, un téléphone avec NICRESI Control et une antenne. Le vrai écran de création de cartes : choix du forfait, du nombre, puis le lot prêt à imprimer.">
-            <source src="video/ncc-large.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="vitrine__lecture" aria-pressed="false" hidden>
-            <span class="visuellement-cache">Mettre l'animation en pause</span>
-          </button>
-        </figure>
-        <ul class="vitrine__fonctions">
-          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="17" width="22" height="9" rx="2"/><path d="M10 21.5h.01M14 21.5h.01M21 17V9M17.5 11.5a5 5 0 0 1 7 0M15 9a8.5 8.5 0 0 1 12 0"/></svg>Ajouter mon routeur</li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="8" width="18" height="12" rx="2"/><rect x="10" y="13" width="18" height="12" rx="2"/><path d="M14 19h10M14 22h6"/></svg>Créer des cartes</li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 12V5h14v7"/><rect x="5" y="12" width="22" height="10" rx="2"/><path d="M9 18h14v9H9z"/></svg>Imprimer et vendre</li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 26h22M8 22v-6M14 22V11M20 22v-8M26 22V6"/></svg>Suivre mes ventes</li>
-          <li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="12" cy="11" r="4"/><path d="M4 25a8 8 0 0 1 16 0"/><circle cx="23" cy="12" r="3"/><path d="M21 18a6 6 0 0 1 8 6"/></svg>Voir les connectés</li>
-        </ul>
-        <p class="vitrine__suite"><a class="lien-fleche" href="/nicresi-control/">Découvrir NICRESI Control</a></p>
-      </div>
-    </section>
-
-    <!-- 2. Que voulez-vous faire ? Quatre portes, le Wi-Fi en premier.
-         Les data-service correspondent aux options du champ « Service demandé » du formulaire. -->
-    <section id="solutions" class="section">
-      <div class="conteneur">
-        <p class="surtitre">Nos services</p>
-        <h2>Que voulez-vous faire ?</h2>
-        <p class="section__intro">Quatre métiers, une même équipe. Le Wi-Fi d'abord, parce que c'est notre activité principale.</p>
-        <div class="portes-accueil">
-          <article class="porte-accueil porte-accueil--vedette" id="sol-reseau">
-            <figure class="service__photo"><img src="img/photos/antenne.jpg" alt="Deux techniciens NICRESI fixent un mât d'antenne sur un toit" width="720" height="955" loading="lazy"></figure>
-            <h3>Avoir Internet et ouvrir une Wi-Fi zone</h3>
-            <p>Notre activité principale. Nous installons la connexion, l'antenne et les points d'accès, puis nous vous donnons les outils pour vendre vos cartes.</p>
-            <ul>
-              <li>Wi-Fi zone à cartes pour un quartier, une boutique ou une gare</li>
-              <li>Installation et réglage de Starlink</li>
-              <li>Relier plusieurs bâtiments ou bureaux au même Internet</li>
-              <li>Suivi de vos cartes et ventes avec <a href="/nicresi-control/">NICRESI Control</a></li>
-            </ul>
-            <div class="actions">
-              <a class="bouton" href="#contact" data-service="Wi-Fi et Internet">Demander un devis Wi-Fi</a>
-              <a class="lien-fleche" href="/nicresi-control/">Découvrir NICRESI Control</a>
-            </div>
-          </article>
-          <article class="porte-accueil" id="sol-numerique">
-            <figure class="appareils" aria-label="Le site nicresi.com affiché sur un ordinateur portable et sur un téléphone">
-              <div class="pc" aria-hidden="true"><div class="pc__ecran"><div class="pc__vue"><img class="defile" src="img/photos/site-ordinateur.jpg" alt="" width="560" height="1575" loading="lazy"></div></div><div class="pc__base"></div></div>
-              <div class="tel tel--appareils" aria-hidden="true"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><div class="tel__vue"><img class="defile" src="img/photos/site-telephone.jpg" alt="" width="240" height="1600" loading="lazy"></div></div></div>
-              <figcaption>Exemple réel : le site nicresi.com, sur ordinateur et sur téléphone.</figcaption>
-            </figure>
-            <h3>Créer un site, une application ou un logiciel</h3>
-            <p>Un site pour être trouvé, une application pour vos clients, un logiciel pour suivre vos ventes ou votre stock : nous le concevons avec vous, puis nous l'entretenons.</p>
-            <ul>
-              <li>Site web de présentation ou de vente</li>
-              <li>Application web ou mobile</li>
-              <li>Logiciel de gestion à la place des cahiers et des tableurs</li>
-            </ul>
-            <a class="lien-fleche" href="#contact" data-service="Sites, applications et logiciels">Parler de mon projet de site ou de logiciel</a>
-          </article>
-          <article class="porte-accueil" id="sol-equipements">
-            <figure class="service__photo"><img src="img/photos/solaire.jpg" alt="Technicien NICRESI raccordant un panneau solaire" width="460" height="1020" loading="lazy"></figure>
-            <h3>Équiper un local et l'alimenter au solaire</h3>
-            <p>Nous fournissons, installons et entretenons le matériel, et nous dimensionnons panneaux et batteries selon ce que vous devez alimenter.</p>
-            <ul>
-              <li>Ordinateurs, imprimantes, réseau du bureau</li>
-              <li>Vente et installation de panneaux, batteries et onduleurs</li>
-              <li>Conseil avant d'acheter votre matériel</li>
-            </ul>
-            <a class="lien-fleche" href="#contact" data-service="Matériel informatique et solaire">Demander un devis matériel ou solaire</a>
-          </article>
-          <article class="porte-accueil" id="sol-formation">
-            <h3>Se former ou être conseillé</h3>
-            <p>Nous formons les personnes qui utiliseront les outils, et nous vous aidons à choisir avant d'investir.</p>
-            <ul>
-              <li>Informatique et outils numériques, de l'initiation au perfectionnement</li>
-              <li>Installation et entretien de systèmes solaires</li>
-              <li>Conseil et accompagnement de vos projets</li>
-            </ul>
-            <a class="lien-fleche" href="#formation">Voir les formations</a>
-          </article>
-        </div>
-
-        <!-- Petit jeu : deux questions pour trouver le bon service, puis une demande WhatsApp préremplie.
-             Masqué sans JavaScript (les quatre portes ci-dessus suffisent). -->
-        <div class="quiz" id="quiz" hidden>
-          <div class="quiz__entete">
-            <p class="quiz__badge">2 questions</p>
-            <h3 class="quiz__titre">Vous hésitez ? Trouvez votre service</h3>
-            <div class="quiz__progression" aria-hidden="true"><span></span></div>
-          </div>
-          <div class="quiz__etape" data-etape="1">
-            <p class="quiz__question" tabindex="-1">1. C'est pour quel lieu ?</p>
-            <div class="quiz__choix">
-              <button type="button" data-valeur="une boutique ou un commerce">Boutique ou commerce</button>
-              <button type="button" data-valeur="une école ou un centre de formation">École ou centre</button>
-              <button type="button" data-valeur="un bureau ou une entreprise">Bureau ou entreprise</button>
-              <button type="button" data-valeur="un quartier, une gare ou un lieu public">Quartier, gare, lieu public</button>
-            </div>
-          </div>
-          <div class="quiz__etape" data-etape="2" hidden>
-            <p class="quiz__question" tabindex="-1">2. Quelle est votre priorité ?</p>
-            <div class="quiz__choix">
-              <button type="button" data-cible="#sol-reseau" data-valeur="un accès à Internet ou une Wi-Fi zone">Avoir Internet</button>
-              <button type="button" data-cible="#sol-numerique" data-valeur="un site, une application ou un logiciel">Un outil pour gérer ou vendre</button>
-              <button type="button" data-cible="#sol-equipements" data-valeur="du matériel informatique ou du solaire">Du matériel ou de l'électricité</button>
-              <button type="button" data-cible="#sol-formation" data-valeur="une formation ou des conseils">Savoir utiliser les outils</button>
-            </div>
-          </div>
-          <div class="quiz__resultat" hidden>
-            <p class="quiz__badge quiz__badge--ok">Votre service</p>
-            <p class="quiz__nom" tabindex="-1"></p>
-            <p class="quiz__texte"></p>
-            <div class="actions">
-              <a class="bouton" data-action="quiz-whatsapp" href="https://wa.me/22793191920">Envoyer ma demande sur WhatsApp</a>
-              <a class="lien-fleche quiz__detail" href="#solutions">Voir le détail</a>
-            </div>
-            <button type="button" class="quiz__recommencer">Recommencer</button>
-          </div>
-        </div>
-
-        <!-- Simulateur de recettes d'une Wi-Fi zone : estimation à partir des chiffres saisis par le visiteur,
-             sans promesse de résultat. Prix proposés = exemples de forfaits de NICRESI Control. Masqué sans JavaScript. -->
-        <form class="simulateur" id="simulateur" hidden onsubmit="return false">
-          <div class="simulateur__texte">
-            <p class="quiz__badge">Simulateur</p>
-            <h3>Combien peut rapporter votre Wi-Fi zone ?</h3>
-            <p>Réglez vos propres chiffres pour obtenir une estimation des ventes de cartes sur un mois.</p>
-          </div>
-          <div class="simulateur__reglages">
-            <label for="sim-clients">Clients par jour : <strong data-valeur="clients">30</strong></label>
-            <input type="range" id="sim-clients" min="5" max="300" step="5" value="30">
-            <label for="sim-prix">Prix moyen d'une carte</label>
-            <select id="sim-prix">
-              <option value="50">50 F (30 minutes)</option>
-              <option value="100" selected>100 F (1 heure)</option>
-              <option value="200">200 F (3 heures)</option>
-              <option value="300">300 F (1 jour)</option>
-            </select>
-            <label for="sim-jours">Jours d'ouverture par mois : <strong data-valeur="jours">30</strong></label>
-            <input type="range" id="sim-jours" min="10" max="31" step="1" value="30">
-          </div>
-          <div class="tel tel--libre tel--simulateur"><div class="tel__ecran tel__ecran--sombre"><div class="tel__barre tel__barre--clair" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><div class="simulateur__resultat">
-            <p class="simulateur__libelle">Ventes estimées par mois</p>
-            <output class="simulateur__montant" for="sim-clients sim-prix sim-jours" aria-live="polite">90 000 F CFA</output>
-            <p class="simulateur__note">Estimation à partir de vos chiffres, avant les frais d'Internet, d'électricité et de matériel. Ce n'est pas une promesse de résultat : nous étudions avec vous le lieu et la demande réelle.</p>
-            <a class="bouton" data-action="sim-whatsapp" href="https://wa.me/22793191920">Étudier mon projet sur WhatsApp</a>
-          </div></div></div>
-        </form>
-      </div>
-    </section>
-
-
-    <!-- 3. Nos réalisations
-         Pour ajouter une réalisation : copier un bloc <article class="realisation">, changer data-categorie
-         (numerique, reseau, energie, informatique, accompagnement), la photo et les textes.
-         Fiche détaillée (facultative) sous le texte : <dl><dt>Besoin</dt><dd>…</dd><dt>Solution</dt><dd>…</dd>
-         <dt>Technologies</dt><dd>…</dd><dt>Résultat</dt><dd>…</dd></dl> ; supprimer les lignes qui ne sont pas connues.
-         Photos et captures : uniquement des images authentiques du projet.
-         N'ajouter que des travaux réellement livrés. -->
-    <section id="realisations" class="section">
-      <div class="conteneur">
-        <p class="surtitre">Nos réalisations</p>
-        <h2>Ce que nous avons déjà réalisé</h2>
-        <p class="section__intro">Uniquement des travaux réels de l'équipe NICRESI : un logiciel en service et des interventions sur le terrain. Les fiches détaillées s'ajoutent au fil des projets livrés.</p>
-        <div class="filtres" role="group" aria-label="Filtrer les réalisations" hidden>
-          <button type="button" class="filtre actif" data-filtre="tout" aria-pressed="true">Tout</button>
-          <button type="button" class="filtre" data-filtre="numerique" aria-pressed="false">Numérique</button>
-          <button type="button" class="filtre" data-filtre="reseau" aria-pressed="false">Réseau</button>
-          <button type="button" class="filtre" data-filtre="energie" aria-pressed="false">Énergie</button>
-          <button type="button" class="filtre" data-filtre="informatique" aria-pressed="false">Informatique</button>
-          <button type="button" class="filtre" data-filtre="accompagnement" aria-pressed="false">Accompagnement</button>
-        </div>
-        <div class="realisations">
-          <article class="realisation realisation--large" data-categorie="numerique">
-            <div class="realisation__captures">
-              <div class="tel tel--petit"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-creer-cartes.jpg" alt="Écran NICRESI Control : choix du forfait, de 30 minutes à 30 jours, et du nombre de cartes à créer" loading="lazy" width="390" height="844"></div></div>
-              <div class="tel tel--petit"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><img src="img/photos/ncc-cartes-pretes.jpg" alt="Écran NICRESI Control : un lot de 40 cartes prêt à télécharger et à imprimer" loading="lazy" width="390" height="844"></div></div>
-            </div>
-            <div class="realisation__corps">
-              <p class="etiquette">Numérique · Logiciel conçu par NICRESI</p>
-              <h3>NICRESI Control, la gestion des Wi-Fi zones depuis le téléphone</h3>
-              <dl>
-                <dt>Besoin</dt><dd>Permettre aux propriétaires de Wi-Fi zones de préparer et vendre leurs cartes sans passer par l'interface technique du routeur.</dd>
-                <dt>Ce que nous avons livré</dt><dd>Une application web : création de lots de cartes à imprimer, enregistrement des ventes en FCFA, suivi des personnes connectées, ajout du routeur depuis le téléphone.</dd>
-                <dt>Où le voir</dt><dd>En service sur nicresi.com. <a href="/nicresi-control/">Découvrir NICRESI Control</a></dd>
-              </dl>
-            </div>
-          </article>
-          <article class="realisation" data-categorie="reseau">
-            <img src="img/photos/installation.jpg" alt="Technicien NICRESI préparant un point d'accès Wi-Fi et un convertisseur sur un chantier" loading="lazy" width="693" height="1536">
-            <div class="realisation__corps">
-              <p class="etiquette">Réseau</p>
-              <h3>Préparation d'un point d'accès Wi-Fi</h3>
-              <p>Configuration du point d'accès et de son alimentation directement sur le site d'installation.</p>
-            </div>
-          </article>
-          <article class="realisation" data-categorie="reseau">
-            <img src="img/photos/antenne.jpg" alt="Deux techniciens fixant un mât d'antenne sur un toit" loading="lazy" width="720" height="955">
-            <div class="realisation__corps">
-              <p class="etiquette">Réseau</p>
-              <h3>Pose d'un mât d'antenne</h3>
-              <p>Installation en hauteur d'un mât pour porter la liaison réseau.</p>
-            </div>
-          </article>
-          <article class="realisation" data-categorie="energie">
-            <img src="img/photos/solaire.jpg" alt="Technicien NICRESI raccordant un panneau solaire" loading="lazy" width="460" height="1020">
-            <div class="realisation__corps">
-              <p class="etiquette">Énergie</p>
-              <h3>Raccordement d'un panneau solaire</h3>
-              <p>Câblage d'un panneau pour alimenter des équipements sans réseau électrique.</p>
-            </div>
-          </article>
-          <article class="realisation" data-categorie="informatique">
-            <img src="img/photos/boutique.jpg" alt="Technicien NICRESI en boutique devant un ordinateur et du matériel réseau" loading="lazy" width="692" height="1536" style="object-position: center 8%">
-            <div class="realisation__corps">
-              <p class="etiquette">Informatique</p>
-              <h3>Configuration et fourniture de matériel</h3>
-              <p>Préparation et configuration d'équipements avant leur remise au client.</p>
-            </div>
-          </article>
-        </div>
-        <p class="realisations__vide" role="status" hidden>Aucune réalisation n'est encore publiée dans cette catégorie. Nous ajoutons les fiches au fur et à mesure des projets livrés. <a href="#contact">Parlez-nous du vôtre</a>.</p>
-      </div>
-    </section>
-
-    <!-- 4. NICRESI Control : présentation courte, le détail est sur /nicresi-control/. -->
-    <section id="nicresi-control" class="section section--orange">
-      <div class="conteneur">
-        <div class="control__grille">
-          <div>
-            <p class="surtitre surtitre--blanc">NICRESI Control</p>
-            <h2>Gérez votre Wi-Fi zone depuis votre téléphone</h2>
-            <p class="control__resume">Créez vos cartes, enregistrez vos ventes et voyez qui est connecté. NICRESI installe le routeur, vérifie le raccordement et garde la partie technique. Nous vérifions votre matériel avec vous avant de commencer.</p>
-            <div class="actions">
-              <a class="bouton bouton--noir" href="/nicresi-control/">Découvrir NICRESI Control</a>
-              <a class="bouton bouton--blanc" href="#contact" data-service="NICRESI Control">Demander une démonstration</a>
-            </div>
-            <p class="control__compte">Déjà client ? <a href="/owner">Accéder à mon espace propriétaire</a></p>
-            <p class="control__compte">Votre matériel est prêt ? <a href="/start">Créer mon compte</a></p>
-          </div>
-          <!-- Démo cliquable : reproduit les écrans « Créer des cartes » et « Vos cartes sont prêtes ».
-               Aucune carte réelle n'est créée. Masquée sans JavaScript. -->
-          <div class="demo-ncc" id="demo-ncc" hidden>
-            <p class="demo-ncc__badge">Démonstration : aucune vraie carte n'est créée</p>
-            <div class="tel tel--libre"><div class="tel__ecran"><div class="tel__barre" aria-hidden="true"><span>08:30</span><span class="tel__icones"><i class="tel__reseau"></i><i class="tel__wifi"></i><i class="tel__batterie"></i></span></div><div class="demo-ncc__ecran">
-              <div class="demo-ncc__etape" data-etape="1">
-                <p class="demo-ncc__titre">1. Choisissez le forfait</p>
-                <div class="demo-ncc__forfaits" role="group" aria-label="Forfait">
-                  <button type="button" aria-pressed="false" data-duree="30 min" data-prix="50">30 min<span>50 F</span></button>
-                  <button type="button" aria-pressed="false" data-duree="1 h" data-prix="100">1 h<span>100 F</span></button>
-                  <button type="button" aria-pressed="true" data-duree="3 h" data-prix="200">3 h<span>200 F</span></button>
-                  <button type="button" aria-pressed="false" data-duree="1 jour" data-prix="300">1 jour<span>300 F</span></button>
-                </div>
-                <p class="demo-ncc__titre">2. Combien de pages ?</p>
-                <div class="demo-ncc__quantite">
-                  <button type="button" data-pas="-1" aria-label="Une page de moins">−</button>
-                  <output aria-live="polite">1 page · 40 cartes</output>
-                  <button type="button" data-pas="1" aria-label="Une page de plus">+</button>
-                </div>
-                <button type="button" class="bouton demo-ncc__creer">Créer les cartes</button>
-              </div>
-              <div class="demo-ncc__etape" data-etape="2" hidden>
-                <p class="demo-ncc__titre demo-ncc__titre--grand" tabindex="-1">Vos cartes sont prêtes</p>
-                <p class="demo-ncc__resume"></p>
-                <ul class="demo-ncc__cartes" aria-label="Exemples de cartes"></ul>
-                <button type="button" class="bouton demo-ncc__imprimer">Télécharger pour imprimer</button>
-                <p class="demo-ncc__note" role="status"></p>
-                <button type="button" class="demo-ncc__recommencer">Recommencer</button>
-              </div>
-            </div></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Comment ça se passe : la méthode en quatre temps, en frise. -->
-    <section id="methode" class="section section--sombre">
-      <div class="conteneur">
-        <p class="surtitre">Comment ça se passe</p>
-        <h2>Du besoin à l'autonomie, en quatre temps</h2>
-        <div class="methode-grille">
-          <p class="methode__glisser" aria-hidden="true">Faites glisser pour voir les étapes →</p>
-          <ol class="methode" tabindex="0" aria-label="Les quatre étapes">
-            <li>
-              <span class="methode__num" aria-hidden="true">1</span>
-              <h3>Comprendre le besoin</h3>
-              <p>Nous écoutons, venons voir sur place si nécessaire, puis vous disons ce que nous proposons.</p>
-            </li>
-            <li>
-              <span class="methode__num" aria-hidden="true">2</span>
-              <h3>Concevoir</h3>
-              <p>Outil numérique, réseau, énergie, ou les trois : nous vous présentons la solution et son devis.</p>
-            </li>
-            <li>
-              <span class="methode__num" aria-hidden="true">3</span>
-              <h3>Installer</h3>
-              <p>Nous développons, installons et réglons, puis vérifions avec vous que tout fonctionne.</p>
-            </li>
-            <li>
-              <span class="methode__num" aria-hidden="true">4</span>
-              <h3>Accompagner</h3>
-              <p>Nous formons les utilisateurs et restons joignables pour l'entretien et les évolutions.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 6. Formation et accompagnement -->
-    <section id="formation" class="section section--douce">
-      <div class="conteneur deux-colonnes">
-        <div>
-          <p class="surtitre">Formation et accompagnement</p>
-          <h2>Comprendre, utiliser et faire évoluer vos outils</h2>
-          <p>Nous formons les personnes qui utiliseront les outils au quotidien, en initiation comme en perfectionnement. Dites-nous qui doit être formé et sur quoi : nous vous proposons un contenu, une durée et un lieu adaptés.</p>
-          <a class="bouton" href="#contact" data-service="Formation et conseil">Me renseigner sur les formations</a>
-          <figure class="formation__photo"><img src="img/photos/equipe.jpg" alt="Un technicien de l'équipe NICRESI en tenue de travail orange" width="665" height="1420" loading="lazy"></figure>
-        </div>
-        <ul class="liste-douce">
-          <li>Outils informatiques et numériques, de l'initiation au perfectionnement</li>
-          <li>Installation et entretien de systèmes solaires</li>
-          <li>Parcours de formation avec évaluation et attestation de formation délivrée par NICRESI (il ne s'agit pas d'un diplôme ni d'une certification d'État)</li>
-          <li>Prise en main des outils que nous vous livrons : logiciel, site, NICRESI Control</li>
-          <li>Conseil avant un achat ou un projet, et accompagnement pendant sa mise en place</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 7. À propos -->
-    <section id="a-propos" class="section section--sombre">
-      <div class="conteneur apropos">
-        <img class="apropos__logo" src="img/logo-complet.jpg" alt="Logo NICRESI : une girafe au-dessus du nom NICRESI et du slogan Créer. Connecter. Construire." width="600" height="685" loading="lazy">
-        <div>
-          <p class="surtitre">À propos</p>
-          <h2>Une entreprise nigérienne de technologie, proche de ses clients</h2>
-          <p>NICRESI, la Nigérienne des Créations et des Solutions Informatiques, est implantée à Téra, dans la région de Tillabéri. Nous identifions des besoins, concevons des solutions adaptées, intégrons les technologies et accompagnons leur utilisation.</p>
-          <p>Le Wi-Fi et les réseaux sont notre activité principale. Nous créons aussi des sites, des applications et des logiciels, dont NICRESI Control, notre propre outil de gestion des Wi-Fi zones.</p>
-          <ul class="valeurs">
-            <li><strong>Sur place.</strong> Nos techniciens se déplacent pour installer, régler et dépanner.</li>
-            <li><strong>Avec vous.</strong> Nous formons les personnes qui utiliseront les outils.</li>
-            <li><strong>Dans la durée.</strong> Nous restons joignables après l'installation, par téléphone et WhatsApp.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Contact -->
-    <!-- Questions fréquentes : accordéon natif (<details>), utilisable sans JavaScript.
-         Réponses à faire valider par NICRESI ; ne jamais y annoncer de prix, de délai ou de garantie non confirmés. -->
-    <section id="questions" class="section section--douce">
-      <div class="conteneur conteneur--etroit">
-        <p class="surtitre">Questions fréquentes</p>
-        <h2>Vos questions, nos réponses</h2>
-        <div class="faq">
-          <details>
-            <summary>Combien coûte une Wi-Fi zone ?</summary>
-            <p>Le prix dépend du lieu, de la connexion choisie (Starlink ou autre), du nombre de points d'accès et du matériel que vous avez déjà. Nous en parlons sur WhatsApp ou sur place, puis nous vous envoyons un devis détaillé.</p>
-          </details>
-          <details>
-            <summary>Combien de temps faut-il pour l'installation ?</summary>
-            <p>Cela dépend du matériel à commander et de la taille du lieu. La date d'installation est indiquée avec le devis.</p>
-          </details>
-          <details>
-            <summary>Où intervenez-vous ?</summary>
-            <p>Au Niger. Notre adresse est à Téra, dans la région de Tillabéri. Pour un autre lieu, écrivez-nous : nous vous disons si nous pouvons venir, et à quelles conditions.</p>
-          </details>
-          <details>
-            <summary>Comment vendre les cartes de ma Wi-Fi zone ?</summary>
-            <p>Avec <a href="/nicresi-control/">NICRESI Control</a>, vous créez vos cartes par forfait, vous les imprimez, puis vous suivez vos ventes et les personnes connectées depuis votre téléphone.</p>
-          </details>
-          <details>
-            <summary>Que faire en cas de panne ?</summary>
-            <p>Écrivez-nous sur WhatsApp ou appelez le +227 93 19 19 20. Nous cherchons la cause avec vous, puis nous intervenons sur place si c'est nécessaire.</p>
-          </details>
-          <details>
-            <summary>Créez-vous des sites et des logiciels pour toutes les activités ?</summary>
-            <p>Oui : site de présentation ou de vente, application web ou mobile, logiciel de gestion pour remplacer les cahiers et les tableurs. Nous le concevons avec vous, puis nous l'entretenons.</p>
-          </details>
-          <details>
-            <summary>Les formations donnent-elles un diplôme ?</summary>
-            <p>Non. À la fin d'un parcours avec évaluation, NICRESI délivre une attestation de formation. Ce n'est ni un diplôme ni une certification d'État.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="conteneur contact">
-        <div>
-          <p class="surtitre">Contact</p>
-          <h2>Présentez-nous votre projet</h2>
-          <p class="section__intro">Décrivez votre besoin en quelques mots : nous vous répondons sur WhatsApp ou par téléphone pour en discuter.</p>
-          <ul class="coordonnees">
-            <li><span>Téléphone et support</span><a href="tel:+22793191920">+227 93 19 19 20</a></li>
-            <li><span>WhatsApp</span><a href="https://wa.me/22793191920">+227 93 19 19 20</a></li>
-            <li><span>E-mail</span><a href="mailto:servicenicresi@gmail.com">servicenicresi@gmail.com</a></li>
-            <li><span>Localisation</span>Téra, région de Tillabéri, Niger</li>
-          </ul>
-        </div>
-
-        <!-- Formulaire : avec data-endpoint vide, la demande est préparée dans WhatsApp (envoi confirmé par le visiteur).
-             Avec l'adresse d'un service de réception (ex. Formspree), elle est envoyée directement. Voir README. -->
-        <form class="formulaire" id="formulaire-contact" data-endpoint="" novalidate>
-          <fieldset class="champ champ--choix">
-            <legend>Votre demande concerne</legend>
-            <label><input type="radio" name="type" value="Nouveau projet ou devis" checked> Un nouveau projet ou un devis</label>
-            <label><input type="radio" name="type" value="Assistance sur une installation existante"> L'assistance sur une installation existante</label>
-          </fieldset>
-          <div class="champ">
-            <label for="f-nom">Nom et prénom</label>
-            <input id="f-nom" name="nom" aria-describedby="e-nom" type="text" autocomplete="name" required>
-            <p class="champ__erreur" id="e-nom" hidden></p>
-          </div>
-          <div class="champ">
-            <label for="f-tel">Téléphone ou WhatsApp</label>
-            <input id="f-tel" name="telephone" aria-describedby="e-telephone" type="tel" autocomplete="tel" inputmode="tel" required>
-            <p class="champ__erreur" id="e-telephone" hidden></p>
-          </div>
-          <div class="champ">
-            <label for="f-service">Service demandé</label>
-            <select id="f-service" name="service" aria-describedby="e-service" required>
-              <option value="">Choisir…</option>
-              <option>Wi-Fi et Internet</option>
-              <option>Sites, applications et logiciels</option>
-              <option>Matériel informatique et solaire</option>
-              <option>Formation et conseil</option>
-              <option>NICRESI Control</option>
-              <option>Autre</option>
-            </select>
-            <p class="champ__erreur" id="e-service" hidden></p>
-          </div>
-          <div class="champ">
-            <label for="f-besoin">Description du besoin</label>
-            <textarea id="f-besoin" name="besoin" aria-describedby="e-besoin" rows="5" required></textarea>
-            <p class="champ__erreur" id="e-besoin" hidden></p>
-          </div>
-          <!-- Piège anti-spam : invisible pour les visiteurs, rempli par les robots. -->
-          <div class="champ-piege" aria-hidden="true">
-            <label for="f-site">Ne pas remplir</label>
-            <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <p class="formulaire__confidentialite">Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni transmises à des tiers. Pour les consulter ou les faire supprimer, écrivez à servicenicresi@gmail.com.</p>
-          <p class="formulaire__annonce" id="annonce-whatsapp">Votre demande s'ouvrira dans WhatsApp, déjà rédigée. Elle nous parvient quand vous appuyez sur « Envoyer » dans WhatsApp.</p>
-          <button class="bouton" type="submit" aria-describedby="annonce-whatsapp">Préparer ma demande dans WhatsApp</button>
-          <p class="formulaire__message" role="status" aria-live="polite"></p>
-          <div class="formulaire__repli" hidden>
-            <p>WhatsApp ne s'est pas ouvert, ou vous préférez un autre moyen ?</p>
-            <div class="actions">
-              <button class="bouton bouton--contour bouton--petit" type="button" data-action="copier">Copier ma demande</button>
-              <a class="bouton bouton--contour bouton--petit" data-action="email" href="mailto:servicenicresi@gmail.com">L'envoyer par e-mail</a>
-              <a class="bouton bouton--contour bouton--petit" href="tel:+22793191920">Appeler le +227 93 19 19 20</a>
-            </div>
-            <textarea class="formulaire__copie" readonly rows="6" aria-label="Texte de votre demande" hidden></textarea>
-          </div>
-          <noscript><p class="formulaire__message">Le formulaire nécessite JavaScript. Écrivez-nous sur WhatsApp au +227 93 19 19 20 ou à servicenicresi@gmail.com.</p></noscript>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="pied">
-    <div class="conteneur pied__grille">
-      <div>
-        <a class="logo" href="#accueil"><img src="img/girafe.png" alt="" width="27" height="36"><span>NICRESI</span></a>
-        <p>La Nigérienne des Créations et des Solutions Informatiques<br>Créer. Connecter. Construire.</p>
-      </div>
-      <ul class="pied__liens">
-        <li><a href="tel:+22793191920">+227 93 19 19 20</a></li>
-        <li><a href="https://wa.me/22793191920">WhatsApp : +227 93 19 19 20</a></li>
-        <li><a href="mailto:servicenicresi@gmail.com">servicenicresi@gmail.com</a></li>
-        <li>Téra, région de Tillabéri, Niger</li>
-      </ul>
-      <ul class="pied__liens">
-        <li><a href="#solutions">Nos solutions</a></li>
-        <li><a href="#realisations">Nos réalisations</a></li>
-        <li><a href="/owner">Espace propriétaire NICRESI Control</a></li>
+  <section class="produit" id="produit">
+    <div class="lim">
+      <p class="sur revele">NICRESI Control</p>
+      <h2 class="revele">De l'antenne à votre téléphone, vous gérez votre Wi-Fi zone.</h2>
+      <p class="produit__intro revele">Nous installons l'antenne et le routeur. Vous créez vos cartes, vous les vendez et vous suivez vos ventes depuis votre téléphone.</p>
+      <figure class="vitrine revele">
+        <video data-boucle data-choix muted loop playsinline preload="none" poster="img/video-ncc-large.jpg" data-large="video/ncc-large.mp4" data-haut="video/ncc-haut.mp4" data-poster-haut="img/video-ncc-haut.jpg" aria-label="Animation : le site NICRESI sur ordinateur, NICRESI Control sur téléphone et une antenne"></video>
+        <button class="lecture" type="button" aria-pressed="false">Pause</button>
+      </figure>
+      <ul class="fonctions">
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="17" width="22" height="9" rx="2"/><path d="M21 17V9M17.5 11.5a5 5 0 0 1 7 0"/></svg>Ajouter mon routeur</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="18" height="12" rx="2"/><rect x="10" y="13" width="18" height="12" rx="2"/></svg>Créer des cartes</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 12V5h14v7"/><rect x="5" y="12" width="22" height="10" rx="2"/><path d="M9 18h14v9H9z"/></svg>Imprimer et vendre</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 22v-6M14 22V11M20 22v-8M26 22V6"/></svg>Suivre mes ventes</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="4"/><path d="M4 25a8 8 0 0 1 16 0"/></svg>Voir les connectés</li>
       </ul>
     </div>
-    <div class="conteneur pied__bas">© <span id="annee">2026</span> NICRESI</div>
-    <a class="haut" href="#accueil" aria-label="Revenir en haut de la page" hidden>↑</a>
-    <a class="whatsapp" href="https://wa.me/22793191920" aria-label="Écrire à NICRESI sur WhatsApp">
-      <svg viewBox="0 0 32 32" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.8 14.8 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-  </footer>
+  </section>
 
-  <script src="js/site.js" defer></script>
+  <section id="situations">
+    <div class="portes__tete"><div class="lim"><p class="sur revele" style="color:var(--orange-t)">Nos services</p><h2 class="revele">Dites-nous où vous en êtes.</h2></div></div>
+    <div class="portes">
+      <a class="porte" href="https://wa.me/22793191920?text=Wi-Fi%20zone"><img src="img/accueil/boutique.jpg" alt="" style="object-position:50% 15%" loading="lazy"><div><h3>Je veux vendre du Wi-Fi dans ma boutique</h3><p>Antenne, points d'accès, cartes à vendre et suivi sur téléphone.</p><span class="fl">Étudier ma Wi-Fi zone →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Logiciel"><img src="img/accueil/stock-boutique.jpg" alt="" style="object-position:50% 30%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Agrovet Shop Management »</small><div><h3>Je veux suivre mes ventes et mon stock</h3><p>Un logiciel ou un site conçu d'après votre façon de travailler.</p><span class="fl">Parler de mon logiciel →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Ecole"><img src="img/accueil/ecole-ouganda.jpg" alt="" style="object-position:50% 50%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small><div><h3>Je veux équiper et former mon école</h3><p>Matériel, réseau de la salle et formation du personnel.</p><span class="fl">Équiper mon école →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Solaire"><img src="img/accueil/solaire.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><h3>Je veux mon énergie au solaire</h3><p>Bilan de vos appareils, puis panneaux, batteries et onduleur.</p><span class="fl">Dimensionner mon solaire →</span></div></a>
+    </div>
+  </section>
+
+  <section class="ncc" id="ncc">
+    <div class="lim">
+      <h2 class="revele">Un lot de cartes, du forfait à la vente.</h2>
+      <div class="ncc__grille">
+        <div class="cote cote--g revele"><div><b>1. Le forfait</b><p>30 minutes, 1 heure, 1 jour : vous choisissez, et le nombre de pages.</p></div><div><b>2. Le lot</b><p>Un appui, et les cartes sont créées sur votre routeur.</p></div></div>
+        <div class="tel revele"><div class="tel__ecran"><video data-boucle muted loop playsinline preload="metadata" poster="img/accueil/ncc-creation-poster.jpg" src="video/ncc-creation.mp4" aria-label="Enregistrement réel de NICRESI Control : création d'un lot de cartes"></video></div></div>
+        <div class="cote cote--d revele"><div><b>3. L'impression</b><p>Le lot se télécharge, prêt à imprimer et à découper.</p></div><div><b>4. Les ventes</b><p>Ce que vous avez encaissé aujourd'hui, heure par heure.</p></div>
+          <div class="mini"><div class="tel"><div class="tel__ecran"><img src="img/accueil/ncc-cartes-pretes.jpg" alt="Écran réel : lot prêt"></div></div><div class="tel"><div class="tel__ecran"><img src="img/accueil/ncc-ventes.jpg" alt="Écran réel : ventes du jour, montants masqués"></div></div></div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:.8rem;color:#7a756d;margin-top:20px">Enregistrement et écrans réels · montants masqués</p>
+      <div class="ncc__fin"><a class="bouton" href="/nicresi-control/">Découvrir NICRESI Control</a><a class="bouton bouton--ligne" href="/owner">Mon espace</a></div>
+    </div>
+  </section>
+
+  <section class="logiciel" id="logiciels">
+    <div class="lim logiciel__grille">
+      <div class="logiciel__texte">
+        <p class="sur revele">Sites, applications et logiciels</p>
+        <h2 class="revele">Des logiciels faits pour votre façon de travailler.</h2>
+        <p class="revele">Nous écoutons comment vous vendez, stockez et encaissez, puis nous construisons l'outil qui suit ces gestes : site vitrine, gestion des ventes et du stock, application pour votre équipe.</p>
+        <ul class="preuves revele">
+          <li><b>NICRESI Control</b>Notre propre logiciel, utilisé chaque jour pour les Wi-Fi zones.</li>
+          <li><b>Ce site</b>Conçu et développé par l'équipe, lisible sur tous les téléphones.</li>
+        </ul>
+        <a class="bouton revele" href="https://wa.me/22793191920?text=Logiciel">Parler de mon logiciel</a>
+      </div>
+      <figure class="portable revele" aria-label="Le site NICRESI affiché sur un ordinateur portable">
+        <div class="portable__ecran"><img src="img/accueil/site-ordinateur.jpg" alt="Capture réelle du site NICRESI sur ordinateur" loading="lazy"></div>
+        <div class="portable__base"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="solaire" id="solaire">
+    <figure class="solaire__photo"><img src="img/accueil/solaire.jpg" alt="Un technicien NICRESI vérifie une installation solaire" loading="lazy"></figure>
+    <div class="solaire__texte">
+      <p class="sur revele">Énergie solaire</p>
+      <h2 class="revele">Du courant, même quand le réseau coupe.</h2>
+      <p class="revele">Nous partons de vos appareils (routeur, ordinateurs, éclairage, réfrigérateur) pour choisir les panneaux, les batteries et l'onduleur, sans surdimensionner.</p>
+      <ol class="etapes3 revele">
+        <li><b>Le bilan</b>Ce que vous branchez, combien d'heures par jour.</li>
+        <li><b>La pose</b>Panneaux, batteries, onduleur et câblage protégés.</li>
+        <li><b>Le suivi</b>Contrôle et entretien après la mise en service.</li>
+      </ol>
+      <a class="bouton revele" href="https://wa.me/22793191920?text=Solaire">Dimensionner mon solaire</a>
+    </div>
+  </section>
+
+  <section class="ecole" id="formation">
+    <img src="img/accueil/ecole-ouganda.jpg" alt="" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small>
+    <div class="lim">
+      <p class="sur revele">Matériel informatique et formation</p>
+      <h2 class="revele">Une salle équipée, et des gens qui savent s'en servir.</h2>
+      <p class="revele">Ordinateurs, imprimantes, réseau de la salle, puis formation du personnel ou des élèves, de l'initiation au perfectionnement.</p>
+      <a class="bouton revele" href="decouvrir.html#formation">Voir les formations</a>
+    </div>
+  </section>
+
+  <section id="real">
+    <div class="real">
+      <img src="img/accueil/antenne.jpg" alt="Deux techniciens NICRESI fixent un mât d'antenne sur un toit" loading="lazy">
+      <div class="lim"><p class="sur revele">Réalisation · Réseau</p><h2 class="revele">Une liaison Wi-Fi posée sur le toit.</h2></div>
+    </div>
+    <div class="histoire"><div class="lim">
+      <div class="revele"><b>Le travail</b><p>Pose d'un mât en hauteur, préparation et réglage du point d'accès et de son alimentation sur le site.</p></div>
+      <div class="revele"><b>Votre projet</b><p>Nous étudions le lieu, la couverture et l'alimentation avant de proposer une installation.</p></div>
+      <div class="revele"><b>D'autres réalisations</b><p><a href="decouvrir.html#realisations" style="color:var(--orange)">Voir nos réalisations →</a></p></div>
+    </div></div>
+  </section>
+
+  <section class="equipe" id="equipe">
+    <img src="img/accueil/equipe.jpg" alt="Un technicien NICRESI en tenue de travail orange" loading="lazy">
+    <div class="lim"><div class="equipe__texte">
+      <p class="sur revele">L'équipe</p>
+      <h2 class="revele">Ceux qui installent sont ceux qui répondent ensuite.</h2>
+      <ul class="metiers revele">
+        <li><b>Techniciens réseau</b>Antennes, points d'accès, Starlink</li>
+        <li><b>Développement</b>NICRESI Control, sites et logiciels</li>
+        <li><b>Énergie solaire</b>Bilan, pose et entretien</li>
+        <li><b>Formation</b>Initiation et perfectionnement</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="contact">
+    <div class="lim"><h2 class="revele">Parlons de votre projet.</h2><a class="num revele" href="tel:+22793191920">+227 93 19 19 20</a><a class="bouton revele" href="https://wa.me/22793191920">Écrire sur WhatsApp</a></div>
+  </section>
+</main>
+<footer class="pied"><div class="lim"><p><b>NICRESI</b> · La Nigérienne des Créations et des Solutions Informatiques · Téra, région de Tillabéri, Niger</p><p><a href="tel:+22793191920">+227 93 19 19 20</a> · <a href="mailto:servicenicresi@gmail.com">servicenicresi@gmail.com</a> · <a href="decouvrir.html">Services, formations et questions fréquentes</a> · <a href="/nicresi-control/">NICRESI Control</a></p></div></footer>
+
+<script>
+// Maquettes NICRESI : comportements communs aux deux directions.
+// - .revele : apparaît une seule fois, doucement, à l'arrivée à l'écran.
+// - [data-etapes] : récit défilant, l'écran du téléphone suit l'étape lue.
+// - [data-onglets] : sélecteur de situations ou de tâches.
+// Tout reste visible et utilisable sans JavaScript et avec « réduire les animations ».
+(function () {
+  var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  if (doux) document.documentElement.classList.add('anime');
+
+  if (doux && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.revele').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.revele').forEach(function (el) { el.classList.add('vu'); });
+  }
+
+  // Récit défilant : chaque étape [data-ecran] montre l'écran correspondant dans [data-telephone].
+  document.querySelectorAll('[data-etapes]').forEach(function (bloc) {
+    var ecrans = bloc.querySelectorAll('[data-telephone] .ecran');
+    var montrer = function (n) {
+      ecrans.forEach(function (ec) {
+        var actif = ec.dataset.n === n;
+        ec.classList.toggle('actif', actif);
+        var v = ec.querySelector('video');
+        if (v) { if (actif && doux) { v.currentTime = 0; v.play().catch(function () {}); } else { v.pause(); } }
+      });
+      bloc.querySelectorAll('[data-ecran]').forEach(function (et) { et.classList.toggle('lue', et.dataset.ecran === n); });
+    };
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) montrer(e.target.dataset.ecran); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      bloc.querySelectorAll('[data-ecran]').forEach(function (et) { obs.observe(et); });
+    }
+    bloc.querySelectorAll('[data-ecran] button').forEach(function (b) {
+      b.addEventListener('click', function () { montrer(b.closest('[data-ecran]').dataset.ecran); });
+    });
+    montrer('1');
+  });
+
+  // Onglets accessibles (flèches gauche et droite).
+  document.querySelectorAll('[data-onglets]').forEach(function (bloc) {
+    var tabs = [].slice.call(bloc.querySelectorAll('[role="tab"]'));
+    var choisir = function (t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(x.getAttribute('aria-controls'));
+        p.hidden = !on;
+        if (on) {
+          p.classList.remove('entre'); void p.offsetWidth; p.classList.add('entre');
+          p.querySelectorAll('video').forEach(function (v) { if (doux) { v.currentTime = 0; v.play().catch(function () {}); } });
+        } else {
+          p.querySelectorAll('video').forEach(function (v) { v.pause(); });
+        }
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { choisir(t); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault(); choisir(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+  });
+
+  // Vidéos en boucle : ne jouent que visibles, jamais avec « réduire les animations ».
+  if ('IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting && doux) v.play().catch(function () {}); else v.pause(); });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('video[data-boucle]').forEach(function (v) { vo.observe(v); });
+  }
+})();
+
+</script>
+<script>
+(function () {
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[data-choix]').forEach(function (v) {
+    var haut = matchMedia('(max-width: 860px)').matches;
+    if (haut) v.poster = v.dataset.posterHaut;
+    v.src = haut ? v.dataset.haut : v.dataset.large;
+  });
+  // Avec « réduire les animations », rien ne démarre seul : le bouton lance la vidéo.
+  document.querySelectorAll('.lecture').forEach(function (b) {
+    var v = b.previousElementSibling;
+    var maj = function () { b.textContent = v.paused ? 'Lire la vidéo' : 'Pause'; b.setAttribute('aria-pressed', String(!v.paused)); };
+    v.addEventListener('play', maj); v.addEventListener('pause', maj); maj();
+    b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  });
+  if (!doux) document.querySelectorAll('.tel video').forEach(function (v) { v.controls = true; });
+})();
+(function () { var t = document.querySelector('.tete'); var f = function () { t.classList.toggle('plein', scrollY > innerHeight * .6); }; addEventListener('scroll', f, { passive: true }); f(); })();
+</script>
 </body>
 </html>

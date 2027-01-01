@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /maquettes/
 
 Sitemap: https://nicresi.com/sitemap.xml
