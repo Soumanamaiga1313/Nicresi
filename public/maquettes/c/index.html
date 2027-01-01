@@ -53,6 +53,10 @@ p { margin: 0 0 1em; }
 .produit h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 14em; margin-inline: auto; }
 .produit__intro { color: #bdb8b0; max-width: 38em; margin: 0 auto 44px; font-size: 1.1rem; }
 .produit video { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: #e6ddcf; }
+.vitrine { position: relative; margin: 0; }
+.vitrine video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6ddcf; }
+.lecture { position: absolute; right: 14px; bottom: 14px; padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(15,15,16,.75); color: #fff; font: 600 .85rem var(--sans); cursor: pointer; }
+.tel__ecran { background: #f4f1ec; }
 .scene { position: relative; aspect-ratio: 16 / 8; border-radius: 14px; overflow: hidden; }
 .scene > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .scene__tel { position: absolute; right: 7%; bottom: -18%; width: 24%; }
@@ -70,6 +74,7 @@ p { margin: 0 0 1em; }
 .porte h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-stretch: 90%; }
 .porte p { color: #e3ded6; margin-bottom: 14px; }
 .porte span.fl { font-weight: 700; color: var(--orange); }
+.credit { position: absolute; z-index: 3; top: 12px; right: 14px; font-size: .7rem; color: rgba(255,255,255,.8); background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 4px; }
 .portes__tete { background: var(--lait); color: var(--nuit); padding: clamp(64px, 9vw, 120px) 0 40px; }
 .portes__tete h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12em; margin: 0; }
 
@@ -134,7 +139,7 @@ p { margin: 0 0 1em; }
   .une__actions .bouton { flex: 1 1 100%; justify-content: center; }
   .fonctions { grid-template-columns: repeat(2, 1fr); text-align: left; }
   .fonctions svg { margin: 0 0 8px; }
-  .scene { aspect-ratio: 4 / 5; }
+  .vitrine video { aspect-ratio: 4 / 5; border-radius: 10px; }
   .scene__tel { width: 48%; right: 6%; bottom: -30%; }
   .portes { grid-template-columns: 1fr; }
   .porte { min-height: 72svh; }
@@ -176,10 +181,10 @@ p { margin: 0 0 1em; }
       <p class="sur revele">NICRESI Control</p>
       <h2 class="revele">De l'antenne à votre téléphone, vous gérez votre Wi-Fi zone.</h2>
       <p class="produit__intro revele">Nous installons l'antenne et le routeur. Vous créez vos cartes, vous les vendez et vous suivez vos ventes depuis votre téléphone.</p>
-      <div class="scene revele">
-        <img src="../img/boutique.jpg" alt="Un technicien NICRESI dans une boutique équipée" loading="lazy">
-        <div class="tel scene__tel"><div class="tel__ecran"><video data-boucle muted loop playsinline preload="metadata" src="../video/ncc-creation.mp4" aria-label="Enregistrement réel de NICRESI Control sur téléphone"></video></div></div>
-      </div>
+      <figure class="vitrine revele">
+        <video data-boucle data-choix muted loop playsinline preload="none" poster="../../img/video-ncc-large.jpg" data-large="../../video/ncc-large.mp4" data-haut="../../video/ncc-haut.mp4" data-poster-haut="../../img/video-ncc-haut.jpg" aria-label="Animation : le site NICRESI sur ordinateur, NICRESI Control sur téléphone et une antenne"></video>
+        <button class="lecture" type="button" aria-pressed="false">Pause</button>
+      </figure>
       <ul class="fonctions">
         <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="17" width="22" height="9" rx="2"/><path d="M21 17V9M17.5 11.5a5 5 0 0 1 7 0"/></svg>Ajouter mon routeur</li>
         <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="18" height="12" rx="2"/><rect x="10" y="13" width="18" height="12" rx="2"/></svg>Créer des cartes</li>
@@ -194,8 +199,8 @@ p { margin: 0 0 1em; }
     <div class="portes__tete"><div class="lim"><p class="sur revele" style="color:var(--orange-t)">Nos services</p><h2 class="revele">Dites-nous où vous en êtes.</h2></div></div>
     <div class="portes">
       <a class="porte" href="https://wa.me/22793191920?text=Wi-Fi%20zone"><img src="../img/boutique.jpg" alt="" style="object-position:50% 15%" loading="lazy"><div><h3>Je veux vendre du Wi-Fi dans ma boutique</h3><p>Antenne, points d'accès, cartes à vendre et suivi sur téléphone.</p><span class="fl">Étudier ma Wi-Fi zone →</span></div></a>
-      <a class="porte" href="https://wa.me/22793191920?text=Logiciel"><img src="../img/site-ordinateur.jpg" alt="" style="object-position:top;filter:brightness(.55)" loading="lazy"><div><h3>Je veux suivre mes ventes et mon stock</h3><p>Un logiciel ou un site conçu d'après votre façon de travailler.</p><span class="fl">Parler de mon logiciel →</span></div></a>
-      <a class="porte" href="https://wa.me/22793191920?text=Ecole"><img src="../img/equipe.jpg" alt="" style="object-position:50% 15%" loading="lazy"><div><h3>Je veux équiper et former mon école</h3><p>Matériel, réseau de la salle et formation du personnel.</p><span class="fl">Équiper mon école →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Logiciel"><img src="../img/stock-boutique.jpg" alt="" style="object-position:50% 30%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Agrovet Shop Management »</small><div><h3>Je veux suivre mes ventes et mon stock</h3><p>Un logiciel ou un site conçu d'après votre façon de travailler.</p><span class="fl">Parler de mon logiciel →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Ecole"><img src="../img/ecole-ouganda.jpg" alt="" style="object-position:50% 50%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small><div><h3>Je veux équiper et former mon école</h3><p>Matériel, réseau de la salle et formation du personnel.</p><span class="fl">Équiper mon école →</span></div></a>
       <a class="porte" href="https://wa.me/22793191920?text=Solaire"><img src="../img/solaire.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><h3>Je veux mon énergie au solaire</h3><p>Bilan de vos appareils, puis panneaux, batteries et onduleur.</p><span class="fl">Dimensionner mon solaire →</span></div></a>
     </div>
   </section>
@@ -205,7 +210,7 @@ p { margin: 0 0 1em; }
       <h2 class="revele">Un lot de cartes, du forfait à la vente.</h2>
       <div class="ncc__grille">
         <div class="cote cote--g revele"><div><b>1. Le forfait</b><p>30 minutes, 1 heure, 1 jour : vous choisissez, et le nombre de pages.</p></div><div><b>2. Le lot</b><p>Un appui, et les cartes sont créées sur votre routeur.</p></div></div>
-        <div class="tel revele"><div class="tel__ecran"><video data-boucle muted loop playsinline preload="metadata" src="../video/ncc-creation.mp4" aria-label="Enregistrement réel de NICRESI Control : création d'un lot de cartes"></video></div></div>
+        <div class="tel revele"><div class="tel__ecran"><video data-boucle muted loop playsinline preload="metadata" poster="../img/ncc-creation-poster.jpg" src="../video/ncc-creation.mp4" aria-label="Enregistrement réel de NICRESI Control : création d'un lot de cartes"></video></div></div>
         <div class="cote cote--d revele"><div><b>3. L'impression</b><p>Le lot se télécharge, prêt à imprimer et à découper.</p></div><div><b>4. Les ventes</b><p>Ce que vous avez encaissé aujourd'hui, heure par heure.</p></div>
           <div class="mini"><div class="tel"><div class="tel__ecran"><img src="../img/ncc-cartes-pretes.jpg" alt="Écran réel : lot prêt"></div></div><div class="tel"><div class="tel__ecran"><img src="../img/ncc-ventes.jpg" alt="Écran réel : ventes du jour, montants masqués"></div></div></div>
         </div>
@@ -261,6 +266,22 @@ p { margin: 0 0 1em; }
 </main>
 <script src="../commun.js"></script>
 <script>
+(function () {
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[data-choix]').forEach(function (v) {
+    var haut = matchMedia('(max-width: 860px)').matches;
+    if (haut) v.poster = v.dataset.posterHaut;
+    v.src = haut ? v.dataset.haut : v.dataset.large;
+  });
+  // Avec « réduire les animations », rien ne démarre seul : le bouton lance la vidéo.
+  document.querySelectorAll('.lecture').forEach(function (b) {
+    var v = b.previousElementSibling;
+    var maj = function () { b.textContent = v.paused ? 'Lire la vidéo' : 'Pause'; b.setAttribute('aria-pressed', String(!v.paused)); };
+    v.addEventListener('play', maj); v.addEventListener('pause', maj); maj();
+    b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  });
+  if (!doux) document.querySelectorAll('.tel video').forEach(function (v) { v.controls = true; });
+})();
 (function () { var t = document.querySelector('.tete'); var f = function () { t.classList.toggle('plein', scrollY > innerHeight * .6); }; addEventListener('scroll', f, { passive: true }); f(); })();
 </script>
 </body>
