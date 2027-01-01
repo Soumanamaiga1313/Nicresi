@@ -751,3 +751,302 @@ p { margin: 0 0 1em; }
   .section--sombre, .pied { background: #0b0b0b; }
   .accueil__photo img, .realisation img { filter: brightness(.92); }
 }
+
+/* Vitrine vidéo (section #ecrans) : grande carte arrondie avec la vidéo en boucle, bouton pause en bas à droite,
+   puis une rangée d'icônes. La vidéo est rendue par scripts/video/ à partir des vrais écrans de NICRESI Control. */
+.vitrine {
+  padding: 80px 0 64px; color: #d8d4cf;
+  background: radial-gradient(60% 40% at 50% 45%, rgba(242, 106, 27, .16), rgba(242, 106, 27, 0) 70%), linear-gradient(180deg, #08080a, #0f0c0d 60%, #0a0909);
+}
+.vitrine h2 { color: #fff; }
+.vitrine .surtitre { color: var(--orange); }
+.vitrine__tete { text-align: center; max-width: 780px; }
+.vitrine__intro { color: #bdb7b0; font-size: 1.08rem; max-width: 640px; margin-inline: auto; }
+.vitrine__video {
+  position: relative; margin: 34px auto 0; max-width: 1100px; border-radius: 22px; overflow: hidden; background: #050405;
+  box-shadow: 0 0 0 1px rgba(255, 170, 90, .22), 0 40px 80px -30px rgba(242, 106, 27, .45), 0 30px 60px -20px rgba(0, 0, 0, .8);
+}
+.vitrine__video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.vitrine__lecture {
+  position: absolute; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+/* Icône pause (deux barres) ou lecture (triangle) selon l'état */
+.vitrine__lecture::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 16px;
+  background: linear-gradient(90deg, var(--noir) 0 35%, transparent 35% 65%, var(--noir) 65%); }
+.vitrine__lecture[aria-pressed="true"]::before { width: 0; height: 0; background: none; margin: auto auto auto 17px;
+  border-left: 14px solid var(--noir); border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.vitrine__fonctions {
+  list-style: none; margin: 34px auto 0; padding: 0; max-width: 980px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; text-align: center; color: #e9e4de; font-weight: 600; font-size: .98rem;
+}
+.vitrine__fonctions li { display: grid; justify-items: center; gap: 10px; }
+.vitrine__fonctions svg { width: 40px; height: 40px; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vitrine__suite { margin: 30px 0 0; text-align: center; }
+.vitrine .lien-fleche { color: var(--or); }
+@media (max-width: 700px) {
+  .vitrine { padding: 56px 0 48px; }
+  .vitrine__video { border-radius: 18px; margin-top: 24px; }
+  .vitrine__video video { aspect-ratio: 4 / 5; }
+  .vitrine__fonctions { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; font-size: .9rem; }
+}
+
+/* Téléphones plus réalistes partout (accueil, simulateur, démo, réalisations) :
+   cadre en métal brossé, tranche visible en épaisseur, reflet du verre, ombre posée.
+   Les grands téléphones de démonstration sont légèrement de trois quarts et se redressent au survol. */
+.tel {
+  border: 2px solid transparent;
+  background: linear-gradient(#000, #000) padding-box,
+    linear-gradient(135deg, #e4e6ea 0%, #8d9097 18%, #5d6066 40%, #c4c7cc 55%, #6b6e74 75%, #d3d5d9 100%) border-box;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 0 0 2px rgba(255, 255, 255, .06),
+    1px 1px 0 #4a4c51, 2px 2px 0 #3b3d41, 3px 3px 0 #303236, 4px 4px 0 #26272a, 5px 5px 0 #1d1e21,
+    0 34px 44px -26px rgba(0, 0, 0, .7), 12px 18px 30px -14px rgba(0, 0, 0, .45);
+}
+.tel::before, .tel::after { right: -5px; width: 4px; background: linear-gradient(90deg, #2a2b2e, #9a9da3 45%, #d6d8dc 55%, #3a3b3f); box-shadow: 1px 0 0 rgba(0, 0, 0, .4); }
+.tel__ecran { box-shadow: inset 0 0 0 .6cqw rgba(255, 255, 255, .03), inset 0 1.4cqw 3cqw rgba(0, 0, 0, .18); }
+/* Petits téléphones : épaisseur réduite */
+.tel--petit, .tel--appareils, .tel--accueil { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), 1px 1px 0 #3b3d41, 2px 2px 0 #26272a, 0 18px 24px -14px rgba(0, 0, 0, .6); }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .tel--libre, .tel--simulateur {
+    transform: perspective(1400px) rotateY(14deg) rotateX(3deg);
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 0 0 2px rgba(255, 255, 255, .06),
+      1px 1px 0 #55575c, 2px 1.6px 0 #47494e, 3px 2.2px 0 #3c3e42, 4px 2.8px 0 #333539, 5px 3.4px 0 #2b2c30, 6px 4px 0 #232427, 7px 4.6px 0 #1c1d20,
+      0 40px 50px -28px rgba(0, 0, 0, .7), 26px 24px 40px -18px rgba(0, 0, 0, .45);
+  }
+  .tel--libre:hover, .tel--simulateur:hover, .tel--libre:focus-within, .tel--simulateur:focus-within { transform: perspective(1400px) rotateY(4deg) rotateX(1deg); }
+}
+
+/* ==========================================================================
+   Direction créative 2027 : « carnet de terrain ».
+   Fond sable, encre brun-noir, orange NICRESI en signature ; titres en Bricolage Grotesque
+   (police libre OFL, servie depuis /fonts) ; des filets plutôt que des cartes ; vraies photos seulement.
+   Ce bloc vient en dernier et remplace les styles plus haut quand ils se contredisent.
+   ========================================================================== */
+@font-face {
+  font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600 800; font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+:root {
+  --sable: #f4eee4; --sable-2: #ebe2d4; --papier: #fbf8f2; --encre-f: #1b1815; --terre: #6a5443;
+  --orange: #ea6a1f; --orange-fonce: #a9440b; --orange-clair: #fbe6d6;
+  --noir: #1b1815; --noir-2: #25211d; --texte: #1b1815; --texte-doux: #5c4f44;
+  --fond: var(--sable); --surface: var(--papier); --fond-doux: var(--sable); --titre: #1b1815; --encre: #1b1815;
+  --douce: var(--sable-2); --bord: rgba(27, 24, 21, .16); --filet: rgba(27, 24, 21, .16);
+  --rayon: 4px; --ombre: none;
+  --titres: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sable: #171513; --sable-2: #1f1c19; --papier: #211e1b; --fond: #171513; --surface: #211e1b; --fond-doux: #1c1a17;
+    --titre: #f6f1ea; --encre: #f3efe9; --texte: #e7e2dc; --texte-doux: #bfb7ad; --orange-fonce: #ff9150;
+    --douce: #1f1c19; --bord: rgba(255, 255, 255, .14); --filet: rgba(255, 255, 255, .14);
+  }
+}
+h1, h2, h3, .quiz__nom, .simulateur__montant { font-family: var(--titres); font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); letter-spacing: -0.03em; line-height: 1.02; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -0.025em; line-height: 1.06; }
+h3 { font-size: 1.28rem; letter-spacing: -0.01em; }
+.surtitre { letter-spacing: .12em; font-size: .78rem; }
+.surtitre::before { width: 18px; height: 2px; border-radius: 0; background: var(--orange); }
+.section--sombre .surtitre::before, .vitrine .surtitre::before { background: var(--orange); }
+.section__intro { font-size: 1.1rem; }
+
+/* Boutons : rectangles francs, coins légers */
+.bouton { border-radius: 8px; padding: 12px 22px; box-shadow: none !important; }
+.bouton--grand { padding: 16px 26px; font-size: 1.08rem; }
+.bouton--petit { padding: 8px 16px; }
+.lien-fleche { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lien-fleche::after { content: " →"; }
+
+.entete { background: rgba(27, 24, 21, .97); }
+.lecture span { background: var(--orange); }
+
+/* --- Accueil : texte à gauche, photo à fond perdu à droite --- */
+.accueil { padding: 0; background: var(--sable); overflow: hidden; }
+.accueil__grille { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: stretch; }
+.accueil__texte { padding: clamp(48px, 8vw, 104px) 0 clamp(40px, 6vw, 72px); align-self: center; }
+.accueil__lieu { font-size: .9rem; font-weight: 600; color: var(--terre); margin-bottom: 1.4em; padding-left: 14px; border-left: 3px solid var(--orange); }
+.accueil h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); max-width: 13em; }
+.accent { color: var(--orange-fonce); }
+.accueil__sous-titre { font-size: 1.15rem; color: var(--texte-doux); max-width: 31em; margin: 1.1em 0 1.6em; }
+.actions--accueil { gap: 14px 22px; }
+.accueil__tel { color: var(--texte); text-decoration: none; }
+.accueil__tel strong { white-space: nowrap; border-bottom: 2px solid var(--orange); }
+.accueil .signature { margin: 2.4em 0 0; font-size: .8rem; letter-spacing: .14em; color: var(--terre); }
+.accueil__photo { margin: 0 calc((min(1160px, 100vw - 32px) - 100vw) / 2) 0 0; max-width: none; justify-self: stretch; position: relative; }
+.accueil__photo::before { display: none; }
+.accueil__photo > img { width: 100%; height: 100%; min-height: 560px; aspect-ratio: auto; object-fit: cover; object-position: 40% 40%; border-radius: 0; box-shadow: none; }
+.accueil__photo figcaption { position: absolute; left: 0; bottom: 0; margin: 0; max-width: 30em; padding: 10px 16px; font-size: .85rem;
+  background: rgba(27, 24, 21, .82); color: #f4eee4; }
+.accueil__photo .tel--accueil { position: absolute; left: -46px; bottom: 64px; width: 128px; transform: rotate(-4deg); animation: none; }
+@media (max-width: 860px) {
+  .accueil__grille { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .accueil__texte { padding: 36px 0 28px; }
+  .accueil__photo { margin: 0 -16px; }
+  .accueil__photo > img { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .accueil__photo .tel--accueil { left: auto; right: 16px; bottom: auto; top: -36px; width: 96px; }
+  .accueil__photo figcaption { position: static; max-width: none; }
+}
+
+/* --- Repères : quatre faits, séparés par des filets --- */
+.reperes { background: var(--sable); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.reperes__liste { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reperes__liste li { padding: 22px 20px; border-left: 1px solid var(--filet); display: grid; gap: 2px; }
+.reperes__liste li:first-child { border-left: 0; padding-left: 0; }
+.reperes__liste strong { font-family: var(--titres); font-size: 1.12rem; color: var(--titre); }
+.reperes__liste strong a { color: inherit; text-decoration: none; }
+.reperes__liste span { font-size: .92rem; color: var(--texte-doux); }
+@media (max-width: 860px) {
+  .reperes__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reperes__liste li { padding: 16px 14px; border-left: 0; border-top: 1px solid var(--filet); }
+  .reperes__liste li:nth-child(-n+2) { border-top: 0; }
+  .reperes__liste li:nth-child(even) { border-left: 1px solid var(--filet); }
+  .reperes__liste li:first-child { padding-left: 14px; }
+  .reperes__liste li:nth-child(odd) { padding-left: 0; }
+}
+
+/* --- Vitrine vidéo : fond encre uni, sans halo ; titre aligné à gauche --- */
+.vitrine { background: var(--encre-f); padding: clamp(56px, 8vw, 96px) 0; }
+.vitrine__tete { text-align: left; max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 48px; align-items: end; }
+.vitrine__tete .surtitre { grid-column: 1 / -1; margin: 0; }
+.vitrine__tete h2 { margin: 0; }
+.vitrine__intro { margin: 0; max-width: none; color: #cfc6bb; }
+.vitrine__video { max-width: none; border-radius: var(--rayon); box-shadow: none; background: #0f0d0b; }
+.vitrine__fonctions { max-width: none; margin-top: 0; text-align: left; gap: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.vitrine__fonctions li { justify-items: start; padding: 20px 16px 0 0; grid-template-columns: 32px 1fr; align-items: center; gap: 12px; }
+.vitrine__fonctions svg { width: 30px; height: 30px; }
+.vitrine__suite { text-align: left; }
+.vitrine .lien-fleche { color: #fff; }
+@media (max-width: 700px) {
+  .vitrine__tete { grid-template-columns: minmax(0, 1fr); }
+  .vitrine__fonctions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vitrine__fonctions li { padding-top: 16px; }
+}
+
+/* --- Services : des rangées texte + photo qui alternent, pas de cartes --- */
+.portes-accueil { display: block; border-bottom: 1px solid var(--filet); }
+.porte-accueil, .porte-accueil--vedette {
+  background: none; border: 0; border-top: 1px solid var(--filet); border-radius: 0; box-shadow: none;
+  padding: clamp(28px, 4vw, 48px) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: clamp(24px, 5vw, 64px); align-items: start; align-content: start;
+}
+.porte-accueil > * { grid-column: 2; }
+.porte-accueil > figure { grid-column: 1; grid-row: 1 / span 6; margin: 0; }
+.porte-accueil:nth-child(even) > * { grid-column: 1; }
+.porte-accueil:nth-child(even) > figure { grid-column: 2; }
+.porte-accueil:not(:has(> figure)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.porte-accueil:not(:has(> figure)) > h3, .porte-accueil:not(:has(> figure)) > p { grid-column: 1; }
+.porte-accueil:not(:has(> figure)) > ul, .porte-accueil:not(:has(> figure)) > a { grid-column: 2; }
+.porte-accueil:not(:has(> figure)) > ul { grid-row: 1 / span 2; }
+.porte-accueil--vedette ul, .porte-accueil--vedette .mini { grid-column: 2; grid-row: auto; }
+.porte-accueil--vedette h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.porte-accueil h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.porte-accueil ul { padding-left: 0; list-style: none; border-top: 1px solid var(--filet); }
+.porte-accueil li { margin: 0; padding: 9px 0 9px 22px; border-bottom: 1px solid var(--filet); position: relative; }
+.porte-accueil li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 10px; height: 2px; background: var(--orange); }
+.porte-accueil > .lien-fleche, .porte-accueil .actions { margin-top: 10px; }
+.service__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: var(--rayon); }
+.porte-accueil--vedette .service__photo img { aspect-ratio: 5 / 4; }
+.porte-accueil .appareils { max-width: 440px; margin: 0 auto; }
+.porte-accueil.surligne { animation: none; }
+@media (max-width: 860px) {
+  .porte-accueil, .porte-accueil--vedette, .porte-accueil:not(:has(> figure)) { grid-template-columns: minmax(0, 1fr); }
+  .porte-accueil > *, .porte-accueil:nth-child(even) > *, .porte-accueil > figure, .porte-accueil:nth-child(even) > figure,
+  .porte-accueil:not(:has(> figure)) > * { grid-column: 1; grid-row: auto; }
+  .porte-accueil > figure { margin-bottom: 20px; }
+}
+
+/* Quiz et simulateur : blocs francs, coins légers */
+.quiz { background: var(--encre-f); border-radius: var(--rayon); margin-top: 40px; }
+.quiz__badge { border-radius: 4px; }
+.quiz__choix button, .quiz__recommencer { border-radius: 6px; border-color: #4a423a; background: #25211d; }
+.quiz__progression, .quiz__progression span { border-radius: 0; }
+.quiz__progression span { background: var(--orange); }
+.simulateur { border-radius: var(--rayon); border: 1px solid var(--filet); border-top: 3px solid var(--orange); background: var(--papier); }
+.simulateur select { border-radius: 6px; }
+
+/* --- Réalisations : une grande, puis une grille de photos avec légendes --- */
+.realisation { background: none; border: 0; border-radius: 0; overflow: visible; }
+.realisation > img { border-radius: var(--rayon); height: 260px; }
+.realisation__corps { padding: 14px 0 0; }
+.realisation__captures { background: var(--sable-2); border-radius: var(--rayon); }
+.realisation--large .realisation__corps { padding-top: 18px; }
+.filtre { border-radius: 6px; background: transparent; }
+.filtre.actif { background: var(--encre-f); border-color: var(--encre-f); color: #f4eee4; }
+
+/* --- NICRESI Control : l'orange en aplat, signature de la marque --- */
+.section--orange { background: var(--orange); color: var(--encre-f); }
+.section--orange .surtitre::before { background: var(--encre-f); }
+.section--orange a:not(.bouton) { color: var(--encre-f); }
+
+/* --- Méthode : frise en quatre temps, sans illustration --- */
+.section--sombre { background: var(--encre-f); }
+.methode-grille { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+.methode { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.methode li { background: none; border: 0; border-top: 2px solid var(--orange); border-radius: 0; padding: 22px 0 0; }
+.methode__num { background: none !important; color: var(--orange) !important; font-family: var(--titres); font-size: 2.6rem; font-weight: 700;
+  width: auto !important; height: auto !important; border-radius: 0 !important; display: block !important; line-height: 1; margin-bottom: 14px; box-shadow: none !important; }
+.methode__glisser { display: none !important; }
+@media (max-width: 860px) {
+  .methode { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-auto-flow: row !important; grid-auto-columns: auto !important; overflow: visible !important; gap: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .methode li { display: grid; grid-template-columns: 56px 1fr; column-gap: 8px; padding: 18px 0 20px !important; width: auto !important; }
+  .methode__num { grid-row: span 2; font-size: 2rem; margin: 0; }
+  .methode h3 { margin: 0 0 4px; }
+}
+
+/* --- Formation : liste à filets, photo réelle --- */
+.section--douce { background: var(--sable-2); }
+.liste-douce { gap: 0; border-top: 1px solid var(--filet); }
+.liste-douce li { border: 0; border-bottom: 1px solid var(--filet); border-radius: 0; background: none; box-shadow: none; padding: 14px 0 14px 30px; }
+.liste-douce li::before { content: ""; left: 0; width: 14px; height: 2px; border-radius: 0; background: var(--orange); box-shadow: none; }
+.formation__photo { margin: 28px 0 0; max-width: 360px; }
+.formation__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: var(--rayon); }
+
+/* --- À propos --- */
+.apropos__logo { border-radius: var(--rayon); }
+.valeurs { gap: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.valeurs li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+
+/* --- Questions : une liste à filets --- */
+.faq { gap: 0; border-top: 1px solid var(--filet); }
+.faq details { background: none; border: 0; border-bottom: 1px solid var(--filet); border-radius: 0; box-shadow: none; }
+.faq summary { padding: 18px 44px 18px 0; font-family: var(--titres); font-weight: 700; font-size: 1.1rem; }
+.faq summary::after { right: 0 !important; }
+.faq details p { padding: 0 0 20px; max-width: 44em; }
+
+/* --- Contact : le numéro en grand, le formulaire sur papier --- */
+.coordonnees { gap: 0; border-top: 1px solid var(--filet); }
+.coordonnees li { background: none; border: 0; border-bottom: 1px solid var(--filet); border-radius: 0; padding: 14px 0; }
+.coordonnees li:first-child a { font-family: var(--titres); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; }
+.formulaire { background: var(--papier); border: 1px solid var(--filet); border-radius: var(--rayon); box-shadow: none; }
+.champ input, .champ select, .champ textarea { border-radius: 6px; }
+.pied { background: var(--encre-f); }
+.pied__bas { border-top-color: rgba(255, 255, 255, .12); }
+
+/* Apparition : une seule fois, discrète */
+.apparait { transform: translate3d(0, 14px, 0); transition: opacity .45s ease, transform .5s ease; transition-delay: var(--delai, 0ms); }
+.apparait--gauche, .apparait--au-dessus { transform: translate3d(0, 14px, 0); }
+
+@media (prefers-color-scheme: dark) {
+  .accueil__photo figcaption { background: rgba(0, 0, 0, .78); }
+  .simulateur, .formulaire { background: var(--papier); }
+}
+/* Corrections de mise en page (direction 2027) */
+h1, h2, h3 { hyphens: manual; }
+#sol-formation { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#sol-formation > h3, #sol-formation > p, #sol-formation > a { grid-column: 1; }
+#sol-formation > ul { grid-column: 2; grid-row: 1 / span 3; }
+.realisations { align-items: start; }
+.realisation--large { grid-row: span 2; }
+#formation .deux-colonnes { align-items: start; }
+@media (max-width: 860px) {
+  #sol-formation { grid-template-columns: minmax(0, 1fr); }
+  #sol-formation > * { grid-column: 1 !important; grid-row: auto !important; }
+  .realisation--large { grid-row: auto; }
+}
+@media (max-width: 860px) {
+  .porte-accueil > * { grid-column: 1 !important; grid-row: auto !important; }
+}
+.page-entete .surtitre::before, .section--orange .surtitre::before { background: var(--encre-f); }

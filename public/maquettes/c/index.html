@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette C · Plein écran · NICRESI</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 500 800; font-stretch: 62% 125%; font-display: swap; }
+:root { --nuit: #0f0f10; --gris: #1a1a1c; --blanc: #ffffff; --lait: #f5f2ec; --orange: #f26a1b; --orange-t: #b4460a;
+  --titre: "Archivo", Arial, sans-serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--nuit); color: var(--blanc); font: 400 1.05rem/1.6 var(--sans); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 750; line-height: 1; letter-spacing: -.02em; margin: 0 0 .4em; }
+p { margin: 0 0 1em; }
+.lim { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.bouton { display: inline-flex; padding: 15px 26px; border-radius: 999px; background: var(--orange); color: var(--nuit); font-weight: 700; text-decoration: none; transition: background .2s, color .2s, transform .12s; }
+.bouton:hover { background: var(--blanc); }
+.bouton:active { transform: scale(.98); }
+.bouton--ligne { background: transparent; color: var(--blanc); box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.bouton--ligne:hover { background: var(--blanc); color: var(--nuit); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.sur { font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.anime .revele { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.anime .revele.vu { opacity: 1; transform: none; }
+
+/* En-tête posé sur la photo */
+.tete { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .3s; }
+.tete.plein { background: rgba(15,15,16,.92); }
+.tete .lim { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; gap: 10px; align-items: center; font: 800 1.1rem var(--titre); letter-spacing: .06em; text-decoration: none; }
+.logo img { width: 24px; height: 32px; }
+.nav { display: flex; gap: 26px; align-items: center; font-size: .95rem; }
+.nav a { text-decoration: none; }
+.nav .bouton { padding: 9px 18px; }
+
+/* 1. Accueil : une photo de terrain sur tout l'écran */
+.une { position: relative; height: 100svh; min-height: 600px; overflow: hidden; display: flex; align-items: flex-end; }
+.une > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.anime .une > img { animation: approche 14s cubic-bezier(.3,.1,.3,1) both; }
+@keyframes approche { from { transform: scale(1.1); } to { transform: none; } }
+.une::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.82)); }
+.une__texte { position: relative; z-index: 2; padding-bottom: clamp(40px, 8vh, 88px); }
+.une h1 { font-size: clamp(2.8rem, 7vw, 6.4rem); max-width: 11em; font-stretch: 90%; }
+.une p { font-size: 1.2rem; max-width: 32em; color: #e8e4dd; }
+.une__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+/* 2. Une idée par écran : le produit en grand, puis ses fonctions */
+.produit { background: var(--nuit); padding: clamp(80px, 11vw, 150px) 0 clamp(56px, 7vw, 96px); text-align: center; }
+.produit h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 14em; margin-inline: auto; }
+.produit__intro { color: #bdb8b0; max-width: 38em; margin: 0 auto 44px; font-size: 1.1rem; }
+.produit video { width: 100%; border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: #e6ddcf; }
+.vitrine { position: relative; margin: 0; }
+.vitrine video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6ddcf; }
+.lecture { position: absolute; right: 14px; bottom: 14px; padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(15,15,16,.75); color: #fff; font: 600 .85rem var(--sans); cursor: pointer; }
+.tel__ecran { background: #f4f1ec; }
+.scene { position: relative; aspect-ratio: 16 / 8; border-radius: 14px; overflow: hidden; }
+.scene > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.scene__tel { position: absolute; right: 7%; bottom: -18%; width: 24%; }
+.fonctions { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.fonctions li { font-weight: 600; font-size: .98rem; }
+.fonctions svg { width: 36px; height: 36px; margin: 0 auto 10px; display: block; fill: none; stroke: var(--orange); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 3. Situations : quatre photos bord à bord, chacune une porte d'entrée */
+.portes { display: grid; grid-template-columns: 1fr 1fr; }
+.porte { position: relative; min-height: 78vh; overflow: hidden; display: flex; align-items: flex-end; text-decoration: none; }
+.porte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.porte:hover img, .porte:focus-visible img { transform: scale(1.04); }
+.porte::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.85)); }
+.porte div { position: relative; z-index: 2; padding: 36px clamp(20px, 4vw, 56px); max-width: 34em; }
+.porte h3 { font-size: clamp(1.9rem, 3.4vw, 3rem); font-stretch: 90%; }
+.porte p { color: #e3ded6; margin-bottom: 14px; }
+.porte span.fl { font-weight: 700; color: var(--orange); }
+.credit { position: absolute; z-index: 3; top: 12px; right: 14px; font-size: .7rem; color: rgba(255,255,255,.8); background: rgba(0,0,0,.45); padding: 3px 8px; border-radius: 4px; }
+.portes__tete { background: var(--lait); color: var(--nuit); padding: clamp(64px, 9vw, 120px) 0 40px; }
+.portes__tete h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12em; margin: 0; }
+
+/* 4. NICRESI Control : le vrai écran en très grand */
+.ncc { background: var(--lait); color: var(--nuit); padding: clamp(64px, 9vw, 120px) 0; overflow: hidden; }
+.ncc__grille > * { min-width: 0; }
+.ncc__grille { display: grid; grid-template-columns: 1fr minmax(0, 360px) 1fr; gap: 40px; align-items: center; }
+.ncc h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); text-align: center; max-width: 13em; margin: 0 auto 48px; }
+.tel { aspect-ratio: 390 / 844; padding: 11px; background: #111; border-radius: 48px; box-shadow: 0 50px 90px -50px rgba(0,0,0,.6); }
+.tel__ecran { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; }
+.tel__ecran::before { content: ""; position: absolute; z-index: 2; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #000; }
+.tel video, .tel img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cote { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.cote div { border-top: 2px solid var(--nuit); padding-top: 14px; }
+.cote b { font: 750 1.5rem/1.1 var(--titre); display: block; margin-bottom: 6px; }
+.cote p { margin: 0; color: #4a4640; }
+.cote--d { text-align: left; }
+.ncc__fin { text-align: center; margin-top: 48px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.ncc .bouton--ligne { color: var(--nuit); box-shadow: inset 0 0 0 2px var(--nuit); }
+.ncc .bouton--ligne:hover { background: var(--nuit); color: var(--blanc); }
+.mini > * { min-width: 0; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mini .tel { padding: 7px; border-radius: 30px; }
+.mini .tel__ecran { border-radius: 24px; }
+
+/* 5. Réalisation : la photo plein écran, l'histoire dessous */
+.real { position: relative; height: 90svh; min-height: 520px; overflow: hidden; display: flex; align-items: flex-end; }
+.real img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.real::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.85)); }
+.real .lim { position: relative; z-index: 2; padding-bottom: 48px; }
+.real h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12em; }
+.histoire { background: var(--nuit); padding: 56px 0 clamp(64px, 9vw, 110px); }
+.histoire .lim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.histoire b { font: 750 1.6rem var(--titre); display: block; margin-bottom: 8px; }
+.histoire p { color: #c9c4bc; margin: 0; }
+.histoire .vide { color: #f3a46f; }
+
+/* 6. Équipe, par métiers */
+.equipe { position: relative; min-height: 86svh; overflow: hidden; display: flex; align-items: center; }
+.equipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
+.equipe::after { content: ""; position: absolute; inset: 0 0 0 40%; background: linear-gradient(90deg, transparent, rgba(10,10,10,.88) 40%); }
+.equipe .lim { position: relative; z-index: 2; display: flex; justify-content: flex-end; }
+.equipe__texte { max-width: 30em; }
+.equipe h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.metiers { list-style: none; padding: 0; margin: 24px 0 0; }
+.metiers li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.25); }
+.metiers b { display: block; font: 750 1.25rem var(--titre); }
+
+.contact { background: var(--orange); color: var(--nuit); padding: clamp(72px, 10vw, 140px) 0; text-align: center; }
+.contact h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+.contact a.num { font: 750 clamp(2rem, 5vw, 3.6rem) var(--titre); text-decoration: none; display: block; margin: 8px 0 24px; }
+.contact .bouton { background: var(--nuit); color: var(--blanc); }
+
+.annexe { background: var(--lait); color: var(--nuit); padding: 64px 0 96px; }
+.nuancier { display: grid; grid-template-columns: repeat(5, 1fr); margin: 18px 0 30px; }
+.nuancier div { aspect-ratio: 1.4; padding: 12px; font-size: .78rem; display: flex; flex-direction: column; justify-content: flex-end; }
+
+@media (max-width: 860px) {
+  .nav a:not(.bouton) { display: none; }
+  .une h1 { font-size: 2.9rem; }
+  .une p { font-size: 1.05rem; }
+  .une__actions .bouton { flex: 1 1 100%; justify-content: center; }
+  .fonctions { grid-template-columns: repeat(2, 1fr); text-align: left; }
+  .fonctions svg { margin: 0 0 8px; }
+  .vitrine video { aspect-ratio: 4 / 5; border-radius: 10px; }
+  .scene__tel { width: 48%; right: 6%; bottom: -30%; }
+  .portes { grid-template-columns: 1fr; }
+  .porte { min-height: 72svh; }
+  .ncc__grille { grid-template-columns: minmax(0, 1fr); }
+  .mini { width: 80%; margin: 0 auto; }
+  .une::after { inset: 20% 0 0; background: linear-gradient(transparent, rgba(10,10,10,.9) 55%); }
+  .ncc__grille > .tel { width: 68vw; margin: 0 auto; }
+  .cote--g { order: 2; } .cote--d { order: 3; }
+  .histoire .lim { grid-template-columns: 1fr; gap: 24px; }
+  .equipe { min-height: 0; flex-direction: column; align-items: stretch; }
+  .equipe img { position: static; height: 60svh; }
+  .equipe::after { display: none; }
+  .equipe .lim { padding: 32px 0 48px; }
+  .nuancier { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .porte img { transition: none; } }
+/* Activités : logiciels, solaire, informatique */
+.logiciel { background: var(--gris); padding: clamp(72px, 10vw, 140px) 0; overflow: hidden; }
+.logiciel__grille { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.logiciel__grille > * { min-width: 0; }
+.logiciel h2, .solaire h2, .ecole h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.logiciel p { color: #c9c4bc; }
+.preuves { list-style: none; padding: 0; margin: 24px 0 28px; }
+.preuves li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.2); color: #c9c4bc; }
+.preuves b { display: block; color: #fff; font: 750 1.2rem var(--titre); }
+.portable { margin: 0; }
+.portable__ecran { aspect-ratio: 16 / 10; padding: 2.2% 2.2% 3%; background: #0b0b0b; border-radius: 14px 14px 0 0; box-shadow: inset 0 0 0 1px #333; overflow: hidden; }
+.portable__ecran img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 3px; }
+.anime .portable.vu .portable__ecran img { animation: defile 14s 1s ease-in-out both; }
+@keyframes defile { to { object-position: bottom; } }
+.portable__base { height: 18px; margin: 0 -6%; background: linear-gradient(#cfd2d6, #9a9ea4); border-radius: 0 0 14px 14px; position: relative; }
+.portable__base::before { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 6px; background: #8a8e94; border-radius: 0 0 8px 8px; }
+.solaire { display: grid; grid-template-columns: 5fr 7fr; background: var(--lait); color: var(--nuit); min-height: 92svh; }
+.solaire__photo { margin: 0; position: relative; overflow: hidden; }
+.solaire__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.solaire__texte { padding: clamp(56px, 8vw, 120px) clamp(20px, 6vw, 96px); align-self: center; max-width: 44em; }
+.solaire .sur { color: var(--orange-t); }
+.solaire p { color: #4a4640; }
+.etapes3 { list-style: none; counter-reset: e; padding: 0; margin: 28px 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.etapes3 li { counter-increment: e; border-top: 2px solid var(--nuit); padding-top: 12px; color: #4a4640; font-size: .95rem; }
+.etapes3 li::before { content: "0" counter(e); display: block; font: 750 .9rem var(--titre); color: var(--orange-t); margin-bottom: 4px; }
+.etapes3 b { display: block; color: var(--nuit); font: 750 1.15rem var(--titre); margin-bottom: 4px; }
+.ecole { position: relative; min-height: 80svh; display: flex; align-items: flex-end; overflow: hidden; }
+.ecole > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ecole::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(10,10,10,.88)); }
+.ecole .lim { position: relative; z-index: 2; padding-bottom: 56px; }
+.ecole h2 { max-width: 13em; }
+.ecole p { color: #e3ded6; max-width: 34em; }
+@media (max-width: 860px) {
+  .logiciel__grille { grid-template-columns: minmax(0, 1fr); }
+  .portable { order: -1; margin: 0 6%; }
+  .solaire { grid-template-columns: 1fr; min-height: 0; }
+  .solaire__photo { height: 62svh; }
+  .etapes3 { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .portable__ecran img { animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="lim">
+    <a class="logo" href="#"><img src="../../img/girafe.png" alt="" width="24" height="32">NICRESI</a>
+    <nav class="nav" aria-label="Navigation"><a href="#produit">NICRESI Control</a><a href="#situations">Services</a><a href="#logiciels">Logiciels</a><a href="#solaire">Solaire</a><a href="#real">Réalisations</a><a href="#equipe">Équipe</a><a class="bouton" href="https://wa.me/22793191920">WhatsApp</a></nav>
+  </div>
+</header>
+<main>
+  <section class="une">
+    <img src="../img/chantier.jpg" alt="Un technicien NICRESI en tenue orange prépare un point d'accès Wi-Fi sur un chantier" width="693" height="1536" fetchpriority="high">
+    <div class="lim une__texte">
+      <p class="sur revele">NICRESI · Téra, Niger</p>
+      <h1 class="revele">Votre Internet et vos outils numériques, installés sur place.</h1>
+      <p class="revele">Wi-Fi zones, Starlink, logiciels, matériel et solaire. Une équipe qui vient chez vous.</p>
+      <div class="une__actions revele"><a class="bouton" href="https://wa.me/22793191920">Écrire sur WhatsApp</a><a class="bouton bouton--ligne" href="tel:+22793191920">+227 93 19 19 20</a></div>
+    </div>
+  </section>
+
+  <section class="produit" id="produit">
+    <div class="lim">
+      <p class="sur revele">NICRESI Control</p>
+      <h2 class="revele">De l'antenne à votre téléphone, vous gérez votre Wi-Fi zone.</h2>
+      <p class="produit__intro revele">Nous installons l'antenne et le routeur. Vous créez vos cartes, vous les vendez et vous suivez vos ventes depuis votre téléphone.</p>
+      <figure class="vitrine revele">
+        <video data-boucle data-choix muted loop playsinline preload="none" poster="../../img/video-ncc-large.jpg" data-large="../../video/ncc-large.mp4" data-haut="../../video/ncc-haut.mp4" data-poster-haut="../../img/video-ncc-haut.jpg" aria-label="Animation : le site NICRESI sur ordinateur, NICRESI Control sur téléphone et une antenne"></video>
+        <button class="lecture" type="button" aria-pressed="false">Pause</button>
+      </figure>
+      <ul class="fonctions">
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="17" width="22" height="9" rx="2"/><path d="M21 17V9M17.5 11.5a5 5 0 0 1 7 0"/></svg>Ajouter mon routeur</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="18" height="12" rx="2"/><rect x="10" y="13" width="18" height="12" rx="2"/></svg>Créer des cartes</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 12V5h14v7"/><rect x="5" y="12" width="22" height="10" rx="2"/><path d="M9 18h14v9H9z"/></svg>Imprimer et vendre</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 22v-6M14 22V11M20 22v-8M26 22V6"/></svg>Suivre mes ventes</li>
+        <li class="revele"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="4"/><path d="M4 25a8 8 0 0 1 16 0"/></svg>Voir les connectés</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="situations">
+    <div class="portes__tete"><div class="lim"><p class="sur revele" style="color:var(--orange-t)">Nos services</p><h2 class="revele">Dites-nous où vous en êtes.</h2></div></div>
+    <div class="portes">
+      <a class="porte" href="https://wa.me/22793191920?text=Wi-Fi%20zone"><img src="../img/boutique.jpg" alt="" style="object-position:50% 15%" loading="lazy"><div><h3>Je veux vendre du Wi-Fi dans ma boutique</h3><p>Antenne, points d'accès, cartes à vendre et suivi sur téléphone.</p><span class="fl">Étudier ma Wi-Fi zone →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Logiciel"><img src="../img/stock-boutique.jpg" alt="" style="object-position:50% 30%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Agrovet Shop Management »</small><div><h3>Je veux suivre mes ventes et mon stock</h3><p>Un logiciel ou un site conçu d'après votre façon de travailler.</p><span class="fl">Parler de mon logiciel →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Ecole"><img src="../img/ecole-ouganda.jpg" alt="" style="object-position:50% 50%" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small><div><h3>Je veux équiper et former mon école</h3><p>Matériel, réseau de la salle et formation du personnel.</p><span class="fl">Équiper mon école →</span></div></a>
+      <a class="porte" href="https://wa.me/22793191920?text=Solaire"><img src="../img/solaire.jpg" alt="" style="object-position:50% 30%" loading="lazy"><div><h3>Je veux mon énergie au solaire</h3><p>Bilan de vos appareils, puis panneaux, batteries et onduleur.</p><span class="fl">Dimensionner mon solaire →</span></div></a>
+    </div>
+  </section>
+
+  <section class="ncc" id="ncc">
+    <div class="lim">
+      <h2 class="revele">Un lot de cartes, du forfait à la vente.</h2>
+      <div class="ncc__grille">
+        <div class="cote cote--g revele"><div><b>1. Le forfait</b><p>30 minutes, 1 heure, 1 jour : vous choisissez, et le nombre de pages.</p></div><div><b>2. Le lot</b><p>Un appui, et les cartes sont créées sur votre routeur.</p></div></div>
+        <div class="tel revele"><div class="tel__ecran"><video data-boucle muted loop playsinline preload="metadata" poster="../img/ncc-creation-poster.jpg" src="../video/ncc-creation.mp4" aria-label="Enregistrement réel de NICRESI Control : création d'un lot de cartes"></video></div></div>
+        <div class="cote cote--d revele"><div><b>3. L'impression</b><p>Le lot se télécharge, prêt à imprimer et à découper.</p></div><div><b>4. Les ventes</b><p>Ce que vous avez encaissé aujourd'hui, heure par heure.</p></div>
+          <div class="mini"><div class="tel"><div class="tel__ecran"><img src="../img/ncc-cartes-pretes.jpg" alt="Écran réel : lot prêt"></div></div><div class="tel"><div class="tel__ecran"><img src="../img/ncc-ventes.jpg" alt="Écran réel : ventes du jour, montants masqués"></div></div></div>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:.8rem;color:#7a756d;margin-top:20px">Enregistrement et écrans réels · montants masqués</p>
+      <div class="ncc__fin"><a class="bouton" href="/nicresi-control/">Découvrir NICRESI Control</a><a class="bouton bouton--ligne" href="/owner">Mon espace</a></div>
+    </div>
+  </section>
+
+  <section class="logiciel" id="logiciels">
+    <div class="lim logiciel__grille">
+      <div class="logiciel__texte">
+        <p class="sur revele">Sites, applications et logiciels</p>
+        <h2 class="revele">Des logiciels faits pour votre façon de travailler.</h2>
+        <p class="revele">Nous écoutons comment vous vendez, stockez et encaissez, puis nous construisons l'outil qui suit ces gestes : site vitrine, gestion des ventes et du stock, application pour votre équipe.</p>
+        <ul class="preuves revele">
+          <li><b>NICRESI Control</b>Notre propre logiciel, utilisé chaque jour pour les Wi-Fi zones.</li>
+          <li><b>Ce site</b>Conçu et développé par l'équipe, lisible sur tous les téléphones.</li>
+        </ul>
+        <a class="bouton revele" href="https://wa.me/22793191920?text=Logiciel">Parler de mon logiciel</a>
+      </div>
+      <figure class="portable revele" aria-label="Le site NICRESI affiché sur un ordinateur portable">
+        <div class="portable__ecran"><img src="../img/site-ordinateur.jpg" alt="Capture réelle du site NICRESI sur ordinateur" loading="lazy"></div>
+        <div class="portable__base"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="solaire" id="solaire">
+    <figure class="solaire__photo"><img src="../img/solaire.jpg" alt="Un technicien NICRESI vérifie une installation solaire" loading="lazy"></figure>
+    <div class="solaire__texte">
+      <p class="sur revele">Énergie solaire</p>
+      <h2 class="revele">Du courant, même quand le réseau coupe.</h2>
+      <p class="revele">Nous partons de vos appareils (routeur, ordinateurs, éclairage, réfrigérateur) pour choisir les panneaux, les batteries et l'onduleur, sans surdimensionner.</p>
+      <ol class="etapes3 revele">
+        <li><b>Le bilan</b>Ce que vous branchez, combien d'heures par jour.</li>
+        <li><b>La pose</b>Panneaux, batteries, onduleur et câblage protégés.</li>
+        <li><b>Le suivi</b>Contrôle et entretien après la mise en service.</li>
+      </ol>
+      <a class="bouton revele" href="https://wa.me/22793191920?text=Solaire">Dimensionner mon solaire</a>
+    </div>
+  </section>
+
+  <section class="ecole" id="formation">
+    <img src="../img/ecole-ouganda.jpg" alt="" loading="lazy"><small class="credit">Photo d'illustration · Wikimedia Commons, « Computers for Schools Uganda »</small>
+    <div class="lim">
+      <p class="sur revele">Matériel informatique et formation</p>
+      <h2 class="revele">Une salle équipée, et des gens qui savent s'en servir.</h2>
+      <p class="revele">Ordinateurs, imprimantes, réseau de la salle, puis formation du personnel ou des élèves, de l'initiation au perfectionnement.</p>
+      <a class="bouton revele" href="/decouvrir.html#formation">Voir les formations</a>
+    </div>
+  </section>
+
+  <section id="real">
+    <div class="real">
+      <img src="../img/antenne.jpg" alt="Deux techniciens NICRESI fixent un mât d'antenne sur un toit" loading="lazy">
+      <div class="lim"><p class="sur revele">Réalisation · Réseau</p><h2 class="revele">Une liaison Wi-Fi posée sur le toit.</h2></div>
+    </div>
+    <div class="histoire"><div class="lim">
+      <div class="revele"><b>Le besoin</b><p class="vide">[À compléter : le client, le lieu, son problème.]</p></div>
+      <div class="revele"><b>Le travail</b><p>Pose d'un mât en hauteur, préparation et réglage du point d'accès et de son alimentation sur le site.</p></div>
+      <div class="revele"><b>Le résultat</b><p class="vide">[À compléter, sans chiffre non vérifié.]</p></div>
+    </div></div>
+  </section>
+
+  <section class="equipe" id="equipe">
+    <img src="../img/equipe.jpg" alt="Un technicien NICRESI en tenue de travail orange" loading="lazy">
+    <div class="lim"><div class="equipe__texte">
+      <p class="sur revele">L'équipe</p>
+      <h2 class="revele">Ceux qui installent sont ceux qui répondent ensuite.</h2>
+      <ul class="metiers revele">
+        <li><b>Techniciens réseau</b>Antennes, points d'accès, Starlink</li>
+        <li><b>Développement</b>NICRESI Control, sites et logiciels</li>
+        <li><b>Énergie solaire</b>Bilan, pose et entretien</li>
+        <li><b>Formation</b>Initiation et perfectionnement</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="contact">
+    <div class="lim"><h2 class="revele">Parlons de votre projet.</h2><a class="num revele" href="tel:+22793191920">+227 93 19 19 20</a><a class="bouton revele" href="https://wa.me/22793191920">Écrire sur WhatsApp</a></div>
+  </section>
+
+  <section class="annexe" aria-label="Palette et typographie de la direction C">
+    <div class="lim">
+      <p class="sur" style="color:var(--orange-t)">Direction C · Plein écran · palette et typographie</p>
+      <div class="nuancier">
+        <div style="background:#0f0f10;color:#fff">Nuit<br>#0F0F10</div>
+        <div style="background:#1a1a1c;color:#fff">Graphite<br>#1A1A1C</div>
+        <div style="background:#f5f2ec;border:1px solid #ddd">Lait<br>#F5F2EC</div>
+        <div style="background:#f26a1b">Orange NICRESI<br>#F26A1B</div>
+        <div style="background:#b4460a;color:#fff">Orange texte<br>#B4460A</div>
+      </div>
+      <p><b style="font:750 1.8rem var(--titre)">Archivo</b> pour les titres, très grands et courts ; police système pour le texte. Une idée par écran, photos et vidéos bord à bord.</p>
+    </div>
+  </section>
+</main>
+<script src="../commun.js"></script>
+<script>
+(function () {
+  var doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[data-choix]').forEach(function (v) {
+    var haut = matchMedia('(max-width: 860px)').matches;
+    if (haut) v.poster = v.dataset.posterHaut;
+    v.src = haut ? v.dataset.haut : v.dataset.large;
+  });
+  // Avec « réduire les animations », rien ne démarre seul : le bouton lance la vidéo.
+  document.querySelectorAll('.lecture').forEach(function (b) {
+    var v = b.previousElementSibling;
+    var maj = function () { b.textContent = v.paused ? 'Lire la vidéo' : 'Pause'; b.setAttribute('aria-pressed', String(!v.paused)); };
+    v.addEventListener('play', maj); v.addEventListener('pause', maj); maj();
+    b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  });
+  if (!doux) document.querySelectorAll('.tel video').forEach(function (v) { v.controls = true; });
+})();
+(function () { var t = document.querySelector('.tete'); var f = function () { t.classList.toggle('plein', scrollY > innerHeight * .6); }; addEventListener('scroll', f, { passive: true }); f(); })();
+</script>
+</body>
+</html>

@@ -290,17 +290,16 @@
     document.querySelectorAll('.pc__vue, .tel__vue').forEach(function (v) { observateurAppareils.observe(v); });
   }
 
-  // Apparition au défilement : titres, textes, cartes et photos glissent à leur place quand ils arrivent à l'écran,
-  // en descendant comme en remontant, et repartent quand ils en sortent. Rien n'est caché sans JavaScript
+  // Apparition au défilement : titres, textes et photos glissent une fois à leur place quand ils arrivent à l'écran. Rien n'est caché sans JavaScript
   // ni avec « réduire les animations ».
   if (!reduireMouvements && 'IntersectionObserver' in window) {
     var cibles = [
       ['#solutions .surtitre, #solutions h2, #realisations .surtitre, #realisations h2, #realisations .section__intro, .filtres', 'bas'],
-      ['.porte-accueil, .quiz, .simulateur, .realisation, .methode, .liste-douce li, .faq details, #questions .surtitre, #questions h2', 'bas'],
+      ['.porte-accueil, .reperes li, .quiz, .simulateur, .realisation, .methode, .liste-douce li, .faq details, #questions .surtitre, #questions h2', 'bas'],
       ['.control__grille > div:first-child > *, .demo-ncc', 'bas'],
-      ['#methode .surtitre, #methode h2, #methode .section__intro, .scene', 'bas'],
-      ['#formation .deux-colonnes > div > *', 'gauche'],
-      ['.apropos__logo, .illus', 'gauche'],
+      ['#methode .surtitre, #methode h2, #methode .section__intro', 'bas'],
+      ['#formation .deux-colonnes > div > *', 'bas'],
+      ['.apropos__logo, .formation__photo', 'bas'],
       ['#a-propos .apropos > div > *, #contact .conteneur > * > *', 'bas']
     ];
     var vus = [];
@@ -317,12 +316,10 @@
     var observateurApparition = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (e) {
         var el = e.target;
+        // Une seule apparition, courte : ensuite le contenu reste en place.
         if (e.isIntersecting) {
           el.classList.add('apparait--visible');
-        } else {
-          el.classList.remove('apparait--visible');
-          // Sorti par le haut : il reviendra depuis le haut quand on remonte.
-          el.classList.toggle('apparait--au-dessus', e.boundingClientRect.top < 0);
+          observateurApparition.unobserve(el);
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
@@ -516,4 +513,42 @@
       }).then(function () { envoyer.disabled = false; });
     });
   }
+
+  // Vitrine vidéo (#ecrans) : choisit la vidéo large ou haute selon l'écran, ne la charge qu'à l'approche,
+  // la joue seulement quand elle est visible, et propose pause / lecture. Avec « réduire les animations »
+  // ou l'économiseur de données, elle reste sur l'image fixe jusqu'à ce que le visiteur appuie sur lecture.
+  (function () {
+    var video = document.querySelector('.vitrine__video video');
+    if (!video) return;
+    var bouton = document.querySelector('.vitrine__lecture');
+    var libelle = bouton.querySelector('.visuellement-cache');
+    var haut = window.matchMedia('(max-width: 700px)');
+    var economie = navigator.connection && navigator.connection.saveData;
+    var voulu = !(reduireMouvements || economie), visible = false, chargee = false;
+    var choisir = function () {
+      var src = haut.matches ? video.dataset.haut : video.dataset.large;
+      video.poster = haut.matches ? video.dataset.afficheHaut : 'img/video-ncc-large.jpg';
+      if (video.querySelector('source').getAttribute('src') !== src) {
+        video.querySelector('source').setAttribute('src', src);
+        if (chargee) { video.load(); appliquer(); }
+      }
+    };
+    var appliquer = function () {
+      bouton.setAttribute('aria-pressed', voulu ? 'false' : 'true');
+      libelle.textContent = voulu ? "Mettre l'animation en pause" : "Lancer l'animation";
+      if (voulu && visible) {
+        if (!chargee) { chargee = true; video.preload = 'auto'; video.load(); }
+        var essai = video.play(); if (essai && essai.catch) essai.catch(function () {});
+      } else { video.pause(); }
+    };
+    choisir();
+    if (haut.addEventListener) haut.addEventListener('change', choisir);
+    bouton.hidden = false;
+    bouton.addEventListener('click', function () { voulu = !voulu; appliquer(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (e) { visible = e.isIntersecting; appliquer(); });
+      }, { rootMargin: '200px 0px', threshold: 0.01 }).observe(video);
+    } else { visible = true; appliquer(); }
+  })();
 })();
